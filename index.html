@@ -476,7 +476,8 @@ function requestFor(n){const go=()=>{const f=$('#quote');if(!f)return;const ta=f
 async function sendLead(kind,o,f,okHTML){const btn=f.querySelector('[type=submit]');if(btn){btn.disabled=true;btn.textContent='Sending'}
  const subj={quote:'Production request',corporate:'Enterprise inquiry',partner:'Partner application',brief:'Incident Brief signup'}[kind]||'Website request';
  const body=Object.assign({_subject:subj+' from '+(o.company||o.name||o.email||'the website'),_template:'table',_captcha:'false',form:subj},o);if(o.email)body._replyto=o.email;
- try{const r=await fetch('https://formsubmit.co/ajax/'+LEAD_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'send failed');
+ const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),20000);
+ try{const r=await fetch('https://formsubmit.co/ajax/'+LEAD_EMAIL,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});clearTimeout(tm);const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'send failed');
   S.inq.push(Object.assign({kind,date:Date.now()},o));save();f.outerHTML=okHTML}
  catch(err){if(btn){btn.disabled=false;btn.textContent='Try again'}toast('Could not send. Email us at '+LEAD_EMAIL)}}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.tagName==='SELECT')return;const a=el.dataset.act,d=el.dataset;
