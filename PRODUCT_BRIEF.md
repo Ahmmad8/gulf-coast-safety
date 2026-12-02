@@ -50,16 +50,16 @@ Verified by serving the repo locally and loading each route in headless Chromium
 
 | Link | Price | Stripe status | On the website? | Sent to anyone? |
 |---|---|---|---|---|
-| Crew Plan (Monthly) | $299/month | **Active, live mode** (owner screenshot 8:20 on 2026-12-02). An earlier deactivation reported by the owner did not take effect. Payment volume: none | URL is in the page source (`PLAN_LINKS`), button hidden by `PLANS_LIVE=false` | No |
-| Company Plan (Monthly) | $499/month | **Active, live mode** (same check) | Same | No |
-| Enterprise Plan (Monthly) | $799/month | **Active, live mode** (same check) | Same | No |
+| Crew Plan (Monthly) | $299/month | **Deactivated** 2026-12-02 by Claude on the owner's instruction, verified through the Stripe API. It had still been Active until then. Payment volume: none | URL is in the page source (`PLAN_LINKS`), button hidden by `PLANS_LIVE=false` | No |
+| Company Plan (Monthly) | $499/month | **Deactivated** (same) | Same | No |
+| Enterprise Plan (Monthly) | $799/month | **Deactivated** (same) | Same | No |
 | 2 Safety Topics, 4 Custom Videos (EN and ES) | $250 | **Live mode, Active** | No. Never appeared in the repo history | No |
 | 4 Safety Topics, 8 Custom Videos (EN and ES) | $400 | **Live mode, Active** | No. Never appeared in the repo history | No |
 | Custom safety training videos | Customer chooses | Deactivated | No | No |
 
 The Sandbox (test mode) account has 0 payment links. Payment volume on every link: none. The Stripe customer portal link (`PORTAL`) is also in the page source; its status was not checked.
 
-The 3 plan URLs in the page source open working live checkout pages: Crew $299, Company $499, Enterprise $799 per month (owner screenshots 8:21 and 8:22, 2026-12-02). **Anyone who reads the public page source can subscribe today.** Fix: the owner deactivates all 3 in Stripe, then reopens each URL to confirm.
+The 3 plan URLs in the page source open working live checkout pages: Crew $299, Company $499, Enterprise $799 per month (owner screenshots 8:21 and 8:22, 2026-12-02). Until 2026-12-02 anyone reading the page source could subscribe; all 3 are now inactive (Stripe API). The $250 and $400 package links redirect buyers to a Google Form after payment.
 
 ## Built but switched off
 
@@ -67,7 +67,7 @@ These exist in code and are hidden from customers. They are not live features.
 
 | Feature | Switch | State |
 |---|---|---|
-| Monthly plan buttons, Stripe Payment Links and billing portal link | `PLANS_LIVE=false` in `index.html` | Buttons hidden, plans page shows a waitlist. **The 3 Stripe links themselves are Active** and work for anyone who has the URL |
+| Monthly plan buttons, Stripe Payment Links and billing portal link | `PLANS_LIVE=false` in `index.html` | Buttons hidden, plans page shows a waitlist. The 3 Stripe links are deactivated (2026-12-02) |
 | Cart, sign in, Stripe Checkout, customer library | `MARKET_LIVE=false`. Testers can turn it on in their own browser with `?market=1` and off with `?market=0` | Test mode only, intentionally (see `DECISIONS.md` D1). Calls the deployed Supabase functions |
 | Supabase Edge Functions `create-checkout`, `stripe-webhook`, `video-access` | Server side checks: products must be `live`; plans need the server secret `PLANS_LIVE="true"` | Deployed (owner screenshot 2026-12-02), 0 requests recorded |
 | Product page player | Only for products not marked sample | A simulated player with captions and a 30 second lock, not real video. Shows "Preview in production" for all 26 topics today |

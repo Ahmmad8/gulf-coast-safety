@@ -234,7 +234,7 @@ Before payment, a made-to-order customer must be told:
 
 ## D3. Phase 0 environment verification
 
-Status: **in progress.** Work order approved by the owner on 2026-12-02, after PR #7 merged (2026-12-02 14:05 UTC, merge commit `dd2f867`). Owner steps are in `docs/phase-0-owner-checks.md`.
+Status: **owner checks complete; ready for review.** Work order approved by the owner on 2026-12-02, after PR #7 merged (2026-12-02 14:05 UTC, merge commit `dd2f867`). Owner steps are in `docs/phase-0-owner-checks.md`.
 
 Evidence labels:
 
@@ -247,25 +247,30 @@ Evidence labels:
 
 | Item | Finding | Label | Evidence |
 |---|---|---|---|
-| A. All 8 tables | **Present:** `bundles`, `entitlements`, `orders`, `product_media`, `products`, `profiles`, `subscriptions`, `webhook_events` (schema public). No other tables listed | OWNER-REPORTED | Owner screenshots 8:12 and 8:18 |
+| A. All 8 tables | **Present** (owner screenshots; Claude did not query the database): `bundles`, `entitlements`, `orders`, `product_media`, `products`, `profiles`, `subscriptions`, `webhook_events` (schema public). No other tables listed | OWNER-REPORTED | Owner screenshots 8:12 and 8:18 |
 | A. `products` rows | 26, matching the seed file | OWNER-REPORTED | Owner statement |
 | B. 3 functions deployed | Deployed, 0 requests (screenshot from 2026-12-02) | OWNER-REPORTED | Earlier owner screenshot, D1 |
 | B. `create-checkout` details | Deployed "7 hours ago", 0 invocations in the last hour, 0% error rates. The function page has Overview, Logs, **Code** and Settings tabs and a Download button | OWNER-REPORTED | Owner screenshot 8:19 |
-| B. Deployed code matches source | Code tab exists but its contents not yet seen. `stripe-webhook` and `video-access` pages not yet seen | PENDING | Check 2 |
+| B. Function versions | `video-access` v5 (deployed 07:36:47 UTC), `create-checkout` v6 (created 07:36:47, updated 07:37:39), `stripe-webhook` v6 (created 07:37:00, updated 07:37:39). All `ACTIVE` | VERIFIED | Supabase API `list functions` |
+| B. Deployed code matches source | Byte comparison not possible: the function body exceeds the connector's size limit. **Strong circumstantial match:** commit `4109ad7` (07:37:28 UTC) changed exactly `create-checkout` and `stripe-webhook`, and exactly those 2 were redeployed 11 seconds later; `video-access`, untouched by that commit, kept its earlier version | UNKNOWN (byte level), consistent with `platform-backend` tip | git + Supabase API |
+| B. JWT setting | `create-checkout` and `video-access` require a JWT (`verify_jwt: true`); `stripe-webhook` does not (correct: Stripe cannot send one). Possible issue for Phase 1: anonymous preview requests send the publishable key, which is not a JWT, so the gateway may reject previews before the function runs. Not tested | VERIFIED setting, effect UNKNOWN | Supabase API |
 | C. Stripe webhook, live mode | No destination configured. Workbench > Webhooks shows the empty "Add destination" page. Page shows no Sandbox banner, so it is read as live mode. The JSON box on that page is Stripe's sample illustration, not account data | OWNER-REPORTED | Owner screenshot, 2026-12-02 |
 | C. "Import · 1" button in live mode | Most likely refers to the 1 Sandbox destination below. Not opened | Inferred, not verified | Same screenshot |
 | C. Stripe webhook, test mode (Sandbox) | 1 destination, "energetic-rhythm", Active. Endpoint URL `https://upxyzvdaarcdzmkjcklz.supabase.co/functions/v1/stripe-webhook`, exactly the deployed function. API version `2026-11-18.endive`. Signing secret not revealed | OWNER-REPORTED | Owner screenshots, 2026-12-02 |
 | C. Subscribed events | 5 events, matching the 5 the code handles: `checkout.session.completed`, `checkout.session.async_payment_succeeded` (shown truncated as `async_payment_s...`), `customer.subscription.created`, `.updated`, `.deleted`. No refund or dispute events, consistent with the current code, which handles none (R3) | OWNER-REPORTED | Same |
 | C. Result | **Check 3 complete.** Live mode: 0 destinations. Test mode: 1 destination wired to the backend as the code expects | OWNER-REPORTED | |
-| D. Stripe key mode in Supabase | Still UNKNOWN: Supabase never shows secret values, and no test checkout is possible (0 topics live, backend plans off). Indirect evidence points to test mode: the only webhook destination in the account is in Sandbox, so if `STRIPE_WEBHOOK_SECRET` is set, the only existing endpoint it can match is the Sandbox one (a live endpoint created and later deleted cannot be ruled out). That says nothing certain about `STRIPE_SECRET_KEY`, which is a separate value | UNKNOWN, evidence leans test | Check 3 and 4 |
-| E. Secret names | Seen so far: `STRIPE_SECRET_KEY`, and a second row partly hidden behind an overlay that appears to be `STRIPE_WEBHOOK_SECRET`. Rest of the list not yet seen. Digests are not recorded here | OWNER-REPORTED (partial), rest PENDING | Owner screenshot 8:20 |
+| D. Stripe key mode in Supabase | Still UNKNOWN (value never readable): Supabase never shows secret values, and no test checkout is possible (0 topics live, backend plans off). Indirect evidence points to test mode: the only webhook destination in the account is in Sandbox, so if `STRIPE_WEBHOOK_SECRET` is set, the only existing endpoint it can match is the Sandbox one (a live endpoint created and later deleted cannot be ruled out). That says nothing certain about `STRIPE_SECRET_KEY`, which is a separate value | UNKNOWN, evidence leans test | Check 3 and 4 |
+| E. Secret names | 9 total. Supabase defaults: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_PUBLISHABLE_KEYS`, `SUPABASE_SECRET_KEYS`, `SUPABASE_DB_URL`, `SUPABASE_JWKS`. Custom: `STRIPE_WEBHOOK_SECRET` (set 08:08 UTC), `STRIPE_SECRET_KEY` (set 08:24 UTC). Values were not read or recorded | VERIFIED | Supabase API, names only |
+| E. Secrets the code reads that are **not set** | `PLANS_LIVE`, `PLAN_PRICES`, `BUNNY_LIBRARY_ID`, `BUNNY_TOKEN_KEY`, `SITE_URL` (code default `https://gcsafetygroup.com`), `BOTH_LANG_CENTS` (code default 2500). Effects: plan checkout always refuses; `video-access` cannot sign any video link; single topic prices use the database | VERIFIED | Same |
 | F1. Website `PLANS_LIVE` | `false` | VERIFIED | `index.html` on `main` at `dd2f867` |
 | F1b. Website `MARKET_LIVE` | `false` | VERIFIED | same |
-| F2. Backend `PLANS_LIVE` secret | Name: pending. Value: cannot be seen | PENDING / UNKNOWN | Check 4 |
-| G. 3 monthly payment links | **Active in live mode.** Crew $299, Company $499, Enterprise $799 per month, payment volume none. The "Custom safety training videos" link is Deactivated; the $250 and $400 links are Active. Contradicts the earlier report that the 3 plans were deactivated | OWNER-REPORTED | Owner screenshot 8:20, 2026-12-02 |
+| F2. Backend `PLANS_LIVE` secret | **Not set.** `create-checkout` line 45 refuses plan checkout unless it equals `"true"`, so backend plans are off | VERIFIED | Supabase API |
+| G. 3 monthly payment links, before | Active in live mode at 8:20 (owner screenshot) and at 14:25 UTC (Stripe API: `active: true`, `livemode: true`, metadata `plan` = `starter`, `pro`, `ent`). Contradicts the earlier report that they were deactivated | VERIFIED | Stripe API via the owner's Composio connection |
+| G. **Owner-directed change** | On the owner's explicit instruction ("You go do it"), Claude set `active: false` on exactly 3 links: `plink_1UhtbcHqApfkHDiUcBBAPVMs` (Crew), `plink_1UhtbcHqApfkHDiUp6kQVa4d` (Company), `plink_1UhtbcHqApfkHDiUBGwmGvfa` (Enterprise). This is outside Phase 0's "no payment link changed" limit and was done because the owner directed it to close a live payment exposure. Nothing else was changed | VERIFIED | Stripe API responses |
+| G. 3 monthly payment links, after | A fresh list of active links returns only 2: the $400 and $250 packages. All 3 plan links are inactive | VERIFIED | Stripe API, `active=true` filter |
 | H. Payment URLs in website source | 3 payment link URLs (`PLAN_LINKS`, line 309) plus 1 billing portal URL (line 308) | VERIFIED count | `index.html` |
-| H. Mapping | `aFaeVd57...03` opens "Subscribe to Crew Plan (Monthly)" $299. `5kQaEX43...04` opens Company Plan $499. `14AcN543...05` opens Enterprise Plan $799. All 3 are working live checkout pages with no test mode badge. Exact URL-to-screenshot pairing assumes the owner opened them in the listed order; the plan names on each page make the mapping unambiguous | OWNER-REPORTED | Owner screenshots 8:21 and 8:22 |
-| H. Billing portal URL | Not checked (optional) | UNKNOWN | |
+| H. Mapping | Exact URL match from the Stripe API: `aFaeVd57...03` = Crew (`starter`), `5kQaEX43...04` = Company (`pro`), `14AcN543...05` = Enterprise (`ent`). All 3 now inactive | VERIFIED | Stripe API |
+| H. Billing portal URL | The site's `PORTAL` URL `billing.stripe.com/p/login/9B6cN5bvU2066j532Z7Zu00` reuses the exact token of the **$250 payment link** (`buy.stripe.com/9B6cN5bvU2066j532Z7Zu00`). A real customer portal login link is configured separately in Stripe, so this URL is probably not a working portal link. Not opened. It only shows to signed-in marketplace users, which no customer can reach today | UNKNOWN, likely broken | Stripe API + `index.html:308` |
 | Repository: `main` protection | Not protected. No rulesets | VERIFIED | GitHub API, below |
 | Repository: branches | 16 branches including `main`. All except `platform-backend` are fully contained in `main` | VERIFIED | git, below |
 
