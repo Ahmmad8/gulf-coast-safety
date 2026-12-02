@@ -257,7 +257,7 @@ Evidence labels:
 | G. 3 monthly payment links | Deactivated by the owner on 2026-12-02. Current status not yet rechecked | OWNER-REPORTED, recheck PENDING | Check 5 |
 | H. Payment URLs in website source | 3 payment link URLs (`PLAN_LINKS`, line 309) plus 1 billing portal URL (line 308). Mapping to Stripe links not yet established | VERIFIED count, mapping PENDING | Check 6 |
 | Repository: `main` protection | Not protected. No rulesets | VERIFIED | GitHub API, below |
-| Repository: branches | 16 branches. 15 fully contained in `main`. Only `platform-backend` holds unmerged work | VERIFIED | git, below |
+| Repository: branches | 16 branches including `main`. All except `platform-backend` are fully contained in `main` | VERIFIED | git, below |
 
 ### Repository and branch protection report (VERIFIED)
 
@@ -297,5 +297,5 @@ Every branch except `platform-backend` has 0 commits that `main` lacks, so delet
 
 1. Results of Checks 1 to 6.
 2. Stripe key mode will likely remain UNKNOWN. A later phase could replace the secret with a known test key, which needs separate owner approval.
-3. Whether to delete the 14 fully merged branches (owner decision).
+3. Whether to delete the 13 old branches that are fully merged and unused (the 6 backups and 7 old feature branches). Owner decision.
 4. Whether to turn on branch protection (owner action).
