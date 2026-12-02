@@ -67,4 +67,4 @@ Live mode has no webhook today. **Do not add a live webhook** until the owner ap
 
 - Stripe key mode in Supabase is UNKNOWN. If it is a live key, step 6.3 still uses only Sandbox test events, which the live key never sees.
 - The deployed function code was never byte-compared; deploying replaces it.
-- The limitations in DECISIONS.md D5 (early refund events, failed refunds, issued links lasting until expiry) apply after deployment.
+- The limitations in DECISIONS.md D5 that still apply after deployment: failed or reversed refunds need the owner procedure, and video links already issued keep working until they expire. (Early refund and dispute events were fixed in the review corrections and are no longer a limitation.)
