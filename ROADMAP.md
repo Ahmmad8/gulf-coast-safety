@@ -18,7 +18,7 @@ Status key: **Done**, **Off** (built, switched off), **Partial**, **Not started*
 | # | Item | Status | Owner approval |
 |---|---|---|---|
 | 0.1 | Adopt this protocol and the four docs | Done: PR #7 merged 2026-12-02 | n/a |
-| 0.1b | Phase 0 environment verification (`DECISIONS.md` D3) | Done: PR #8, pending owner merge | Owner merges PR #8 |
+| 0.1b | Phase 0 environment verification (`DECISIONS.md` D3) | Done: PR #8 merged 2026-12-02 (`2043c29`) | n/a |
 | 0.2 | Branch protection for `main` | Done 2026-12-02 by the owner: ruleset "Protect main" active (require PR, block force pushes, restrict deletions). Verified through the GitHub API. Before this, `main` was unprotected and 11 commits after PR #6 went straight to `main` | n/a |
 | 0.3 | Add a repeatable smoke test script (load each route, fail on JS errors) so every PR reports the same checks | Not started | No |
 | 0.4 | Decide what to do with the 6 `backup-*` branches and the stale `add-website`, `cleanup`, `custom-domain`, `fix-send-timeout`, `jotform-requests`, `catalog-json`, `staging-fixes` branches | Not started | Yes, deleting branches |
@@ -28,7 +28,7 @@ Status key: **Done**, **Off** (built, switched off), **Partial**, **Not started*
 | # | Item | Status | Owner approval |
 |---|---|---|---|
 | 1.1 | Confirm the Jotform production form delivers to the business inbox and send one test submission | Not started | No |
-| 1.2 | Finish the privacy policy and add terms of service | Partial (draft only) | Yes, legal |
+| 1.2 | Finish the privacy policy and add terms of service. Include: the backend stores the payer's email in `payment_reviews` for payment reconciliation (admin-only) | Partial (draft only) | Yes, legal |
 | 1.2b | Refund policy | Published 2026-12-02 at `#refunds` by owner decision, **before legal review**. Next: lawyer review, then update the page if needed. Spanish version not yet written | Partial: live, unreviewed | Yes, legal |
 | 1.3 | Real pages per route for SEO (or prerendered HTML) and a full sitemap | Not started | Yes, major change |
 | 1.4 | Add sample work (a real finished video or clip) once one exists | Not started | Yes |
@@ -39,7 +39,9 @@ Status key: **Done**, **Off** (built, switched off), **Partial**, **Not started*
 |---|---|---|---|
 | 2.1 | Produce the first library videos and mark them `live` in `catalog.json` | Not started (0 of 26) | Yes |
 | 2.2 | Set up Bunny Stream and store video IDs | Not started | Yes, paid service |
-| 2.3 | Rebase `platform-backend` onto current `main` without losing the logo assets, then review it through a PR | Partial (code exists, unmerged) | Yes |
+| 2.3 | Bring the backend source into `main` and fix payment integrity (Phase 1: R1, R2, R3, R9, R10, language checks) | Done in PR #11 (latest commit `386bfec`), pending owner merge. 40 of 40 local backend tests pass, including the review corrections. See `DECISIONS.md` D5 | Owner merges |
+| 2.3b | Deploy Phase 1 to Supabase and add refund and dispute events to the Sandbox webhook | Proposal written: `docs/PHASE-1-DEPLOYMENT-PROPOSAL.md`. Not started | Yes, each step |
+| 2.3c | Decide R4 (repeated checkout safeguard), R5 (buying a topic already owned), the preview JWT setting, and the billing portal link | Analysis in D5. Not decided | Yes |
 | 2.4 | Backend environment. Confirmed in Phase 0 (`DECISIONS.md` D3): 3 functions deployed and active, all 8 tables present, secret names known, live mode has no webhook and Sandbox has 1 matching webhook. Still open: (a) whether the saved Stripe key is test or live, (b) byte-level match of deployed code with `platform-backend`, (c) the missing secrets `BUNNY_LIBRARY_ID` and `BUNNY_TOKEN_KEY` before any video plays, and `PLANS_LIVE` and `PLAN_PRICES` only when plans reopen | Partial | Yes |
 | 2.5 | End to end test in Stripe test mode (Sandbox), never with live keys: sign in, buy, webhook, library shows the topic, video plays | Not started | Yes |
 | 2.6 | Flip `MARKET_LIVE` to true | Off | Yes, payment |
