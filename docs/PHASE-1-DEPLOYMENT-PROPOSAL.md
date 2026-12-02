@@ -1,6 +1,6 @@
 # Phase 1 deployment proposal
 
-**Status (updated 2026-12-02): steps 1 to 3 DONE and verified, step 4 pending the owner, step 5 deferred. Record: DECISIONS.md D6.** Original status: PROPOSAL ONLY. Written by Claude on 2026-12-02. Every step needs the owner's separate, explicit approval, as the Phase 1 work order requires. Approving this proposal does **not** approve live payments, `MARKET_LIVE`, either `PLANS_LIVE`, monthly plans, or a video host.
+**Status (updated 2026-12-02): steps 1 to 4 DONE, step 5 deferred, the Sandbox test event (step 6.3) not performed. Record: DECISIONS.md D6.** Original status: PROPOSAL ONLY. Written by Claude on 2026-12-02. Every step needs the owner's separate, explicit approval, as the Phase 1 work order requires. Approving this proposal does **not** approve live payments, `MARKET_LIVE`, either `PLANS_LIVE`, monthly plans, or a video host.
 
 What deploying achieves: the Phase 1 fixes (R1, R2, R3, R9, R10, language checks) start protecting the backend that already runs on Supabase. Until then they exist only in GitHub and in local tests. Customers are unaffected either way, because the store is still hidden behind `MARKET_LIVE=false`.
 

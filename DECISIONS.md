@@ -491,7 +491,7 @@ Remaining BLOCKED or NOT PERFORMED:
 
 ## D6. Phase 1 deployment record
 
-Status: **steps 1 to 3 done and verified by Claude on 2026-12-02 (15:53 to 16:00 UTC); step 4 waits on the owner (Stripe Sandbox); step 5 deferred.** Owner instruction: "deploy phase 1". Done through the owner's Supabase connection (Composio). No live payment, switch, secret or website change.
+Status: **steps 1 to 4 done on 2026-12-02 (steps 1 to 3 by Claude, step 4 by the owner); step 5 deferred; the live Sandbox test event NOT PERFORMED (owner chose to skip).** Owner instruction: "deploy phase 1". Done through the owner's Supabase connection (Composio). No live payment, switch, secret or website change.
 
 ### Pre-checks (read-only)
 
@@ -535,7 +535,11 @@ Rollback: redeploy the `platform-backend` versions (`4109ad7`); restore data fro
 
 ### Step 4: Sandbox webhook events (owner)
 
-The connected Stripe account is live mode and lists **0** event destinations (confirms no live webhook). It cannot reach the Sandbox, so the owner adds the 4 events in the Stripe dashboard. Status: **PENDING owner**.
+The connected Stripe account is live mode and lists **0** event destinations (confirms no live webhook). It cannot reach the Sandbox, so the owner added the 4 events in the Stripe dashboard. **Done:** the owner's screenshot (2026-12-02, 10:07 CST) shows "energetic-rhythm" Active, same endpoint URL and API version, "Listening to: 9 events". Label: OWNER-REPORTED.
+
+Sandbox delivery evidence: the destination's delivery log shows the earlier test purchase (`checkout.session.completed`, 2:25:41 AM CST) delivered with HTTP 200 "ok", so Stripe's Sandbox reaches this endpoint (OWNER-REPORTED, screenshot).
+
+**NOT PERFORMED:** a Sandbox test event (`charge.refunded`) against the new code. On the phone, Stripe offers "Send test events" only through the Stripe CLI, which needs a computer; the owner chose to skip it. Since deployment the function logs show only Claude's 2 forged-signature checks (both 400). To run it later: Stripe CLI `stripe trigger charge.refunded` in the Sandbox, then expect a 200 delivery and a `payment_reviews` row reading "no store order yet".
 
 ### Step 5: preview JWT setting
 
