@@ -251,8 +251,9 @@ Evidence labels:
 | B. Deployed code matches source | Not yet checked | PENDING | Check 2 |
 | C. Stripe webhook, live mode | No destination configured. Workbench > Webhooks shows the empty "Add destination" page. Page shows no Sandbox banner, so it is read as live mode. The JSON box on that page is Stripe's sample illustration, not account data | OWNER-REPORTED | Owner screenshot, 2026-12-02 |
 | C. "Import · 1" button in live mode | Most likely refers to the 1 Sandbox destination below. Not opened | Inferred, not verified | Same screenshot |
-| C. Stripe webhook, test mode (Sandbox) | 1 destination, named "energetic-rhythm", status Active. URL visible only as `https://upxyzvdaarc...`, which matches the Supabase project `upxyzvdaarcdzmkjcklz`. Full URL and subscribed events not yet seen | OWNER-REPORTED (partial) | Owner screenshot, 2026-12-02 |
-| C. Subscribed events | Expected 5 (see Check 3). Not yet seen | PENDING | Tap the destination |
+| C. Stripe webhook, test mode (Sandbox) | 1 destination, "energetic-rhythm", Active. Endpoint URL `https://upxyzvdaarcdzmkjcklz.supabase.co/functions/v1/stripe-webhook`, exactly the deployed function. API version `2026-11-18.endive`. Signing secret not revealed | OWNER-REPORTED | Owner screenshots, 2026-12-02 |
+| C. Subscribed events | 5 events, matching the 5 the code handles: `checkout.session.completed`, `checkout.session.async_payment_succeeded` (shown truncated as `async_payment_s...`), `customer.subscription.created`, `.updated`, `.deleted`. No refund or dispute events, consistent with the current code, which handles none (R3) | OWNER-REPORTED | Same |
+| C. Result | **Check 3 complete.** Live mode: 0 destinations. Test mode: 1 destination wired to the backend as the code expects | OWNER-REPORTED | |
 | D. Stripe key mode in Supabase | Still UNKNOWN: Supabase never shows secret values, and no test checkout is possible (0 topics live, backend plans off). Indirect evidence points to test mode: the only webhook destination in the account is in Sandbox, so if `STRIPE_WEBHOOK_SECRET` is set, the only existing endpoint it can match is the Sandbox one (a live endpoint created and later deleted cannot be ruled out). That says nothing certain about `STRIPE_SECRET_KEY`, which is a separate value | UNKNOWN, evidence leans test | Check 3 and 4 |
 | E. Secret names | Not yet checked. Expected names listed in Check 4 | PENDING | Check 4 |
 | F1. Website `PLANS_LIVE` | `false` | VERIFIED | `index.html` on `main` at `dd2f867` |
@@ -301,6 +302,7 @@ Every branch except `platform-backend` has 0 commits that `main` lacks, so delet
 
 1. Results of the remaining checks.
 1a. Consequence of live mode having no webhook: R1 (D2) cannot trigger in live mode today, so the $250 and $400 Payment Links can take payment without causing webhook errors. Payments through them are not recorded in the website database; they appear only in Stripe.
-2. Stripe key mode will likely remain UNKNOWN. A later phase could replace the secret with a known test key, which needs separate owner approval.
+2. Phase 1 dependency: when refund and dispute handling (R3) is built, this webhook must also subscribe to the matching refund and dispute events. That is a Stripe setting change, for the deployment proposal.
+2a. Stripe key mode will likely remain UNKNOWN. A later phase could replace the secret with a known test key, which needs separate owner approval.
 3. Whether to delete the 13 old branches that are fully merged and unused (the 6 backups and 7 old feature branches). Owner decision.
 4. Whether to turn on branch protection (owner action).
