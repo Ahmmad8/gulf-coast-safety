@@ -291,7 +291,9 @@ eap:['Know your evacuation route and meeting point.','Know who accounts for ever
 const LICENSE='One purchase licenses one company to show this video to its own workers, at any of its sites, for as long as the company exists. It does not allow resale, public posting, editing, or uploading to another platform. Plan access ends when the plan ends; purchased topics stay licensed.';
 /* Leads: every request form opens the visitor's email app addressed to this inbox. SHOP=false turns cart buttons into requests until real checkout is set up. */
 const LEAD_EMAIL='stacy@gcsafetygroup.com';
-const SHOP=false;
+const MARKET_LIVE=false;
+const MARKET=MARKET_LIVE||(()=>{try{const q=new URLSearchParams(location.search).get('market');if(q==='1')localStorage.setItem('gcs-market','1');if(q==='0')localStorage.removeItem('gcs-market');return localStorage.getItem('gcs-market')==='1'}catch(e){return false}})();
+const SHOP=MARKET;
 /* PLANS_LIVE=false keeps the live Stripe subscription links off the site until the streaming library, accounts and protected video host exist. Flip to true only when a paying subscriber can actually watch the library. */
 const PLANS_LIVE=false;
 let PREFILL='';
@@ -475,10 +477,10 @@ let timer=null;
 const NAV=['market','industries','intel','plans','custom','corporate','partners','about'];
 function navLinks(){const r=(location.hash||'#home').slice(1);$('#links').innerHTML=NAV.map(k=>`<a href="#${k}" class="${r===k||(k==='market'&&/^(p|b)-/.test(r))||(k==='industries'&&r.startsWith('ind-'))?'on':''}">${t(k)}</a>`).join('');$('#cartn').textContent=S.cart.length;$('#l-EN').classList.toggle('on',S.lang==='EN');$('#l-ES').classList.toggle('on',S.lang==='ES');const u=user();$('#av').innerHTML=u?esc((u.name||'?')[0].toUpperCase()):'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';document.documentElement.lang=S.lang==='ES'?'es':'en'}
 function render(keep){clearInterval(timer);clearInterval(heroT);const r=(location.hash||'#home').slice(1)||'home';let h;
- if(r.startsWith('p-'))h=productPage(r.slice(2));else if(r.startsWith('b-'))h=bundlePage(r.slice(2));else if(r.startsWith('ind-'))h=indPage(r.slice(4));else if(r==='quote'){location.hash='#custom';return}else if(!SHOP&&['cart','checkout','account','admin'].includes(r)){location.replace('#home');return}else h=(V[r]||V.notfound)();
+ if(r.startsWith('p-'))h=productPage(r.slice(2));else if(r.startsWith('b-'))h=bundlePage(r.slice(2));else if(r.startsWith('ind-'))h=indPage(r.slice(4));else if(r==='quote'){location.hash='#custom';return}else if(r==='admin'||(!SHOP&&['cart','checkout','account'].includes(r))){location.replace('#home');return}else h=(V[r]||V.notfound)();
  $('#app').innerHTML=h;navLinks();$('#links').classList.remove('open');if(!keep)window.scrollTo(0,0);
  const pt={home:'Corporate Safety Training Media and Intelligence',market:'Safety Training Library',intel:'Safety Intelligence',plans:'Plans',custom:'Custom Branded Safety Videos'}[r];document.title=(pt?pt+' | ':'')+'Gulf Coast Safety Solutions';
- if(r.startsWith('p-'))initPlayer();
+ if(r.startsWith('p-'))initPlayer();if(MARKET&&r==='account')initAccount();if(MARKET){const c=document.querySelector('.cartb'),v=$('#av');if(c)c.style.display='';if(v)v.style.display=''}
  if(r==='home'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)heroT=setInterval(()=>{if(document.querySelector('#hero:hover,#hero:focus-within'))return;setHero((heroI+1)%HERO.length)},8000)}
 function setHero(i){heroI=i;const h=$('#hero');if(h)h.innerHTML=heroSlide(i)}
 window.addEventListener('hashchange',()=>render());
@@ -562,6 +564,50 @@ document.addEventListener('submit',e=>{const f=e.target,k=f.dataset.form;if(!k)r
 });
 $('#yr').textContent=new Date().getFullYear();
 window.addEventListener('message',e=>{if(!/jotform\.com$/.test(new URL(e.origin).hostname))return;const m=typeof e.data==='string'?e.data.split(':'):[];if(m[0]==='setHeight'){const h=parseInt(m[1],10),f=$('#jf');if(f&&h>200)f.style.height=(h+20)+'px'}});
+/* ================= marketplace (Supabase + Stripe + Bunny) =================
+   Off for customers until MARKET_LIVE is true. Add ?market=1 to the address to
+   test it on the live site; ?market=0 turns the test mode off again. */
+const SBURL='https://upxyzvdaarcdzmkjcklz.supabase.co',SBKEY='sb_publishable_MCERXoynRViLKeLLpiTl0g_WvG_VKNT';
+let sbP=null;
+function getSB(){if(sbP)return sbP;sbP=new Promise((ok,bad)=>{const go=()=>ok(window.supabase.createClient(SBURL,SBKEY,{auth:{flowType:'pkce',persistSession:true,detectSessionInUrl:true}}));if(window.supabase)return go();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';s.onload=go;s.onerror=()=>{sbP=null;bad(new Error('Could not load sign in. Check your connection and refresh.'))};document.head.appendChild(s)});return sbP}
+async function callFn(name,body,token){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);
+ try{const r=await fetch(`${SBURL}/functions/v1/${name}`,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',apikey:SBKEY,Authorization:'Bearer '+(token||SBKEY),'x-request-id':(crypto.randomUUID?crypto.randomUUID():String(Date.now()))},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||j.message||'Request failed ('+r.status+')');return j}
+ catch(e){throw new Error(e.name==='AbortError'?'The server took too long. Nothing was charged. Try again.':e.message)}finally{clearTimeout(tm)}}
+const busy=(btn,on,label)=>{if(!btn)return;btn.disabled=on;btn.setAttribute('aria-busy',on);if(label)btn.textContent=label};
+function showErr(el,msg){if(el){el.textContent=msg;el.style.display='block'}}
+function openPlayer(url,title){const d=document.createElement('div');d.className='toast show';d.style.cssText='inset:0;transform:none;left:0;bottom:0;max-width:none;border:0;border-radius:0;background:#000d;display:grid;place-items:center;padding:16px';d.innerHTML=`<div style="width:min(960px,100%)"><div class="row" style="margin-bottom:8px"><b class="sp">${esc(title)}</b><button class="btn sm" data-close>Close</button></div><div style="position:relative;padding-top:56.25%"><iframe src="${esc(url)}" allow="autoplay;encrypted-media;picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe></div></div>`;d.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===d)d.remove()});document.body.appendChild(d)}
+V.account=()=>sec(`<h1>${t('account')}</h1><div id="acct" class="panel" aria-live="polite"><p class="mut">Checking your account.</p></div>`);
+async function initAccount(){const box=$('#acct');if(!box)return;let sb;try{sb=await getSB()}catch(e){box.innerHTML=`<p class="bad">${esc(e.message)}</p>`;return}
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){box.innerHTML=`<form id="signin" class="form"><p>Sign in with your work email. We send you a one time sign in link, no password needed.</p><label><span>Work email</span><input name="email" type="email" required autocomplete="email"></label><button class="btn pri" type="submit">Email me a sign in link</button><p class="small bad" id="sierr" style="display:none"></p></form>`;
+  $('#signin').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,btn=f.querySelector('button'),em=f.email.value.trim();busy(btn,true,'Sending');$('#sierr').style.display='none';
+   try{const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+'/?market=1#account'}});if(error)throw error;box.innerHTML=`<h3 class="ok">Check your email</h3><p>We sent a sign in link to <b>${esc(em)}</b>. Open it on this device. It expires in 1 hour.</p>`}
+   catch(err){busy(btn,false,'Email me a sign in link');showErr($('#sierr'),'We could not send the link: '+(err.message||'unknown error')+'. Your email is still filled in; try again in a minute.')}});return}
+ const u=session.user,paid=new URLSearchParams(location.search).get('paid');
+ const load=async()=>{const [e,o,s]=await Promise.all([sb.from('entitlements').select('product_id,lang,created_at'),sb.from('orders').select('created_at,amount_cents,items,stripe_session_id').order('created_at',{ascending:false}),sb.from('subscriptions').select('plan,status,current_period_end').maybeSingle()]);return{ents:e.data||[],orders:o.data||[],sub:s.data}};
+ let d=await load();
+ if(paid&&!d.orders.some(x=>x.stripe_session_id===paid)){box.innerHTML='<p>Payment received. Adding your training to your library.</p>';for(let i=0;i<6&&!d.orders.some(x=>x.stripe_session_id===paid);i++){await new Promise(r=>setTimeout(r,2500));d=await load()}}
+ const lib=d.ents.map(x=>{const p=P(x.product_id),langs=x.lang==='BOTH'?['EN','ES']:[x.lang];return `<tr><td>${esc(p?title(p):x.product_id)}</td><td>${x.lang==='BOTH'?'English and Spanish':x.lang==='ES'?'Español':'English'}</td><td class="n">${langs.map(l=>`<button class="btn sm pri" data-act="watchfull" data-id="${esc(x.product_id)}" data-l="${l}">▶ ${l}</button>`).join(' ')}</td></tr>`}).join('');
+ const subActive=d.sub&&['active','trialing'].includes(d.sub.status);
+ box.innerHTML=`<div class="row"><div class="sp"><b>${esc(u.email)}</b><div class="tiny">Signed in</div></div><button class="btn sm" data-act="signout">Sign out</button></div>
+ ${paid&&d.orders.some(x=>x.stripe_session_id===paid)?'<p class="ok" role="status" style="margin-top:12px">Payment confirmed. Your training is in your library below.</p>':''}${paid&&!d.orders.some(x=>x.stripe_session_id===paid)?'<p class="bad" role="status" style="margin-top:12px">We have not received the payment confirmation yet. Refresh in a minute; if it still does not show, email stacy@gcsafetygroup.com.</p>':''}
+ <h3 style="margin-top:18px">My library</h3>${lib?`<div class="scroll"><table class="stack"><thead><tr><th>Topic</th><th>Licensed language</th><th></th></tr></thead><tbody>${lib}</tbody></table></div>`:'<p class="mut">No purchased training yet.</p>'}
+ <h3 style="margin-top:18px">Plan</h3><p>${d.sub?`${esc(d.sub.plan||'Plan')}: <b class="${subActive?'ok':'bad'}">${esc(d.sub.status)}</b>${d.sub.current_period_end?' until '+new Date(d.sub.current_period_end).toLocaleDateString():''}. <a href="${PORTAL}" target="_blank" rel="noopener">Manage or cancel</a>`:'No monthly plan.'}</p>
+ <h3 style="margin-top:18px">Orders</h3>${d.orders.length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Items</th><th class="n">Total</th></tr></thead><tbody>${d.orders.map(o=>`<tr><td>${new Date(o.created_at).toLocaleDateString()}</td><td class="small">${(o.items||[]).map(i=>esc((i.k==='b'||i.kind==='b'?(B(i.id)||{}).t:(P(i.id)||{}).t)||i.id)+' ('+esc(i.lang)+')').join(', ')}</td><td class="n">${money(o.amount_cents/100)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">No orders yet.</p>'}`;
+ if(paid)history.replaceState(null,'',location.pathname+'?market=1#account')}
+V.checkout=()=>{if(!S.cart.length)return V.cart();const q=quote(S.cart);return sec(`<h1>Checkout</h1><div class="pd"><div class="panel"><p>You pay on Stripe's secure page. Card numbers never touch this site. After payment you come back here and your training is in your library.</p><button class="btn pri" id="paybtn" style="width:100%">Pay ${money(q.total)} securely with Stripe</button><p class="small bad" id="payerr" style="display:none;margin-top:10px"></p><p class="tiny" style="margin-top:10px">You need to be signed in. Your cart stays saved if anything goes wrong.</p></div><div class="panel"><h3>Order summary</h3>${q.lines.map(l=>`<div class="row small" style="padding:4px 0"><span class="sp">${esc(l.label)} <span class="mut">(${l.c.lang==='BOTH'?'EN+ES':l.c.lang})</span></span><span>${money(l.a)}</span></div>`).join('')}${q.disc?`<div class="row small ok"><span class="sp">Bundle pricing</span><span>−${money(q.disc)}</span></div>`:''}<div class="row" style="margin-top:10px"><b class="sp">Total</b><b>${money(q.total)}</b></div></div></div>`)};
+async function startCheckout(btn){const err=$('#payerr');err.style.display='none';busy(btn,true,'Opening secure checkout');
+ try{const sb=await getSB();const {data:{session}}=await sb.auth.getSession();if(!session){location.hash='#account';toast('Sign in first, then come back to checkout.');return}
+  const {url}=await callFn('create-checkout',{items:S.cart.map(c=>({kind:c.k,id:c.id,lang:c.lang}))},session.access_token);if(!url)throw new Error('No checkout link came back.');location.href=url}
+ catch(e){busy(btn,false,'Try again');showErr(err,e.message)}}
+async function watch(id,lang,mode){try{const sb=await getSB();const {data:{session}}=await sb.auth.getSession();const {url}=await callFn('video-access',{productId:id,lang,mode},session&&session.access_token);openPlayer(url,(P(id)?title(P(id)):id)+' · '+lang)}catch(e){toast(e.message)}}
+document.addEventListener('click',async e=>{if(!MARKET)return;const el=e.target.closest('#paybtn,[data-act=watchfull],[data-act=signout],[data-act=preview]');if(!el)return;e.preventDefault();e.stopImmediatePropagation();
+ if(el.id==='paybtn')return startCheckout(el);
+ if(el.dataset.act==='watchfull')return watch(el.dataset.id,el.dataset.l,'full');
+ if(el.dataset.act==='preview')return watch(el.dataset.id,el.dataset.l||S.lang,'preview');
+ if(el.dataset.act==='signout'){const sb=await getSB();await sb.auth.signOut();render(true)}},true);
+
 render();
 /* catalog.json in the repo is the catalog. Add or update a video there; no code change needed. The inline list above stays as a fallback if the file cannot load, so the page never waits on it. */
 (()=>{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);fetch('catalog.json',{cache:'no-cache',signal:ac.signal}).then(r=>{if(!r.ok)throw new Error('catalog '+r.status);return r.json()}).then(j=>{clearTimeout(tm);if(!j||!Array.isArray(j.products)||!j.products.length)return;
