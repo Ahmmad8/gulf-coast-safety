@@ -35,7 +35,7 @@ Setting `MARKET_LIVE=true` (or visiting with `?market=1`, which only affects tha
 
 - **Unfinished work:** yes. Customers would see a cart for 26 topics with no video. Based on the backend code (point 6), checkout should refuse them, so the visible result would be an error, not a charge.
 - **Security:** the front end switch is **not** a security control. Anyone can add `?market=1` today. Protection has to come from the backend.
-- **Payment risk outside this switch:** the 3 monthly plan Stripe Payment Links (`PLAN_LINKS`) and the billing portal link sit in the page source as plain URLs. Hiding them with `PLANS_LIVE=false` does not stop someone who reads the source from opening them. If they are live mode links, a person could subscribe to a plan whose library does not exist. Stripe mode is **unknown** (owner believes test mode, not checked).
+- **Payment risk outside this switch:** the 3 monthly plan Stripe Payment Links (`PLAN_LINKS`) and the billing portal link sit in the page source as plain URLs. Hiding them with `PLANS_LIVE=false` does not stop someone who reads the source from opening them. Stripe mode is **confirmed live** (see the 2026-12-02 check below). A person who opens one of these links from the source can subscribe and be charged for a plan whose library does not exist.
 
 ### 6. Safeguards independent of the switch
 
@@ -57,5 +57,18 @@ These are in the code on the `platform-backend` branch (commits `93d6b34`, `4109
 ### Open items for review
 
 - Confirm deployed Supabase functions match the `platform-backend` code. **Unknown.**
-- Confirm Stripe mode for the 3 Payment Links. **Unknown.**
-- Decide whether the Payment Links should stay in the public source while plans are closed. ChatGPT to evaluate and classify; owner to decide.
+- Decide whether the Payment Links should stay in the public source, or stay active in Stripe, while plans are closed. ChatGPT to evaluate and classify; owner to decide.
+
+### Stripe check, 2026-12-02 (owner screenshots)
+
+- **Sandbox (test mode):** 0 payment links.
+- **Live mode:** 5 active links and 1 deactivated.
+  - Crew Plan (Monthly), $299/month: **Active**
+  - Company Plan (Monthly), $499/month: **Active**
+  - Enterprise Plan (Monthly), $799/month: **Active**
+  - 4 Safety Topics, 8 Custom Videos (English and Spanish), $400: Active
+  - 2 Safety Topics, 4 Custom Videos (English and Spanish), $250: Active
+  - Custom safety training videos, customer chooses price: Deactivated
+- Payment volume on every link: none.
+- The site source holds 3 `buy.stripe.com` links (`PLAN_LINKS`). Whether those 3 URLs are exactly the 3 plan links above is **unknown**: the screenshots do not show the URLs. The $250 and $400 links do not appear in the site source.
+- This corrects the owner's earlier belief that the links were test mode.
