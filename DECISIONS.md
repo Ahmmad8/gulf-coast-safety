@@ -229,3 +229,73 @@ Before payment, a made-to-order customer must be told:
 4. Which 3 to 5 topics to finish first.
 5. Who does the legal review, and when.
 6. What to do with the active $250 and $400 links, given R1.
+
+## D3. Phase 0 environment verification
+
+Status: **in progress.** Work order approved by the owner on 2026-12-02, after PR #7 merged (2026-12-02 14:05 UTC, merge commit `dd2f867`). Owner steps are in `docs/phase-0-owner-checks.md`.
+
+Evidence labels:
+
+- **VERIFIED:** Claude checked it directly (repository, GitHub API).
+- **OWNER-REPORTED:** the owner checked it in an account Claude cannot reach and supplied a screenshot or statement.
+- **UNKNOWN:** not established. The reason is given.
+- **PENDING:** the owner check has not been done yet.
+
+### Status table
+
+| Item | Finding | Label | Evidence |
+|---|---|---|---|
+| A. 8 database tables | Not yet checked | PENDING | Check 1 |
+| B. 3 functions deployed | Deployed, 0 requests (screenshot from 2026-12-02) | OWNER-REPORTED | Earlier owner screenshot, D1 |
+| B. Deployed code matches source | Not yet checked | PENDING | Check 2 |
+| C. Stripe webhook endpoint and events | Not yet checked | PENDING | Check 3 |
+| D. Stripe key mode in Supabase | No safe method exists: Supabase never shows secret values, and no test checkout is possible (0 topics live, backend plans off) | UNKNOWN unless the owner recalls it | Check 4 |
+| E. Secret names | Not yet checked. Expected names listed in Check 4 | PENDING | Check 4 |
+| F1. Website `PLANS_LIVE` | `false` | VERIFIED | `index.html` on `main` at `dd2f867` |
+| F1b. Website `MARKET_LIVE` | `false` | VERIFIED | same |
+| F2. Backend `PLANS_LIVE` secret | Name: pending. Value: cannot be seen | PENDING / UNKNOWN | Check 4 |
+| G. 3 monthly payment links | Deactivated by the owner on 2026-12-02. Current status not yet rechecked | OWNER-REPORTED, recheck PENDING | Check 5 |
+| H. Payment URLs in website source | 3 payment link URLs (`PLAN_LINKS`, line 309) plus 1 billing portal URL (line 308). Mapping to Stripe links not yet established | VERIFIED count, mapping PENDING | Check 6 |
+| Repository: `main` protection | Not protected. No rulesets | VERIFIED | GitHub API, below |
+| Repository: branches | 16 branches. 15 fully contained in `main`. Only `platform-backend` holds unmerged work | VERIFIED | git, below |
+
+### Repository and branch protection report (VERIFIED)
+
+**Branch protection.** `GET /repos/Ahmmad8/gulf-coast-safety/branches/main` returns `"protected": false`. `GET .../branches/main/protection` returns 404 "Branch not protected." `GET .../rulesets` and `GET .../rules/branches/main` both return an empty list. Anyone with write access can push straight to `main`, and `main` deploys to gcsafetygroup.com through GitHub Pages.
+
+**Settings the owner should change** (owner-only, not changed by Claude). In GitHub, Settings > Branches > Add branch ruleset (or "Add classic branch protection rule") for `main`:
+
+1. Require a pull request before merging.
+2. Block force pushes.
+3. Restrict deletions.
+4. Optional: require 1 approval. On a 1-person account the owner cannot approve their own PR, so leave this off unless a second reviewer account exists.
+
+**Branches.** Ahead and behind are counted against `main` at `dd2f867`.
+
+| Branch | Last commit | Ahead of main | Contents | Anything depends on it? |
+|---|---|---|---|---|
+| `main` | 2026-12-02 | n/a | Live site | GitHub Pages deploys from it |
+| `platform-backend` | 2026-12-02 | **2** | Only copy of the backend source: migrations and 3 functions. Based on an older `main` (14 behind) | **Yes.** It is the source for the deployed Supabase functions. Keep it until Phase 1 brings it into `main` |
+| `claude/gcsafetygroup-ai-setup-fcmu1m` | 2026-12-02 | 0 | PR #7, merged. Restarted from `main` for this Phase 0 work | This PR |
+| `backup/pre-logo-2026-12-02` | 2026-12-02 | 0 | Snapshot before the logo commit | No |
+| `backup-before-catalog-2026-12-02` | 2026-12-02 | 0 | Snapshot | No |
+| `backup-before-fixes-2026-12-02` | 2026-12-01 | 0 | Snapshot at PR #6 merge | No |
+| `backup-before-homepage-2026-12-02` | 2026-12-02 | 0 | Snapshot | No |
+| `backup-before-market-2026-12-02` | 2026-12-02 | 0 | Snapshot | No |
+| `backup-before-waitlist-2026-12-02` | 2026-12-02 | 0 | Snapshot | No |
+| `catalog-json` | 2026-12-02 | 0 | Old feature branch | No |
+| `staging-fixes` | 2026-12-02 | 0 | Old feature branch | No |
+| `add-website` | 2026-12-01 | 0 | PR #1 and #2 | No |
+| `cleanup` | 2026-12-01 | 0 | PR #6 | No |
+| `custom-domain` | 2026-12-01 | 0 | PR #5 | No |
+| `fix-send-timeout` | 2026-12-01 | 0 | PR #3 | No |
+| `jotform-requests` | 2026-12-01 | 0 | PR #4 | No |
+
+Every branch except `platform-backend` has 0 commits that `main` lacks, so deleting them would lose no code: each one's history lives in `main`. The backup branches only mark older points in that history. Nothing was deleted. Deleting is an owner decision.
+
+### Unresolved questions
+
+1. Results of Checks 1 to 6.
+2. Stripe key mode will likely remain UNKNOWN. A later phase could replace the secret with a known test key, which needs separate owner approval.
+3. Whether to delete the 14 fully merged branches (owner decision).
+4. Whether to turn on branch protection (owner action).
