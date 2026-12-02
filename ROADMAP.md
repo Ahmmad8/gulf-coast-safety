@@ -39,7 +39,9 @@ Status key: **Done**, **Off** (built, switched off), **Partial**, **Not started*
 |---|---|---|---|
 | 2.1 | Produce the first library videos and mark them `live` in `catalog.json` | Not started (0 of 26) | Yes |
 | 2.2 | Set up Bunny Stream and store video IDs | Not started | Yes, paid service |
-| 2.3 | Rebase `platform-backend` onto current `main` without losing the logo assets, then review it through a PR | Partial (code exists, unmerged) | Yes |
+| 2.3 | Bring the backend source into `main` and fix payment integrity (Phase 1: R1, R2, R3, R9, R10, language checks) | Done in the Phase 1 PR, pending owner merge. 32 local tests pass. See `DECISIONS.md` D5 | Owner merges |
+| 2.3b | Deploy Phase 1 to Supabase and add refund and dispute events to the Sandbox webhook | Proposal written: `docs/PHASE-1-DEPLOYMENT-PROPOSAL.md`. Not started | Yes, each step |
+| 2.3c | Decide R4 (repeated checkout safeguard), R5 (buying a topic already owned), the preview JWT setting, and the billing portal link | Analysis in D5. Not decided | Yes |
 | 2.4 | Backend environment. Confirmed in Phase 0 (`DECISIONS.md` D3): 3 functions deployed and active, all 8 tables present, secret names known, live mode has no webhook and Sandbox has 1 matching webhook. Still open: (a) whether the saved Stripe key is test or live, (b) byte-level match of deployed code with `platform-backend`, (c) the missing secrets `BUNNY_LIBRARY_ID` and `BUNNY_TOKEN_KEY` before any video plays, and `PLANS_LIVE` and `PLAN_PRICES` only when plans reopen | Partial | Yes |
 | 2.5 | End to end test in Stripe test mode (Sandbox), never with live keys: sign in, buy, webhook, library shows the topic, video plays | Not started | Yes |
 | 2.6 | Flip `MARKET_LIVE` to true | Off | Yes, payment |

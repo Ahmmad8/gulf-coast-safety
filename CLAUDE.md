@@ -12,7 +12,9 @@ The public website for Gulf Coast Safety Solutions at gcsafetygroup.com. A stati
 - `assets/`: logo, favicon, share image.
 - `CNAME`: the custom domain. Do not touch.
 
-There is no build step, no package manager and no test suite in the repo yet.
+There is no build step and no package manager for the website.
+
+Backend (Supabase): `supabase/migrations/` (database), `supabase/functions/` (each function has `handler.ts` with the logic and `index.ts` that connects Stripe and Supabase; shared rules in `_shared/`). Backend tests: `supabase/tests/run.sh` (needs Deno 2 and PostgreSQL 16; starts a throwaway local database). These tests do not cover the Supabase platform or real Stripe delivery. Never apply `supabase/tests/auth_stub.sql` or `grants.sql` to Supabase.
 
 ## Switches in index.html
 
@@ -45,4 +47,5 @@ The live domain is not reachable from Claude's cloud sandbox, so production chec
 - Never claim a feature works without a test that shows it. Never invent customers, testimonials, certifications or agreements on the site.
 - Keep the site's honest labels ("Sample listing," "Draft," "Proposed") until the thing they describe is real and the owner approves the change.
 - Ask the owner before anything involving payment, legal text, paid services, production data or deleting branches.
-- Do not merge `platform-backend` as is: it is based on an older `main` and would delete the logo assets and the market test switch.
+- Do not merge `platform-backend` as is: it is based on an older `main` and would delete the logo assets and the market test switch. Its backend files were brought into `main` by the Phase 1 PR; keep the branch until the owner decides.
+- Never deploy functions, apply migrations or change Stripe settings without the owner's separate approval (see `docs/PHASE-1-DEPLOYMENT-PROPOSAL.md`).

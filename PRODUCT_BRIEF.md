@@ -28,7 +28,7 @@ Offers shown on the site today:
 | Images | Logo, favicon and share image in `assets/` | repo root |
 | Lead capture | Jotform form `263344703498060` (production requests, embedded) and `263351579250055` (Incident Brief). Other request forms open the visitor's email app addressed to the business inbox (`LEAD_EMAIL` in `index.html`) | Jotform account |
 | Payments | Stripe live mode. See "Stripe payment links" below. Website checkout goes through the Supabase `create-checkout` function, hidden behind a test switch | Stripe account |
-| Accounts and library | Supabase magic link sign in and 3 deployed Edge Functions. Front end code is on `main`, hidden behind a test switch. Backend source is on the unmerged `platform-backend` branch | Supabase project `upxyzvdaarcdzmkjcklz` |
+| Accounts and library | Supabase magic link sign in and 3 deployed Edge Functions. Front end code is on `main`, hidden behind a test switch. Backend source is in `supabase/` (from the Phase 1 PR; before that only on the `platform-backend` branch | Supabase project `upxyzvdaarcdzmkjcklz` |
 | Video host | Bunny Stream is the planned host. Not connected. No video IDs exist in `catalog.json` | not set up |
 | SEO files | `robots.txt` and a one URL `sitemap.xml` | repo root |
 
@@ -77,7 +77,7 @@ These exist in code and are hidden from customers. They are not live features.
 ## Planned or incomplete
 
 - **Video production.** 0 of 26 library topics have a finished video.
-- **Backend source control.** Database schema and function source sit on the `platform-backend` branch. That branch is not merged, is based on an older `main`, and would remove the logo assets and the test switch if merged as is.
+- **Backend source control.** Database schema and function source sit on the `platform-backend` branch. That branch is not merged, is based on an older `main`, and would remove the logo assets and the test switch if merged as is. _[Phase 1 (D5): the backend source and its payment-integrity fixes are in the Phase 1 PR, with 32 local tests. Not deployed.]_
 - **Video host.** Bunny Stream is planned and not set up. Needed before any preview or paid video can play.
 - **Real preview button.** The front end listens for a preview click that calls the backend, but no page renders that button yet.
 - **Privacy policy.** Labeled draft on the site. No terms of service page exists. Both need the owner's legal review.

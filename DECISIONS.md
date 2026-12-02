@@ -345,3 +345,122 @@ Deployment dependency (from Phase 0): the Stripe webhook currently listens to on
 ### Customer refund policy
 
 A plain-language draft is in `docs/REFUND-POLICY-DRAFT.md`, written at the owner's request. It is **not in effect and not published**. It must be reviewed by a lawyer and approved by the owner in writing before it appears on the website or is sent to customers. _[Superseded the same day: the owner explicitly directed publishing before legal review ("go, upload it"; lawyer check later). Published at `#refunds` with a footer link. Lawyer review remains an open owner action.]_ The published page and the draft originally omitted the "chargeback lost" outcome; on 2026-12-02 the owner approved adding "If the bank decides against us, access stays removed," matching the R3 table above. It matches the R3 behavior above. Its "Notes for the owner and the lawyer" section lists 6 items to resolve, including a conflict with the site's license text ("purchased topics stay licensed").
+
+## D5. Phase 1: backend reconciliation and payment integrity
+
+Status: **implemented and tested locally; not deployed.** Work order approved by the owner on 2026-12-02 ("Everything is approved"), with Claude's amendments: the published refund page is out of scope and unchanged, R1 reviews go to a `payment_reviews` table, the website regression covers 19 routes, and tests that cannot run are reported BLOCKED.
+
+### Source reconciliation
+
+- `supabase/` and `docs/PLATFORM.md` were copied from `platform-backend` (tip `4109ad7`) **unchanged** in their own commit, so the review can see Phase 1's changes separately. Nothing else from that branch was used: its `index.html` is older than `main` and would have removed the logo and the marketplace test switch.
+- No website file changed in Phase 1 (`index.html`, `i18n-es.js`, `catalog.json`, `assets/`, `CNAME`).
+- `platform-backend` is kept, as the work order requires.
+
+### Existing decisions kept (Ask why first)
+
+| Decision | Why it exists | Phase 1 |
+|---|---|---|
+| Only `live` topics can be bought or played | Nobody pays for a video that does not exist (D2) | Kept, and tightened: the full video file must also exist for each language bought |
+| Prices come from the database | Stops price tampering in the browser | Kept |
+| Plans need the server secret `PLANS_LIVE="true"` | Second lock behind the website switch | Kept; the secret stays unset |
+| `MARKET_LIVE=false` on the website | Hides the unfinished store (D1) | Untouched |
+| `video-access` behavior | Previews public, full videos for buyers or subscribers | Unchanged; only split into `handler.ts` and `index.ts` for testing |
+| `verify_jwt` settings on the deployed functions | Supabase default at deploy | Untouched (see JWT finding below) |
+
+### What changed and why
+
+| Item | Problem (evidence) | Change |
+|---|---|---|
+| R2 | `create-checkout` cut the cart to 500 characters of Stripe metadata (`platform-backend` line 95) | Full cart stored in `checkout_carts`; Stripe metadata carries only `cart_id` and `user_id`. The webhook reads the cart from the database and checks owner, account and amount before fulfilling |
+| R1 case A | A Payment Link payment (no cart) made the webhook throw and retry forever | Recorded in `payment_reviews` as `non_marketplace`, acknowledged, nothing unlocked. Same for subscriptions without a website account, and refunds or disputes on payments that are not store orders |
+| R1 case B | A store payment with a missing or wrong account could not be fulfilled | Recorded as `marketplace_exception` with the reason (`cart_not_found`, `account_mismatch`, `account_missing`, `amount_mismatch`, `bundle_missing`, `product_missing`). Nothing unlocked. If the record cannot be saved, the webhook returns 500 so Stripe retries |
+| R3 | Refunds and disputes were not handled at all | `charge.refunded` and `charge.dispute.created`, `.updated` and `.closed` now set access per purchase, exactly as D4 says. See the event map below |
+| R9 | Any failure saving the event id was answered "Already processed" (`platform-backend` lines 75 and 76) | The event is marked processed only after its work succeeds. A failed lookup or save returns 500. All work is idempotent, so retries and duplicates are safe |
+| R10 | Entitlement, subscription and bundle writes were unchecked | Purchases and payment-state changes run inside single SQL functions: any failure rolls back everything and returns 500. Every other database call checks its error |
+| Language | An unknown language silently became English (`platform-backend` line 69) | Only `EN`, `ES`, `BOTH` are accepted; anything else is refused. A purchase also needs the full video file for each language bought; bundles need it for every topic |
+| Access model | One entitlement row per customer and topic, overwritten by each purchase | New `order_grants`: one row per purchase and topic. The entitlement is rebuilt from active grants, so refunding one purchase never removes access bought in another. `video-access` and the account page still read `entitlements`, unchanged |
+| Function lockdown | Database functions are callable through the public API by default | The 4 new functions that change access are revoked from `anon` and `authenticated` and granted only to the service role (tested) |
+
+### Stripe events used for R3
+
+Event names checked against Stripe's documentation ([event types](https://docs.stripe.com/api/events/types), [Charge](https://docs.stripe.com/api/charges/object), [Dispute](https://docs.stripe.com/api/disputes/object?lang=go)). The webhook API version is `2026-11-18.endive` (Phase 0). Payload fields used: `charge.payment_intent`, `charge.amount`, `charge.amount_refunded` (cumulative), `charge.refunded` (true only when fully refunded), `dispute.payment_intent`, `dispute.id`, `dispute.status`.
+
+| Stripe event | Access effect |
+|---|---|
+| `charge.refunded`, cumulative refund below the amount | Partial refund: access stays |
+| `charge.refunded`, cumulative refund reaches the amount, or `refunded: true` | Full refund: that purchase's access removed |
+| `charge.dispute.created` / `.updated` (in progress) | Access to that purchase paused |
+| `charge.dispute.closed`, `won` | Access restored (unless also fully refunded) |
+| `charge.dispute.closed`, `warning_closed` (inquiry never became a chargeback) | Treated as won: access restored |
+| `charge.dispute.closed`, `lost` | Access stays removed |
+
+Ordering and retries: the stored refund total never goes down, so an older refund event cannot undo a newer one. A final dispute outcome (won or lost) is never replaced by a late "open" event for the same dispute. Duplicate event ids are skipped.
+
+### Findings reviewed (analysis only, no change)
+
+**R4, repeated checkout. Classification: SHOULD FIX later, owner decision.** Verified: the browser sends a new `x-request-id` per click (`index.html` `callFn`), so 2 clicks create 2 carts and 2 Stripe Checkout pages (test 14). A click does not charge anyone. A customer would have to complete 2 Stripe pages to pay twice, and each paid page becomes its own order. Proposed safeguard: before creating a session, reuse the customer's open cart with identical items from the last 30 minutes if Stripe reports its session still open. Not built in Phase 1.
+
+**R5, buying a topic already owned. Classification: UNKNOWN, owner decision.** Current behavior: allowed; it creates a second purchase grant, and the customer keeps one entitlement. The license text says one purchase licenses one company. Choices: (a) keep allowing it; (b) refuse when the customer already has that language; (c) allow only a language upgrade (EN or ES to both) at the price difference. No rule invented.
+
+**Preview and JWT. Classification: blocker for preview launch, UNKNOWN until a platform test.** `video-access` is deployed with `verify_jwt: true` (Phase 0). Previews are designed for visitors who are not signed in, and the website then sends the publishable key, which is not a JWT, so the Supabase gateway may reject the request before the function runs. The function itself already enforces sign-in and purchase checks for full videos, so JWT verification adds no protection those checks lack. Options: (1) turn off JWT verification for `video-access` only, relying on the function's own checks; (2) have the website send a JWT for anonymous visitors; (3) require sign-in for previews. Recommended: option 1, after a platform test. Not changed; needs owner approval at deployment. The function-level preview path passes locally (test 28).
+
+**Billing portal URL. Classification: SHOULD FIX before plans reopen.** `PORTAL` (`index.html:308`) was added on 2026-12-01 in `3217b95` with no explanation, and it reuses the $250 Payment Link's token. It shows in 2 places: the plans page (only when `PLANS_LIVE` is true) and the account page (only in marketplace test mode, for a customer with a plan). No customer can see it today. Correct approaches: the customer portal login link from Stripe (Settings > Billing > Customer portal), or a server-created portal session per customer. Safe check: the owner opens the current URL (no charge possible) and compares it with the login link in Stripe. Not changed.
+
+**Missing secrets.** `PLANS_LIVE` and `PLAN_PRICES` stay unset while plans are closed. `BUNNY_LIBRARY_ID` and `BUNNY_TOKEN_KEY` stay unset; setting them needs a video host, which is a paid service the owner must approve. Not added.
+
+### Known limitations
+
+1. **Local tests are not platform tests.** They run the real handler code and the real migrations on local PostgreSQL 16, with a small auth stand-in and Stripe events signed with Stripe's HMAC scheme. They do not cover the Supabase gateway, JWT checks, the `supabase-js` calls in each `index.ts`, real Stripe delivery, or the live site.
+2. **A refund or dispute event that arrives before its purchase event** finds no order. It is recorded in `payment_reviews` for the owner, not applied automatically when the purchase arrives.
+3. **Failed or reversed refunds** are not handled: the stored refund total never goes down, so a refund that later fails keeps access removed until the owner restores it.
+4. **Signed video links already issued** keep working until they expire: 2 hours for full videos, 30 minutes for previews. Removing or pausing access stops new links only.
+5. **Disputes on subscription payments** have no store order and go to `payment_reviews`.
+6. `payment_reviews` stores the payer's email for reconciliation. Only admins can read it (tested). The privacy policy does not mention this table specifically.
+
+### Test results
+
+Local suite (`supabase/tests/run.sh`): **32 of 32 PASS**. During development the suite caught a real bug: an opened chargeback did not pause access when a payment had no earlier dispute (a SQL NULL comparison). It was fixed in the migration, and tests 19 and 20 were strengthened to check the paused step.
+
+| # | Scenario | Result |
+|---|---|---|
+| 1 | Single-topic checkout | PASS |
+| 2 | Bundle purchase | PASS |
+| 3 | Store payment with an account | PASS |
+| 4 | Non-store payment (R1 case A) | PASS |
+| 5 | Store payment, missing or wrong account (R1 case B), including a failed review save returning 500 | PASS |
+| 6 | Guest checkout not built | PASS |
+| 7 | Duplicate webhook event | PASS |
+| 8 | Event-record failure (R9) | PASS |
+| 9 | Entitlement write failure | PASS |
+| 10 | Subscription write failure | PASS |
+| 11 | Bundle lookup failure | PASS |
+| 12 | Other database failures | PASS |
+| 13 | Malformed and oversized carts; a 50-item cart stored whole | PASS |
+| 14 | Repeated checkout submission (behavior documented) | PASS |
+| 15 | Full refund (and 15b: other purchases unaffected) | PASS |
+| 16 | Partial refund | PASS |
+| 17 | Several partial refunds adding up to full | PASS |
+| 18 | Chargeback opened | PASS |
+| 19 | Chargeback won | PASS |
+| 20 | Chargeback lost | PASS |
+| 21 | Duplicate and out-of-order refund and dispute events | PASS |
+| 22 to 24 | EN, ES, BOTH with files present | PASS |
+| 25 | Missing language file refused | PASS |
+| 26 | Bundle missing a language file refused | PASS |
+| 27 | Invalid, missing, unsupported language rejected | PASS |
+| 28 | Preview without sign-in, function level | PASS. **Gateway JWT behavior: BLOCKED** (needs a platform test) |
+| 29 | Revocation stops new links; issued links last 2 hours | PASS |
+| S1 | `anon` and `authenticated` cannot call the payment functions or read reviews | PASS |
+| S2 | Customers read only their own grants and carts | PASS |
+| n/a | Real Stripe Sandbox run | **NOT PERFORMED** (needs separate owner approval) |
+| n/a | Deployed Supabase behavior | **NOT PERFORMED** (deployment not authorized) |
+
+Website regression (headless Chromium, local copy of the site): **19 of 19 routes PASS** (16 load, 3 redirect to `#home`), 0 page errors, 0 console errors. Spanish switch works. No horizontal scroll at 375 px on all 16 loading routes. The only failed network request was the embedded Jotform form, which the sandbox network blocks. Not a site defect.
+
+### Unresolved items carried forward
+
+- Stripe key mode in Supabase: UNKNOWN.
+- Deployed function code vs repository: never byte-compared; deployment of Phase 1 replaces it anyway.
+- Live Stripe has no webhook; the Sandbox webhook needs the refund and dispute events added (deployment proposal).
+- The $250 and $400 links stay active and not approved for customer use (D3 1b).
+- Preview JWT blocker, billing portal URL, R4 and R5 decisions: above.
