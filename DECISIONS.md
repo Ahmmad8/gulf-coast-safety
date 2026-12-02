@@ -250,9 +250,10 @@ Evidence labels:
 | B. 3 functions deployed | Deployed, 0 requests (screenshot from 2026-12-02) | OWNER-REPORTED | Earlier owner screenshot, D1 |
 | B. Deployed code matches source | Not yet checked | PENDING | Check 2 |
 | C. Stripe webhook, live mode | No destination configured. Workbench > Webhooks shows the empty "Add destination" page. Page shows no Sandbox banner, so it is read as live mode. The JSON box on that page is Stripe's sample illustration, not account data | OWNER-REPORTED | Owner screenshot, 2026-12-02 |
-| C. "Import · 1" button on that page | Suggests 1 webhook endpoint exists somewhere Stripe can import from, most likely test mode. Not opened | UNKNOWN | Same screenshot |
-| C. Stripe webhook, test mode | Not yet checked | PENDING | Check 3 |
-| D. Stripe key mode in Supabase | No safe method exists: Supabase never shows secret values, and no test checkout is possible (0 topics live, backend plans off) | UNKNOWN unless the owner recalls it | Check 4 |
+| C. "Import · 1" button in live mode | Most likely refers to the 1 Sandbox destination below. Not opened | Inferred, not verified | Same screenshot |
+| C. Stripe webhook, test mode (Sandbox) | 1 destination, named "energetic-rhythm", status Active. URL visible only as `https://upxyzvdaarc...`, which matches the Supabase project `upxyzvdaarcdzmkjcklz`. Full URL and subscribed events not yet seen | OWNER-REPORTED (partial) | Owner screenshot, 2026-12-02 |
+| C. Subscribed events | Expected 5 (see Check 3). Not yet seen | PENDING | Tap the destination |
+| D. Stripe key mode in Supabase | Still UNKNOWN: Supabase never shows secret values, and no test checkout is possible (0 topics live, backend plans off). Indirect evidence points to test mode: the only webhook destination in the account is in Sandbox, so the saved `STRIPE_WEBHOOK_SECRET` can only have come from a Sandbox endpoint. That says nothing certain about `STRIPE_SECRET_KEY`, which is a separate value | UNKNOWN, evidence leans test | Check 3 and 4 |
 | E. Secret names | Not yet checked. Expected names listed in Check 4 | PENDING | Check 4 |
 | F1. Website `PLANS_LIVE` | `false` | VERIFIED | `index.html` on `main` at `dd2f867` |
 | F1b. Website `MARKET_LIVE` | `false` | VERIFIED | same |
