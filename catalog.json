@@ -1,0 +1,1140 @@
+{
+ "_readme": "Catalog for gcsafetygroup.com. status: planned (no video yet), in_production, or live (video files exist and are ready to sell). Only live items are sold as finished videos. price null uses settings.topic. video and preview hold the protected host IDs once a video host is chosen.",
+ "settings": {
+  "topic": 50,
+  "bundle": 200,
+  "size": 4,
+  "both": 25,
+  "plans": {
+   "starter": 299,
+   "pro": 499,
+   "ent": 799
+  }
+ },
+ "products": [
+  {
+   "id": "fall",
+   "status": "planned",
+   "title_en": "Fall Protection: The 6 Foot Rule",
+   "title_es": "Protección contra caídas: la regla de 6 pies",
+   "hazard": "Fall Protection",
+   "industries": [
+    "construction",
+    "roofing",
+    "solar",
+    "electrical"
+   ],
+   "minutes": 8,
+   "standard": "29 CFR 1926.501",
+   "summary_en": "A framer steps back to admire his work. What the crew does in the next 3 seconds decides how the day ends.",
+   "summary_es": "Un carpintero da un paso atrás para admirar su trabajo. Lo que haga la cuadrilla en los próximos 3 segundos decide cómo termina el día.",
+   "objectives_en": [
+    "Name the 6 foot trigger height for fall protection in construction.",
+    "Choose between guardrails, safety nets and personal fall arrest for a given edge.",
+    "Inspect a harness and lanyard before each use and remove damaged gear."
+   ],
+   "objectives_es": [
+    "Nombrar la altura de 6 pies que exige protección contra caídas en construcción.",
+    "Elegir entre barandales, redes de seguridad y arnés anticaídas para un borde determinado.",
+    "Revisar el arnés y la línea de vida antes de cada uso y retirar el equipo dañado."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "ladder",
+   "status": "planned",
+   "title_en": "Ladder Safety: Three Points of Contact",
+   "title_es": "Escaleras: tres puntos de contacto",
+   "hazard": "Fall Protection",
+   "industries": [
+    "construction",
+    "electrical"
+   ],
+   "minutes": 6,
+   "standard": "29 CFR 1926.1053",
+   "summary_en": "Most ladder falls start with one small shortcut. This case walks through the setup that would have prevented it.",
+   "summary_es": "La mayoría de las caídas de escalera empiezan con un pequeño atajo. Este caso muestra la preparación que lo habría evitado.",
+   "objectives_en": [
+    "Extend side rails at least 3 feet above the landing.",
+    "Set a straight ladder at a 4 to 1 angle.",
+    "Keep one hand on the ladder while climbing and carry nothing that throws off balance."
+   ],
+   "objectives_es": [
+    "Extender los largueros al menos 3 pies arriba del descanso.",
+    "Colocar una escalera recta en ángulo de 4 a 1.",
+    "Mantener una mano en la escalera al subir y no cargar nada que quite el equilibrio."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "scaffold",
+   "status": "planned",
+   "title_en": "Scaffold Inspection Before Every Shift",
+   "title_es": "Inspección de andamios antes de cada turno",
+   "hazard": "Fall Protection",
+   "industries": [
+    "construction",
+    "oilgas",
+    "manufacturing"
+   ],
+   "minutes": 9,
+   "standard": "29 CFR 1926.451",
+   "summary_en": "A missing plank, an unpinned leg, a competent person who signed off from the truck. The inspection that matters.",
+   "summary_es": "Una tabla que falta, una pata sin pasador y una persona competente que firmó desde la camioneta. La inspección que importa.",
+   "objectives_en": [
+    "Explain why a competent person inspects the scaffold before every shift.",
+    "Recognize when fall protection is required above 10 feet on a scaffold.",
+    "Spot missing planks, missing guardrails and unsound footing."
+   ],
+   "objectives_es": [
+    "Explicar por qué una persona competente inspecciona el andamio antes de cada turno.",
+    "Reconocer cuándo se requiere protección contra caídas a más de 10 pies en un andamio.",
+    "Detectar tablas faltantes, barandales faltantes y bases inestables."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "roofedge",
+   "status": "planned",
+   "title_en": "Roof Edges and Skylights",
+   "title_es": "Bordes de techo y tragaluces",
+   "hazard": "Fall Protection",
+   "industries": [
+    "roofing",
+    "solar",
+    "construction"
+   ],
+   "minutes": 7,
+   "standard": "29 CFR 1926.501(b)(4)",
+   "summary_en": "Skylights look like solid surface from 20 feet away. Covers, guardrails and the rule for holes.",
+   "summary_es": "A 20 pies de distancia, un tragaluz parece superficie firme. Cubiertas, barandales y la regla para los huecos.",
+   "objectives_en": [
+    "Treat skylights and roof openings as holes that need covers or guardrails.",
+    "Mark covers HOLE or COVER and secure them so they cannot shift.",
+    "Size covers to hold twice the weight of workers, equipment and materials."
+   ],
+   "objectives_es": [
+    "Tratar tragaluces y aberturas del techo como huecos que necesitan cubierta o barandal.",
+    "Marcar las cubiertas con HOLE o COVER y asegurarlas para que no se muevan.",
+    "Hacer cubiertas que aguanten el doble del peso de trabajadores, equipo y materiales."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "trench",
+   "status": "planned",
+   "title_en": "Trench Collapse: 5 Feet and Deeper",
+   "title_es": "Colapso de zanjas: 5 pies o más",
+   "hazard": "Excavation",
+   "industries": [
+    "construction",
+    "oilgas",
+    "electrical"
+   ],
+   "minutes": 10,
+   "standard": "29 CFR 1926.651 and .652",
+   "summary_en": "One cubic yard of soil weighs about as much as a car. Protective systems, egress and daily inspections.",
+   "summary_es": "Una yarda cúbica de tierra pesa casi lo mismo que un carro. Sistemas de protección, salidas e inspecciones diarias.",
+   "objectives_en": [
+    "Require a protective system at 5 feet deep unless the trench is in stable rock.",
+    "Provide a ladder, ramp or stairway within 25 feet in trenches 4 feet or deeper.",
+    "Keep spoil piles and equipment at least 2 feet back from the edge."
+   ],
+   "objectives_es": [
+    "Exigir un sistema de protección a partir de 5 pies de profundidad, salvo en roca estable.",
+    "Tener escalera, rampa o escalones a no más de 25 pies en zanjas de 4 pies o más.",
+    "Mantener la tierra excavada y el equipo al menos a 2 pies del borde."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "loto",
+   "status": "planned",
+   "title_en": "Lockout Tagout: Zero Energy",
+   "title_es": "Bloqueo y etiquetado: energía cero",
+   "hazard": "Electrical",
+   "industries": [
+    "manufacturing",
+    "general",
+    "electrical",
+    "warehouse",
+    "oilgas"
+   ],
+   "minutes": 9,
+   "standard": "29 CFR 1910.147",
+   "summary_en": "A maintenance tech reaches into a conveyor someone else thought was off. Isolate, lock, verify.",
+   "summary_es": "Un técnico de mantenimiento mete la mano en una banda que otro creía apagada. Aislar, bloquear, verificar.",
+   "objectives_en": [
+    "Walk through an energy control procedure from shutdown to verification.",
+    "Explain why only the worker who applied a lock removes it.",
+    "Verify zero energy before reaching into equipment."
+   ],
+   "objectives_es": [
+    "Seguir un procedimiento de control de energía desde el apagado hasta la verificación.",
+    "Explicar por qué solo quien puso el candado puede quitarlo.",
+    "Verificar energía cero antes de meter la mano en el equipo."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "arcflash",
+   "status": "planned",
+   "title_en": "Arc Flash Awareness",
+   "title_es": "Conciencia sobre arco eléctrico",
+   "hazard": "Electrical",
+   "industries": [
+    "electrical",
+    "solar",
+    "manufacturing",
+    "general"
+   ],
+   "minutes": 8,
+   "standard": "29 CFR 1910.333 and NFPA 70E",
+   "summary_en": "Energized work permits, boundaries and the PPE category on the label.",
+   "summary_es": "Permisos para trabajo energizado, límites de seguridad y la categoría de EPP en la etiqueta.",
+   "objectives_en": [
+    "Explain when parts must be deenergized and when energized work is allowed.",
+    "Read an arc flash label and match PPE to it.",
+    "Stay outside the arc flash boundary unless qualified and protected."
+   ],
+   "objectives_es": [
+    "Explicar cuándo se deben desenergizar las partes y cuándo se permite el trabajo energizado.",
+    "Leer una etiqueta de arco eléctrico y elegir el EPP que indica.",
+    "Quedarse fuera del límite de arco eléctrico salvo que esté calificado y protegido."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "overhead",
+   "status": "planned",
+   "title_en": "Overhead Power Lines and Equipment",
+   "title_es": "Líneas eléctricas aéreas y equipos",
+   "hazard": "Electrical",
+   "industries": [
+    "construction",
+    "roofing",
+    "transport",
+    "solar"
+   ],
+   "minutes": 7,
+   "standard": "29 CFR 1926.1408",
+   "summary_en": "A boom truck, a power line and a spotter who looked away. Clearance distances that keep crews alive.",
+   "summary_es": "Un camión pluma, una línea eléctrica y un señalero que se distrajo. Las distancias que mantienen viva a la cuadrilla.",
+   "objectives_en": [
+    "Keep cranes and booms 20 feet from power lines up to 350 kV.",
+    "Assign a dedicated spotter when equipment could get closer than the minimum distance.",
+    "Treat every overhead line as energized until the utility confirms otherwise."
+   ],
+   "objectives_es": [
+    "Mantener grúas y plumas a 20 pies de líneas de hasta 350 kV.",
+    "Asignar un señalero dedicado cuando el equipo pueda acercarse más de la distancia mínima.",
+    "Tratar toda línea aérea como energizada hasta que la compañía eléctrica confirme lo contrario."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "dcsolar",
+   "status": "planned",
+   "title_en": "Solar DC Hazards on Install",
+   "title_es": "Peligros de corriente directa en instalación solar",
+   "hazard": "Electrical",
+   "industries": [
+    "solar",
+    "electrical"
+   ],
+   "minutes": 8,
+   "standard": "29 CFR 1926 Subpart K and NFPA 70E",
+   "summary_en": "Panels produce voltage the moment light hits them. Handling strings, connectors and combiner boxes.",
+   "summary_es": "Los paneles generan voltaje en cuanto les da la luz. Manejo de cadenas, conectores y cajas combinadoras.",
+   "objectives_en": [
+    "Explain why PV modules are energized whenever light hits them.",
+    "Use rated meters and insulated tools on strings and combiner boxes.",
+    "Lock out and tag circuits before work, as 1926 Subpart K requires."
+   ],
+   "objectives_es": [
+    "Explicar por qué los módulos fotovoltaicos están energizados siempre que les da la luz.",
+    "Usar medidores certificados y herramientas aisladas en cadenas y cajas combinadoras.",
+    "Bloquear y etiquetar los circuitos antes de trabajar, como exige la Subparte K de 1926."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "heat",
+   "status": "planned",
+   "title_en": "Heat Illness: Water, Rest, Shade",
+   "title_es": "Enfermedad por calor: agua, descanso, sombra",
+   "hazard": "Health Hazards",
+   "industries": [
+    "construction",
+    "roofing",
+    "solar",
+    "wind",
+    "oilgas",
+    "transport"
+   ],
+   "minutes": 6,
+   "standard": "OSHA Heat Program and General Duty Clause",
+   "summary_en": "A new hire collapses on day 3. Acclimatization, buddy checks and when to call 911.",
+   "summary_es": "Un trabajador nuevo se desploma en su tercer día. Aclimatación, revisión entre compañeros y cuándo llamar al 911.",
+   "objectives_en": [
+    "Start new workers at no more than 20 percent of a normal day in the heat, building up daily.",
+    "Use water, rest and shade on a set schedule.",
+    "Recognize heat stroke and call 911 while cooling the worker."
+   ],
+   "objectives_es": [
+    "Empezar a los trabajadores nuevos con no más del 20 por ciento de un día normal en el calor y aumentar cada día.",
+    "Usar agua, descanso y sombra con un horario fijo.",
+    "Reconocer un golpe de calor y llamar al 911 mientras se enfría al trabajador."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "silica",
+   "status": "planned",
+   "title_en": "Crystalline Silica: Cutting and Grinding",
+   "title_es": "Sílice cristalina: corte y esmerilado",
+   "hazard": "Health Hazards",
+   "industries": [
+    "construction",
+    "manufacturing"
+   ],
+   "minutes": 7,
+   "standard": "29 CFR 1926.1153 and 1910.1053",
+   "summary_en": "The dust you cannot see is the dust that scars lungs. Wet methods, vacuums and Table 1.",
+   "summary_es": "El polvo que no se ve es el que deja cicatrices en los pulmones. Métodos húmedos, aspiradoras y la Tabla 1.",
+   "objectives_en": [
+    "Use the wet methods or vacuum dust collection listed for your task.",
+    "Know the exposure limit of 50 micrograms per cubic meter over 8 hours.",
+    "Follow the written exposure control plan for your job."
+   ],
+   "objectives_es": [
+    "Usar los métodos húmedos o la aspiración de polvo indicados para su tarea.",
+    "Conocer el límite de exposición de 50 microgramos por metro cúbico en 8 horas.",
+    "Seguir el plan escrito de control de exposición de su trabajo."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "hazcom",
+   "status": "planned",
+   "title_en": "Hazard Communication and SDS",
+   "title_es": "Comunicación de peligros y hojas SDS",
+   "hazard": "Health Hazards",
+   "industries": [
+    "general",
+    "manufacturing",
+    "warehouse",
+    "oilgas",
+    "construction"
+   ],
+   "minutes": 6,
+   "standard": "29 CFR 1910.1200",
+   "summary_en": "Read the label before the label reads you. Pictograms, signal words and where the SDS lives.",
+   "summary_es": "Lea la etiqueta antes de que la etiqueta lo lea a usted. Pictogramas, palabras de advertencia y dónde están las hojas SDS.",
+   "objectives_en": [
+    "Read the 6 elements of a hazard label.",
+    "Tell the signal word Danger from Warning.",
+    "Find the Safety Data Sheet and its 16 sections."
+   ],
+   "objectives_es": [
+    "Leer los 6 elementos de una etiqueta de peligro.",
+    "Distinguir la palabra Peligro de Advertencia.",
+    "Encontrar la Hoja de Datos de Seguridad y sus 16 secciones."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "h2s",
+   "status": "planned",
+   "title_en": "Hydrogen Sulfide Awareness",
+   "title_es": "Conciencia sobre ácido sulfhídrico",
+   "hazard": "Health Hazards",
+   "industries": [
+    "oilgas"
+   ],
+   "minutes": 8,
+   "standard": "29 CFR 1910.1000 Table Z-2",
+   "summary_en": "The rotten egg smell disappears right before it becomes deadly. Monitors, wind direction and rescue rules.",
+   "summary_es": "El olor a huevo podrido desaparece justo antes de volverse mortal. Monitores, dirección del viento y reglas de rescate.",
+   "objectives_en": [
+    "Explain why smell fails as a warning once odor fatigue sets in.",
+    "Wear and bump test a personal H2S monitor.",
+    "Move upwind to the muster point on an alarm and never rescue without air."
+   ],
+   "objectives_es": [
+    "Explicar por qué el olfato deja de avisar cuando aparece la fatiga olfativa.",
+    "Usar y probar un monitor personal de H2S.",
+    "Ir contra el viento al punto de reunión cuando suene la alarma y nunca rescatar sin aire."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "confined",
+   "status": "planned",
+   "title_en": "Confined Space Entry",
+   "title_es": "Entrada a espacios confinados",
+   "hazard": "Health Hazards",
+   "industries": [
+    "oilgas",
+    "manufacturing",
+    "construction",
+    "general"
+   ],
+   "minutes": 10,
+   "standard": "29 CFR 1910.146 and 1926 Subpart AA",
+   "summary_en": "Two workers, one tank, one rescuer who went in without air. Permits, monitoring and attendants.",
+   "summary_es": "Dos trabajadores, un tanque y un rescatista que entró sin aire. Permisos, monitoreo y vigías.",
+   "objectives_en": [
+    "Identify a permit required confined space.",
+    "Test the air in order: oxygen, flammables, then toxics.",
+    "Keep the attendant outside and call rescue instead of entering."
+   ],
+   "objectives_es": [
+    "Identificar un espacio confinado que requiere permiso.",
+    "Probar el aire en orden: oxígeno, inflamables y luego tóxicos.",
+    "Mantener al vigía afuera y llamar al rescate en vez de entrar."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "respirator",
+   "status": "planned",
+   "title_en": "Respirator Fit and Use",
+   "title_es": "Ajuste y uso de respiradores",
+   "hazard": "Health Hazards",
+   "industries": [
+    "manufacturing",
+    "construction",
+    "general"
+   ],
+   "minutes": 5,
+   "standard": "29 CFR 1910.134",
+   "summary_en": "Facial hair, fit tests and cartridges that expired in the truck.",
+   "summary_es": "Vello facial, pruebas de ajuste y cartuchos que vencieron en la camioneta.",
+   "objectives_en": [
+    "Complete a medical evaluation and fit test before using a tight fitting respirator.",
+    "Do a user seal check every time you put it on.",
+    "Keep facial hair out of the seal area."
+   ],
+   "objectives_es": [
+    "Completar una evaluación médica y una prueba de ajuste antes de usar un respirador ajustado.",
+    "Hacer una revisión de sello cada vez que se lo ponga.",
+    "Mantener el vello facial fuera del área del sello."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "hearing",
+   "status": "planned",
+   "title_en": "Hearing Conservation",
+   "title_es": "Conservación auditiva",
+   "hazard": "Health Hazards",
+   "industries": [
+    "manufacturing",
+    "general",
+    "construction"
+   ],
+   "minutes": 4,
+   "standard": "29 CFR 1910.95",
+   "summary_en": "Hearing loss from noise is permanent. Where 85 decibels starts and how to wear plugs correctly.",
+   "summary_es": "La pérdida auditiva por ruido es permanente. Dónde empiezan los 85 decibeles y cómo ponerse bien los tapones.",
+   "objectives_en": [
+    "Know that 85 decibels averaged over 8 hours starts a hearing conservation program.",
+    "Insert foam earplugs correctly.",
+    "Understand why hearing tests repeat every year."
+   ],
+   "objectives_es": [
+    "Saber que un promedio de 85 decibeles en 8 horas inicia un programa de conservación auditiva.",
+    "Colocar correctamente los tapones de espuma.",
+    "Entender por qué los exámenes de audición se repiten cada año."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "forklift",
+   "status": "planned",
+   "title_en": "Forklift Operation and Pedestrians",
+   "title_es": "Operación de montacargas y peatones",
+   "hazard": "Equipment",
+   "industries": [
+    "warehouse",
+    "manufacturing",
+    "general",
+    "transport"
+   ],
+   "minutes": 9,
+   "standard": "29 CFR 1910.178",
+   "summary_en": "A tip over in a tight aisle. Load centers, seat belts and pedestrian lanes.",
+   "summary_es": "Un montacargas se voltea en un pasillo angosto. Centro de carga, cinturón de seguridad y pasillos peatonales.",
+   "objectives_en": [
+    "Complete training and an evaluation before operating, renewed at least every 3 years.",
+    "Inspect the truck before each shift.",
+    "Keep loads low and inside the stability triangle while watching for pedestrians."
+   ],
+   "objectives_es": [
+    "Completar la capacitación y evaluación antes de operar, renovada al menos cada 3 años.",
+    "Inspeccionar el montacargas antes de cada turno.",
+    "Mantener la carga baja y dentro del triángulo de estabilidad mientras vigila a los peatones."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "dock",
+   "status": "planned",
+   "title_en": "Loading Dock Safety",
+   "title_es": "Seguridad en muelles de carga",
+   "hazard": "Equipment",
+   "industries": [
+    "warehouse",
+    "transport"
+   ],
+   "minutes": 6,
+   "standard": "29 CFR 1910.178(k)",
+   "summary_en": "Trailer creep pulls the dock plate out from under a forklift. Wheel chocks and vehicle restraints.",
+   "summary_es": "El remolque se desplaza y la placa del muelle se sale bajo el montacargas. Calzas y sistemas de retención.",
+   "objectives_en": [
+    "Chock trailer wheels and set brakes before a forklift enters.",
+    "Check the dock plate is secured and rated for the load.",
+    "Watch for trailer creep and gaps at the dock edge."
+   ],
+   "objectives_es": [
+    "Calzar las llantas del remolque y poner los frenos antes de que entre un montacargas.",
+    "Verificar que la placa del muelle esté asegurada y aguante la carga.",
+    "Vigilar el desplazamiento del remolque y los huecos en el borde del muelle."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "crane",
+   "status": "planned",
+   "title_en": "Crane Rigging and Signal Person",
+   "title_es": "Aparejos de grúa y señalero",
+   "hazard": "Equipment",
+   "industries": [
+    "construction",
+    "wind",
+    "oilgas",
+    "manufacturing",
+    "solar"
+   ],
+   "minutes": 10,
+   "standard": "29 CFR 1926 Subpart CC",
+   "summary_en": "A tag line, a dropped load and a signal nobody confirmed. Rigging inspection and the qualified signal person.",
+   "summary_es": "Una cuerda guía, una carga que cae y una señal que nadie confirmó. Inspección de aparejos y el señalero calificado.",
+   "objectives_en": [
+    "Inspect rigging before each shift and remove damaged slings.",
+    "Use a qualified signal person when the operator cannot see the load.",
+    "Keep everyone out of the fall zone under a suspended load."
+   ],
+   "objectives_es": [
+    "Inspeccionar los aparejos antes de cada turno y retirar las eslingas dañadas.",
+    "Usar un señalero calificado cuando el operador no pueda ver la carga.",
+    "Mantener a todos fuera de la zona de caída bajo una carga suspendida."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "guarding",
+   "status": "planned",
+   "title_en": "Machine Guarding",
+   "title_es": "Protección de maquinaria",
+   "hazard": "Equipment",
+   "industries": [
+    "manufacturing",
+    "general"
+   ],
+   "minutes": 6,
+   "standard": "29 CFR 1910.212",
+   "summary_en": "The guard was removed to clear one jam. Point of operation hazards and who may adjust guards.",
+   "summary_es": "Quitaron la guarda para destapar un atasco. Peligros en el punto de operación y quién puede ajustar las guardas.",
+   "objectives_en": [
+    "Identify point of operation, nip point and rotating part hazards.",
+    "Lock out instead of removing a guard to clear a jam.",
+    "Report missing or damaged guards before running the machine."
+   ],
+   "objectives_es": [
+    "Identificar peligros en el punto de operación, puntos de pellizco y partes giratorias.",
+    "Bloquear la máquina en vez de quitar una guarda para destapar un atasco.",
+    "Reportar guardas faltantes o dañadas antes de usar la máquina."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "tools",
+   "status": "planned",
+   "title_en": "Hand and Power Tools",
+   "title_es": "Herramientas manuales y eléctricas",
+   "hazard": "Equipment",
+   "industries": [
+    "construction",
+    "general",
+    "roofing",
+    "electrical"
+   ],
+   "minutes": 5,
+   "standard": "29 CFR 1926.300",
+   "summary_en": "Missing guards, damaged cords and the wrong blade for the job.",
+   "summary_es": "Guardas faltantes, cables dañados y el disco equivocado para el trabajo.",
+   "objectives_en": [
+    "Inspect cords and guards before each use.",
+    "Use ground fault protection on construction sites.",
+    "Match the blade or bit to the tool and the material."
+   ],
+   "objectives_es": [
+    "Revisar cables y guardas antes de cada uso.",
+    "Usar protección contra fallas a tierra en las obras.",
+    "Usar el disco o la broca correctos para la herramienta y el material."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "tower",
+   "status": "planned",
+   "title_en": "Wind Tower Climbing and Rescue",
+   "title_es": "Ascenso y rescate en torres eólicas",
+   "hazard": "Fall Protection",
+   "industries": [
+    "wind"
+   ],
+   "minutes": 10,
+   "standard": "29 CFR 1910.140 and 1910.269",
+   "summary_en": "Ladder climb systems, 100 percent tie off and the self rescue plan at 300 feet.",
+   "summary_es": "Sistemas de ascenso, amarre al 100 por ciento y el plan de autorrescate a 300 pies.",
+   "objectives_en": [
+    "Use the ladder climb system and stay tied off 100 percent of the time.",
+    "Inspect personal fall protection before each use.",
+    "Know the self rescue and rescue plan before climbing."
+   ],
+   "objectives_es": [
+    "Usar el sistema de ascenso y estar amarrado el 100 por ciento del tiempo.",
+    "Revisar el equipo personal anticaídas antes de cada uso.",
+    "Conocer el plan de autorrescate y rescate antes de subir."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "workzone",
+   "status": "planned",
+   "title_en": "Struck By: Work Zones and Backing",
+   "title_es": "Golpeado por: zonas de trabajo y reversa",
+   "hazard": "Driving",
+   "industries": [
+    "construction",
+    "transport",
+    "oilgas",
+    "solar"
+   ],
+   "minutes": 7,
+   "standard": "29 CFR 1926 Subpart G",
+   "summary_en": "A dump truck backs up with no spotter. Blind spots, high visibility gear and traffic control.",
+   "summary_es": "Un camión de volteo da reversa sin señalero. Puntos ciegos, ropa de alta visibilidad y control de tráfico.",
+   "objectives_en": [
+    "Never back a vehicle with a blocked rear view without an alarm or a spotter.",
+    "Wear high visibility gear near traffic.",
+    "Set traffic control that follows the MUTCD."
+   ],
+   "objectives_es": [
+    "Nunca dar reversa con la vista trasera bloqueada sin alarma o señalero.",
+    "Usar ropa de alta visibilidad cerca del tráfico.",
+    "Instalar el control de tráfico según el MUTCD."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "driving",
+   "status": "planned",
+   "title_en": "Defensive Driving for Crews",
+   "title_es": "Manejo defensivo para cuadrillas",
+   "hazard": "Driving",
+   "industries": [
+    "transport",
+    "oilgas",
+    "solar",
+    "wind",
+    "construction"
+   ],
+   "minutes": 8,
+   "standard": "OSHA Motor Vehicle Safety guidance",
+   "summary_en": "Motor vehicle crashes are a leading cause of work deaths. Fatigue, phones and pre trip checks.",
+   "summary_es": "Los choques de vehículos son una de las principales causas de muerte en el trabajo. Cansancio, teléfonos y revisión antes de salir.",
+   "objectives_en": [
+    "Complete a pre trip inspection.",
+    "Keep the phone out of reach while driving.",
+    "Recognize fatigue and plan rest stops."
+   ],
+   "objectives_es": [
+    "Hacer una inspección antes de salir.",
+    "Mantener el teléfono fuera de alcance al manejar.",
+    "Reconocer el cansancio y planear descansos."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "fire",
+   "status": "planned",
+   "title_en": "Fire Extinguishers and Hot Work",
+   "title_es": "Extintores y trabajo en caliente",
+   "hazard": "Emergency",
+   "industries": [
+    "general",
+    "manufacturing",
+    "oilgas",
+    "construction",
+    "roofing"
+   ],
+   "minutes": 6,
+   "standard": "29 CFR 1910.157 and 1910.252",
+   "summary_en": "A torch, a roof and a fire watch who left at lunch. PASS method and hot work permits.",
+   "summary_es": "Un soplete, un techo y un vigía de fuego que se fue a comer. El método PASS y los permisos de trabajo en caliente.",
+   "objectives_en": [
+    "Use the PASS method on a portable extinguisher.",
+    "Check extinguishers monthly.",
+    "Keep a fire watch for at least 30 minutes after hot work."
+   ],
+   "objectives_es": [
+    "Usar el método PASS con un extintor portátil.",
+    "Revisar los extintores cada mes.",
+    "Mantener un vigía de fuego al menos 30 minutos después del trabajo en caliente."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  },
+  {
+   "id": "eap",
+   "status": "planned",
+   "title_en": "Emergency Action Plans",
+   "title_es": "Planes de acción de emergencia",
+   "hazard": "Emergency",
+   "industries": [
+    "general",
+    "manufacturing",
+    "warehouse",
+    "construction"
+   ],
+   "minutes": 5,
+   "standard": "29 CFR 1910.38",
+   "summary_en": "Where to meet, who counts heads and who calls. Drill it before you need it.",
+   "summary_es": "Dónde reunirse, quién cuenta a la gente y quién llama. Practíquelo antes de necesitarlo.",
+   "objectives_en": [
+    "Know your evacuation route and meeting point.",
+    "Know who accounts for every worker after an evacuation.",
+    "Know how to report a fire or emergency."
+   ],
+   "objectives_es": [
+    "Conocer su ruta de evacuación y punto de reunión.",
+    "Saber quién cuenta a cada trabajador después de una evacuación.",
+    "Saber cómo reportar un incendio o una emergencia."
+   ],
+   "languages": [
+    "EN",
+    "ES"
+   ],
+   "price": null,
+   "subscription_eligible": true,
+   "thumbnail": null,
+   "video": {
+    "en": null,
+    "es": null
+   },
+   "preview": {
+    "en": null,
+    "es": null
+   }
+  }
+ ],
+ "bundles": [
+  {
+   "id": "heights",
+   "title_en": "Working at Heights Pack",
+   "title_es": "Paquete de trabajo en alturas",
+   "topics": [
+    "fall",
+    "ladder",
+    "scaffold",
+    "roofedge"
+   ]
+  },
+  {
+   "id": "electric",
+   "title_en": "Electrical Hazards Pack",
+   "title_es": "Paquete de riesgos eléctricos",
+   "topics": [
+    "loto",
+    "arcflash",
+    "overhead",
+    "dcsolar"
+   ]
+  },
+  {
+   "id": "warehouse4",
+   "title_en": "Warehouse Essentials Pack",
+   "title_es": "Paquete esencial de almacén",
+   "topics": [
+    "forklift",
+    "dock",
+    "hazcom",
+    "eap"
+   ]
+  },
+  {
+   "id": "summer",
+   "title_en": "Summer Jobsite Pack",
+   "title_es": "Paquete de verano en obra",
+   "topics": [
+    "heat",
+    "silica",
+    "workzone",
+    "driving"
+   ]
+  }
+ ]
+}
