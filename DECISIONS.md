@@ -272,6 +272,7 @@ Evidence labels:
 | H. Mapping | Exact URL match from the Stripe API: `aFaeVd57...03` = Crew (`starter`), `5kQaEX43...04` = Company (`pro`), `14AcN543...05` = Enterprise (`ent`). All 3 now inactive | VERIFIED | Stripe API |
 | H. Billing portal URL | The site's `PORTAL` URL `billing.stripe.com/p/login/9B6cN5bvU2066j532Z7Zu00` reuses the exact token of the **$250 payment link** (`buy.stripe.com/9B6cN5bvU2066j532Z7Zu00`). A real customer portal login link is configured separately in Stripe, so this URL is probably not a working portal link. Not opened. It only shows to signed-in marketplace users, which no customer can reach today | UNKNOWN, likely broken | Stripe API + `index.html:308` |
 | Repository: `main` protection | Not protected. No rulesets | VERIFIED | GitHub API, below |
+| Repository: `main` protection, after owner action | Ruleset "Protect main" (id 28574766), enforcement **active**, targets the default branch. Rules: restrict deletions, block force pushes, require a pull request (0 approvals required). Created by the owner on 2026-12-02 | VERIFIED | GitHub API `rules/branches/main` |
 | Repository: branches | 16 branches including `main`. All except `platform-backend` are fully contained in `main` | VERIFIED | git, below |
 
 ### Repository and branch protection report (VERIFIED)
@@ -315,4 +316,4 @@ Every branch except `platform-backend` has 0 commits that `main` lacks, so delet
 2. Phase 1 dependency: when refund and dispute handling (R3) is built, this webhook must also subscribe to the matching refund and dispute events. That is a Stripe setting change, for the deployment proposal.
 2a. Stripe key mode will likely remain UNKNOWN. A later phase could replace the secret with a known test key, which needs separate owner approval.
 3. Whether to delete the 13 old branches that are fully merged and unused (the 6 backups and 7 old feature branches). Owner decision.
-4. Whether to turn on branch protection (owner action).
+4. ~~Whether to turn on branch protection.~~ Done by the owner on 2026-12-02, verified.
