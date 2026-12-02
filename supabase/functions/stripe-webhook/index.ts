@@ -3,7 +3,8 @@
 import Stripe from "npm:stripe@17";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!);
+const STRIPE_KEY = Deno.env.get("STRIPE_SECRET_KEY");
+const stripe = STRIPE_KEY ? new Stripe(STRIPE_KEY) : null;
 const crypto = Stripe.createSubtleCryptoProvider();
 const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
@@ -61,11 +62,12 @@ async function recordSubscription(sub: Stripe.Subscription) {
 }
 
 Deno.serve(async (req) => {
+  if (!stripe || !Deno.env.get("STRIPE_WEBHOOK_SECRET")) return new Response("Payments are not configured", { status: 503 });
   const sig = req.headers.get("Stripe-Signature");
   const body = await req.text();
   let event: Stripe.Event;
   try {
-    event = await stripe.webhooks.constructEventAsync(body, sig!, Deno.env.get("STRIPE_WEBHOOK_SECRET")!, undefined, crypto);
+    event = await stripe!.webhooks.constructEventAsync(body, sig!, Deno.env.get("STRIPE_WEBHOOK_SECRET")!, undefined, crypto);
   } catch {
     return new Response("Invalid signature", { status: 400 });
   }

@@ -5,7 +5,8 @@ import Stripe from "npm:stripe@17";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const SITE = Deno.env.get("SITE_URL") ?? "https://gcsafetygroup.com";
-const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!);
+const STRIPE_KEY = Deno.env.get("STRIPE_SECRET_KEY");
+const stripe = STRIPE_KEY ? new Stripe(STRIPE_KEY) : null;
 const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const cors = {
   "Access-Control-Allow-Origin": SITE,
@@ -21,6 +22,7 @@ const LANGS = new Set(["EN", "ES", "BOTH"]);
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+  if (!stripe) return json({ error: "Checkout is not set up yet. Please email stacy@gcsafetygroup.com." }, 503);
 
   const token = (req.headers.get("Authorization") ?? "").replace("Bearer ", "");
   const { data: auth } = await admin.auth.getUser(token);
@@ -41,7 +43,7 @@ Deno.serve(async (req) => {
     const prices = JSON.parse(Deno.env.get("PLAN_PRICES") ?? "{}") as Record<string, string>;
     const price = prices[plan.id];
     if (!price || Deno.env.get("PLANS_LIVE") !== "true") return json({ error: "This plan is not open yet." }, 400);
-    const session = await stripe.checkout.sessions.create({
+    const session = await stripe!.checkout.sessions.create({
       mode: "subscription",
       customer_email: user.email,
       client_reference_id: user.id,
@@ -85,7 +87,7 @@ Deno.serve(async (req) => {
   }
   if (!lines.length) return json({ error: "Your cart is empty." }, 400);
 
-  const session = await stripe.checkout.sessions.create({
+  const session = await stripe!.checkout.sessions.create({
     mode: "payment",
     customer_email: user.email,
     client_reference_id: user.id,
