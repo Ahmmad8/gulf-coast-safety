@@ -411,15 +411,15 @@ Ordering and retries: the stored refund total never goes down, so an older refun
 ### Known limitations
 
 1. **Local tests are not platform tests.** They run the real handler code and the real migrations on local PostgreSQL 16, with a small auth stand-in and Stripe events signed with Stripe's HMAC scheme. They do not cover the Supabase gateway, JWT checks, the `supabase-js` calls in each `index.ts`, real Stripe delivery, or the live site.
-2. **A refund or dispute event that arrives before its purchase event** finds no order. It is recorded in `payment_reviews` for the owner, not applied automatically when the purchase arrives.
-3. **Failed or reversed refunds** are not handled: the stored refund total never goes down, so a refund that later fails keeps access removed until the owner restores it.
+2. **A refund or dispute event that arrives before its purchase event** finds no order. It is recorded in `payment_reviews` for the owner, not applied automatically when the purchase arrives. _[Superseded by the review corrections below: this was a defect, not a limitation. Fixed: early events are now saved and applied when the purchase lands (tests 30 to 33).]_
+3. **Failed or reversed refunds** are not handled: the stored refund total never goes down, so a refund that later fails keeps access removed until the owner restores it. Owner procedure: see "Review corrections" below.
 4. **Signed video links already issued** keep working until they expire: 2 hours for full videos, 30 minutes for previews. Removing or pausing access stops new links only.
 5. **Disputes on subscription payments** have no store order and go to `payment_reviews`.
-6. `payment_reviews` stores the payer's email for reconciliation. Only admins can read it (tested). The privacy policy does not mention this table specifically.
+6. `payment_reviews` stores the payer's email for reconciliation. Only admins can read it (tested). The privacy policy does not mention this table specifically. **Legal-review dependency:** added to roadmap item 1.2. The published refund policy is unchanged.
 
 ### Test results
 
-Local suite (`supabase/tests/run.sh`): **32 of 32 PASS**. During development the suite caught a real bug: an opened chargeback did not pause access when a payment had no earlier dispute (a SQL NULL comparison). It was fixed in the migration, and tests 19 and 20 were strengthened to check the paused step.
+Local suite (`supabase/tests/run.sh`), first submission: **32 of 32 PASS** (current total after the review corrections: 40 of 40, below). During development the suite caught a real bug: an opened chargeback did not pause access when a payment had no earlier dispute (a SQL NULL comparison). It was fixed in the migration, and tests 19 and 20 were strengthened to check the paused step.
 
 | # | Scenario | Result |
 |---|---|---|
@@ -456,6 +456,30 @@ Local suite (`supabase/tests/run.sh`): **32 of 32 PASS**. During development the
 | n/a | Deployed Supabase behavior | **NOT PERFORMED** (deployment not authorized) |
 
 Website regression (headless Chromium, local copy of the site): **19 of 19 routes PASS** (16 load, 3 redirect to `#home`), 0 page errors, 0 console errors. Spanish switch works. No horizontal scroll at 375 px on all 16 loading routes. The only failed network request was the embedded Jotform form, which the sandbox network blocks. Not a site defect.
+
+### Review corrections (ChatGPT review of PR #11, owner approved 2026-12-02)
+
+| # | Finding | Classification | Cause (Ask why first) | Correction |
+|---|---|---|---|---|
+| 1 | A refund or dispute arriving before the purchase event was flagged as "not from the store" and never applied; the purchase then granted access | MUST FIX (agreed) | Not intentional. `record_marketplace_purchase` was meant to apply earlier payment states, but `apply_payment_state` only stored state on an existing order, so an early event saved nothing. Claude documented it as a limitation and left a SQL comment claiming it was applied | Refund and dispute facts are now stored by payment id in `payment_refunds` and `payment_disputes`, with or without an order. `sync_order_access` derives the order's state from those facts, so a purchase that lands later picks them up. A per-payment lock (`pg_advisory_xact_lock`) in both functions prevents a same-moment refund and purchase from missing each other. Review rows now say the event is "saved; applied automatically if the store purchase arrives later" |
+| 2 | `db.sh` accepted a `GCS_PGDATA` override and ran `rm -rf` on it | SHOULD FIX (agreed) | The override was added for parallel runs, with no safeguard | Override removed. The folder is made by `mktemp -d /tmp/gcs-pgtest.XXXXXX` with a marker file; `stop` deletes only a path matching that pattern that is a real directory containing the marker |
+| 3 | A different dispute id overwrote the stored dispute; a stale "won" for one dispute could restore access while another stayed open | SHOULD FIX (agreed) | Claude assumed one live dispute per payment. No Stripe evidence confirms that, so it is treated as UNKNOWN | Each dispute has its own row. Across all disputes on a payment: any lost means access removed; else any open means paused; else won means restored. A final won or lost is never replaced. A stale event changes only its own dispute |
+| 4a | Failed or reversed refunds | Limitation kept | The stored refund total never goes down, by design, so an older event cannot undo a newer refund | **Owner procedure:** if Stripe shows a refund as failed, send Claude the payment id (starts with `pi_`) and the amount actually refunded. Claude prepares a one-time correction (set `payment_refunds.refunded_cents`, then run `select public.sync_order_access(id) from orders where stripe_payment_intent = '<pi>'`) for the owner's approval. No admin screen |
+| 4b | Payer email stored in `payment_reviews` | Legal dependency | Needed to reconcile payments that are not store orders | Admin-only access tested (S1). Added to the privacy policy legal review (roadmap 1.2). Refund policy unchanged |
+| 4c | `video-access/index.ts` ignored database read errors | SHOULD FIX (small) | Original code read only `data`, so an error looked like "not found" or "no access". It failed closed (never handed out a link) but gave a misleading message and no log | Read errors now throw; the handler returns 500 "We could not check your access right now" and logs the error. An invalid sign-in token still means "not signed in" |
+
+New tests: 30 (full refund before purchase), 31 (chargeback opened before purchase), 32 (chargeback lost before purchase), 33 (duplicate and out-of-order early events, including a repeated purchase event), 34 (2 disputes: a stale win never unpauses the other; one lost keeps access removed), 35 (2 disputes both won restores access), 36 (`video-access` read error returns 500 and is logged), 37 (cleanup refuses `/`, an empty path, an unrelated folder, and a lookalike folder without the marker). Tests 21 and S1 were extended to cover the new tables.
+
+Evidence the new tests target the defect: run against the original migration, tests 30 to 35 all FAIL. They fail at once because the tables they rely on do not exist there, so this shows the old schema could not satisfy them; it is not a step-by-step replay of the old logic.
+
+**Current results: 40 of 40 PASS** (`supabase/tests/run.sh`, Deno 2.9.6, PostgreSQL 16). Lint and format checks pass. Website regression rerun: 19 of 19 routes PASS, 0 page or console errors, Spanish switch works, no horizontal scroll at 375 px (16 routes); the embedded Jotform request is blocked by the sandbox network.
+
+Remaining BLOCKED or NOT PERFORMED:
+
+- BLOCKED: preview behavior at the Supabase gateway (`verify_jwt`), needs a platform test.
+- NOT PERFORMED: a same-moment race between a refund and a purchase. The advisory lock is in place, but a timing test would be unreliable.
+- NOT PERFORMED: real Stripe Sandbox run (needs owner approval).
+- NOT PERFORMED: deployed Supabase behavior (deployment not authorized).
 
 ### Unresolved items carried forward
 

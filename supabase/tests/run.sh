@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Phase 1 backend tests: fresh local PostgreSQL, all migrations, then the Deno test suite.
-# Needs PostgreSQL 16 binaries and Deno 2. Touches nothing outside a temp folder.
+# Needs PostgreSQL 16 binaries and Deno 2. Uses only a temp folder made by db.sh.
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-"$HERE/db.sh" start >/dev/null || { echo "BLOCKED: could not start local PostgreSQL"; exit 2; }
-trap '"$HERE/db.sh" stop' EXIT
-cd "$HERE" && deno test --allow-net --allow-env --allow-read --allow-sys --node-modules-dir=none backend.test.ts "$@"
+DIR=$("$HERE/db.sh" start | tail -1) || { echo "BLOCKED: could not start local PostgreSQL"; exit 2; }
+trap '"$HERE/db.sh" stop "$DIR"' EXIT
+cd "$HERE" && deno test --allow-net --allow-env --allow-read --allow-run --allow-write=/tmp --allow-sys --node-modules-dir=none backend.test.ts "$@"

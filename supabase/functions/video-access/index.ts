@@ -16,25 +16,31 @@ Deno.serve(createVideoHandler({
   sign: (id, s) => bunnySign(LIB, KEY, id, s),
   store: {
     async getProduct(id) {
-      const { data } = await admin.from("products").select("status,subscription_eligible").eq("id", id).maybeSingle();
+      const { data, error } = await admin.from("products").select("status,subscription_eligible").eq("id", id).maybeSingle();
+      if (error) throw error;
       return data;
     },
     async getMedia(id, lang) {
-      const { data } = await admin.from("product_media").select("bunny_video_id,bunny_preview_id")
+      const { data, error } = await admin.from("product_media").select("bunny_video_id,bunny_preview_id")
         .eq("product_id", id).eq("lang", lang).maybeSingle();
+      if (error) throw error;
       return data;
     },
     async getUser(token) {
-      const { data } = await admin.auth.getUser(token);
+      const { data, error } = await admin.auth.getUser(token);
+      if (error) return null; // an invalid or expired token means "not signed in"
       return data?.user ? { id: data.user.id } : null;
     },
     async getEntitlement(userId, productId) {
-      const { data } = await admin.from("entitlements").select("lang").eq("user_id", userId).eq("product_id", productId)
+      const { data, error } = await admin.from("entitlements").select("lang").eq("user_id", userId).eq("product_id", productId)
         .maybeSingle();
+      if (error) throw error;
       return data;
     },
     async getSubscription(userId) {
-      const { data } = await admin.from("subscriptions").select("status,current_period_end").eq("user_id", userId).maybeSingle();
+      const { data, error } = await admin.from("subscriptions").select("status,current_period_end").eq("user_id", userId)
+        .maybeSingle();
+      if (error) throw error;
       return data;
     },
   },

@@ -21,10 +21,10 @@ The migration must go first: the new functions call database functions that only
 ## Step 2: migration
 
 - File: `supabase/migrations/20261203000000_payment_integrity.sql` (new; it does not edit the 2 migrations already applied).
-- Adds 3 tables (`checkout_carts`, `order_grants`, `payment_reviews`), 4 columns and a status rule on `orders`, and 7 functions. The 4 functions that change access are callable only by the service role.
+- Adds 5 tables (`checkout_carts`, `order_grants`, `payment_reviews`, `payment_refunds`, `payment_disputes`), 3 columns and a status rule on `orders`, and 7 functions. The 4 functions that change access are callable only by the service role.
 - Compatibility: Phase 0 found 0 function requests, so `orders` should be empty. The new `orders_status_check` rule allows only the statuses the new code writes; an existing row with any other status would make the migration fail safely (nothing applied). Check before applying: `select status, count(*) from orders group by 1`.
 - Tested: applied cleanly on PostgreSQL 16 after the 2 existing migrations, in the local suite.
-- Rollback: restore the step 1 backup, or drop the 3 new tables, the 7 new functions, the 4 new `orders` columns and `orders_status_check`. No existing data is changed by the migration.
+- Rollback: restore the step 1 backup, or drop the 5 new tables, the 7 new functions, the 3 new `orders` columns and `orders_status_check`. No existing data is changed by the migration.
 
 ## Step 3: functions
 
@@ -59,7 +59,7 @@ Live mode has no webhook today. **Do not add a live webhook** until the owner ap
 
 1. Supabase: the 3 functions show the new versions; the 3 new tables exist.
 2. Database: as `anon`, calling `apply_payment_state` is refused.
-3. Stripe Sandbox: use **Send test events** on the webhook for `charge.refunded` and `charge.dispute.created`. Expected: HTTP 200, and a new row in `payment_reviews` ("not from the website store"), because Stripe's sample events match no order.
+3. Stripe Sandbox: use **Send test events** on the webhook for `charge.refunded` and `charge.dispute.created`. Expected: HTTP 200, and a new row in `payment_reviews` ("no store order yet"), because Stripe's sample events match no order.
 4. `create-checkout` with no sign in returns 401.
 5. A full Sandbox purchase test needs a live topic with a video file, a video host and a test key: **NOT PART OF THIS PROPOSAL.**
 

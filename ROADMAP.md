@@ -28,7 +28,7 @@ Status key: **Done**, **Off** (built, switched off), **Partial**, **Not started*
 | # | Item | Status | Owner approval |
 |---|---|---|---|
 | 1.1 | Confirm the Jotform production form delivers to the business inbox and send one test submission | Not started | No |
-| 1.2 | Finish the privacy policy and add terms of service | Partial (draft only) | Yes, legal |
+| 1.2 | Finish the privacy policy and add terms of service. Include: the backend stores the payer's email in `payment_reviews` for payment reconciliation (admin-only) | Partial (draft only) | Yes, legal |
 | 1.2b | Refund policy | Published 2026-12-02 at `#refunds` by owner decision, **before legal review**. Next: lawyer review, then update the page if needed. Spanish version not yet written | Partial: live, unreviewed | Yes, legal |
 | 1.3 | Real pages per route for SEO (or prerendered HTML) and a full sitemap | Not started | Yes, major change |
 | 1.4 | Add sample work (a real finished video or clip) once one exists | Not started | Yes |

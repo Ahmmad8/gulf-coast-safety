@@ -26,7 +26,7 @@ const TOKENS: Record<string, { id: string; email: string }> = {
 };
 
 async function reset() {
-  await sql`truncate order_grants, entitlements, orders, checkout_carts, payment_reviews, webhook_events, subscriptions, test_flags cascade`;
+  await sql`truncate order_grants, entitlements, orders, checkout_carts, payment_reviews, payment_refunds, payment_disputes, webhook_events, subscriptions, test_flags cascade`;
   await sql`update products set status = 'planned'`;
   await sql`delete from product_media`;
   // Live topics: fall (EN+ES), ladder (EN+ES), scaffold (EN only), roofedge (EN+ES), loto (EN+ES, preview EN)
@@ -599,11 +599,11 @@ Deno.test({
     await deliver("charge.refunded", charge(b, 5000, 5000, true));
     await deliver("charge.refunded", charge(b, 5000, 2000));
     assertEquals((await orderBy(b)).refunded_cents, 5000);
-    // KNOWN LIMITATION (D5): a refund event that arrives before its purchase event finds no order.
-  // It is recorded in payment_reviews for the owner, not applied automatically later.
+    // An early refund (no order yet) is saved and flagged for the owner; tests 30 to 33 cover applying it later.
     const pi = "pi_early";
     await deliver("charge.refunded", charge(pi, 5000, 5000, true));
     assertEquals((await reviews()).at(-1)?.kind, "non_marketplace");
+    assertEquals((await sql`select refunded_cents from payment_refunds where payment_intent = ${pi}`)[0].refunded_cents, 5000);
     const dup = await deliver("charge.refunded", charge(b, 5000, 5000, true), dbWebhookStore, "evt_ref_dup");
     const dup2 = await deliver("charge.refunded", charge(b, 5000, 5000, true), dbWebhookStore, "evt_ref_dup");
     assertEquals([dup.status, dup2.text], [200, "Already processed"]);
@@ -738,6 +738,13 @@ Deno.test({
         return await tx.unsafe("select * from payment_reviews");
       });
       assertEquals(rows.length, 0, `${role} must not see payment_reviews`);
+      for (const t of ["payment_refunds", "payment_disputes"]) {
+        const r2 = await sql.begin(async (tx) => {
+          await tx.unsafe(`set local role ${role}`);
+          return await tx.unsafe(`select * from ${t}`);
+        });
+        assertEquals(r2.length, 0, `${role} must not see ${t}`);
+      }
     }
   },
 });
@@ -754,6 +761,160 @@ Deno.test({
       return [await tx.unsafe("select * from order_grants"), await tx.unsafe("select * from checkout_carts")];
     });
     assertEquals([rows[0].length, rows[1].length], [0, 0]);
+  },
+});
+
+// ------------------------------------------------------------------ Phase 1 review fixes
+/** Checkout, then deliver the given early events, then the purchase event. */
+async function earlyThenPurchase(events: [string, Record<string, unknown>][], pi: string) {
+  const s = await paidSession([{ kind: "v", id: "fall", lang: "EN" }], "token-u1", pi);
+  for (const [type, obj] of events) assertEquals((await deliver(type, obj)).status, 200);
+  assertEquals((await deliver("checkout.session.completed", s)).status, 200);
+  return await orderBy(pi);
+}
+
+Deno.test({
+  name: "30 full refund that arrives BEFORE the purchase event: no access once the purchase lands",
+  ...opts,
+  fn: async () => {
+    await reset();
+    const o = await earlyThenPurchase([["charge.refunded", charge("pi_e30", 5000, 5000, true)]], "pi_e30");
+    assertEquals([o.status, o.refunded_cents, await ent(U1, "fall")], ["refunded", 5000, null]);
+    assertMatch((await reviews())[0].reason, /applied automatically if the store purchase arrives/);
+  },
+});
+
+Deno.test({
+  name: "31 chargeback opened BEFORE the purchase event: access paused once the purchase lands",
+  ...opts,
+  fn: async () => {
+    await reset();
+    const o = await earlyThenPurchase([["charge.dispute.created", dispute("pi_e31", "needs_response")]], "pi_e31");
+    const g = (await sql`select status from order_grants where order_id = ${o.id}`)[0].status;
+    assertEquals([o.status, g, await ent(U1, "fall")], ["disputed", "paused", null]);
+  },
+});
+
+Deno.test({
+  name: "32 chargeback lost BEFORE the purchase event: access stays removed",
+  ...opts,
+  fn: async () => {
+    await reset();
+    const o = await earlyThenPurchase([
+      ["charge.dispute.created", dispute("pi_e32", "needs_response")],
+      ["charge.dispute.closed", dispute("pi_e32", "lost")],
+    ], "pi_e32");
+    assertEquals([o.status, await ent(U1, "fall")], ["dispute_lost", null]);
+  },
+});
+
+Deno.test({
+  name: "33 duplicate and out-of-order early events never restore access wrongly",
+  ...opts,
+  fn: async () => {
+    await reset();
+    // Same dispute: final 'lost' first, then a late 'open', then a duplicate of the refund, all before the purchase.
+    const o = await earlyThenPurchase([
+      ["charge.dispute.closed", dispute("pi_e33", "lost")],
+      ["charge.dispute.created", dispute("pi_e33", "needs_response")],
+      ["charge.refunded", charge("pi_e33", 5000, 2000)],
+      ["charge.refunded", charge("pi_e33", 5000, 1000)],
+    ], "pi_e33");
+    assertEquals([o.status, o.refunded_cents, await ent(U1, "fall")], ["dispute_lost", 2000, null]);
+    // The purchase event delivered again (a retry with a new event id) still grants nothing.
+    const s2 = {
+      id: o.stripe_session_id,
+      mode: "payment",
+      payment_status: "paid",
+      metadata: { cart_id: o.cart_id, user_id: U1 },
+      amount_total: 5000,
+      currency: "usd",
+      payment_intent: "pi_e33",
+    };
+    assertEquals((await deliver("checkout.session.completed", s2)).status, 200);
+    assertEquals([(await orders()).length, await ent(U1, "fall")], [1, null]);
+  },
+});
+
+Deno.test({
+  name: "34 two disputes on one payment: a stale 'won' for one never unpauses the other",
+  ...opts,
+  fn: async () => {
+    await reset();
+    const pi = await bought("EN");
+    await deliver("charge.dispute.created", dispute(pi, "needs_response", "dp_A"));
+    await deliver("charge.dispute.created", dispute(pi, "needs_response", "dp_B"));
+    await deliver("charge.dispute.closed", dispute(pi, "won", "dp_A")); // A won, B still open
+    assertEquals([(await orderBy(pi)).dispute_status, await ent(U1, "fall")], ["open", null]);
+    await deliver("charge.dispute.created", dispute(pi, "needs_response", "dp_A")); // stale event for A
+    assertEquals((await sql`select status from payment_disputes where dispute_id = 'dp_A'`)[0].status, "won");
+    await deliver("charge.dispute.closed", dispute(pi, "lost", "dp_B")); // B lost
+    await deliver("charge.dispute.closed", dispute(pi, "won", "dp_A")); // A won again (duplicate outcome)
+    assertEquals([(await orderBy(pi)).dispute_status, await ent(U1, "fall")], ["lost", null]);
+  },
+});
+
+Deno.test({
+  name: "35 two disputes both won: access restored",
+  ...opts,
+  fn: async () => {
+    await reset();
+    const pi = await bought("EN");
+    await deliver("charge.dispute.created", dispute(pi, "needs_response", "dp_A"));
+    await deliver("charge.dispute.created", dispute(pi, "needs_response", "dp_B"));
+    await deliver("charge.dispute.closed", dispute(pi, "won", "dp_B"));
+    assertEquals(await ent(U1, "fall"), null);
+    await deliver("charge.dispute.closed", dispute(pi, "won", "dp_A"));
+    assertEquals([(await orderBy(pi)).status, await ent(U1, "fall")], ["paid", "EN"]);
+  },
+});
+
+Deno.test({
+  name: "36 video-access database read error returns 500, not 'not found' or 'no access', and logs it",
+  ...opts,
+  fn: async () => {
+    await reset();
+    const logged: string[] = [];
+    for (const m of ["getProduct", "getMedia", "getEntitlement"] as const) {
+      const h = createVideoHandler({
+        store: failing(dbVideoStore, m),
+        site: "https://gcsafetygroup.com",
+        sign: async () => "x",
+        log: (msg) => logged.push(msg),
+      });
+      const res = await h(
+        new Request("http://local/video-access", {
+          method: "POST",
+          body: JSON.stringify({ productId: "fall", lang: "EN", mode: "full" }),
+          headers: { Authorization: "Bearer token-u1" },
+        }),
+      );
+      assertEquals(res.status, 500, m);
+    }
+    assertEquals(logged.length, 3);
+  },
+});
+
+Deno.test({
+  name: "37 test cleanup refuses any folder it did not create",
+  ...opts,
+  fn: async () => {
+    const stop = async (dir: string) =>
+      (await new Deno.Command("bash", { args: [new URL("./db.sh", import.meta.url).pathname, "stop", dir], stderr: "piped" }).output()).code;
+    const decoy = await Deno.makeTempDir({ prefix: "gcs-pgtest-decoy" });
+    const lookalike = "/tmp/gcs-pgtest.ABCDEF";
+    await Deno.mkdir(lookalike, { recursive: true });
+    try {
+      assertEquals(await stop(decoy), 1);
+      assertEquals(await stop(lookalike), 1); // right name, no marker
+      assertEquals(await stop("/"), 1);
+      assertEquals(await stop(""), 1);
+      assert((await Deno.stat(decoy)).isDirectory);
+      assert((await Deno.stat(lookalike)).isDirectory);
+    } finally {
+      await Deno.remove(decoy, { recursive: true });
+      await Deno.remove(lookalike, { recursive: true });
+    }
   },
 });
 

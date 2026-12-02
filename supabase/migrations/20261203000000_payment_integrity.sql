@@ -25,13 +25,34 @@ create policy carts_read on public.checkout_carts for select using (user_id = au
 -- ---------------------------------------------------------------- R3: order payment state
 alter table public.orders
   add column cart_id uuid references public.checkout_carts(id),
+  -- Summary columns, always derived from payment_refunds and payment_disputes by sync_order_access.
   add column refunded_cents int not null default 0 check (refunded_cents >= 0),
-  add column dispute_id text,
   add column dispute_status text check (dispute_status in ('open', 'won', 'lost'));
 alter table public.orders
   add constraint orders_status_check
   check (status in ('paid', 'partially_refunded', 'refunded', 'disputed', 'dispute_lost'));
 create index orders_payment_intent_idx on public.orders (stripe_payment_intent);
+
+-- Refund and dispute FACTS, stored by Stripe payment id whether or not the order exists yet.
+-- An event that arrives before its purchase event is therefore applied when the purchase lands
+-- (Phase 1 review, finding 1). Each dispute has its own row, so a stale event for one dispute
+-- can never change another dispute's state (finding 3).
+create table public.payment_refunds (
+  payment_intent text primary key,
+  refunded_cents int not null check (refunded_cents >= 0), -- Stripe's cumulative amount_refunded; never lowered
+  updated_at timestamptz not null default now()
+);
+create table public.payment_disputes (
+  dispute_id text primary key,
+  payment_intent text not null,
+  status text not null check (status in ('open', 'won', 'lost')), -- a final won or lost is never replaced
+  updated_at timestamptz not null default now()
+);
+create index payment_disputes_payment_intent_idx on public.payment_disputes (payment_intent);
+alter table public.payment_refunds enable row level security;
+alter table public.payment_disputes enable row level security;
+create policy refunds_admin on public.payment_refunds for all using (public.is_admin()) with check (public.is_admin());
+create policy disputes_admin on public.payment_disputes for all using (public.is_admin()) with check (public.is_admin());
 
 -- One row per product per order. Access is the sum of a customer's active grants,
 -- so refunding one purchase never removes access bought in a different purchase.
@@ -119,17 +140,29 @@ language sql immutable as $$
          end
 $$;
 
--- Applies an order's payment state to its grants and refreshes the affected entitlements.
+-- Works out an order's payment state from the stored facts, applies it to the order's grants
+-- and refreshes the affected entitlements. Dispute rule across all disputes on the payment:
+-- any lost -> lost; else any open -> open; else any won -> won; else none.
 create function public.sync_order_access(p_order uuid) returns void
 language plpgsql security definer set search_path = public as $$
-declare o record; g record;
+declare o record; g record; v_refunded int; v_dispute text;
 begin
   select * into o from public.orders where id = p_order;
+  select coalesce((select refunded_cents from public.payment_refunds where payment_intent = o.stripe_payment_intent), 0)
+    into v_refunded;
+  select case
+           when bool_or(status = 'lost') then 'lost'
+           when bool_or(status = 'open') then 'open'
+           when bool_or(status = 'won') then 'won'
+         end
+    into v_dispute
+    from public.payment_disputes where payment_intent = o.stripe_payment_intent;
   update public.orders
-     set status = public.order_status(o.amount_cents, o.refunded_cents, o.dispute_status)
+     set refunded_cents = v_refunded, dispute_status = v_dispute,
+         status = public.order_status(o.amount_cents, v_refunded, v_dispute)
    where id = p_order;
   update public.order_grants
-     set status = public.order_access(o.amount_cents, o.refunded_cents, o.dispute_status), updated_at = now()
+     set status = public.order_access(o.amount_cents, v_refunded, v_dispute), updated_at = now()
    where order_id = p_order;
   for g in select user_id, product_id from public.order_grants where order_id = p_order loop
     perform public.refresh_entitlement(g.user_id, g.product_id);
@@ -148,6 +181,11 @@ declare
   c record; it jsonb; ids text[]; pid text; v_order uuid;
   wanted jsonb := '{}'::jsonb;
 begin
+  -- Same per-payment lock as apply_payment_state, so a refund or dispute arriving at the same
+  -- moment as the purchase is either seen by this sync or applies itself to the new order.
+  if p_payment_intent is not null then
+    perform pg_advisory_xact_lock(hashtextextended('gcs-payment:' || p_payment_intent, 0));
+  end if;
   select * into c from public.checkout_carts where id = p_cart for update;
   if not found then return jsonb_build_object('result', 'exception', 'reason', 'cart_not_found'); end if;
   if p_user is null or c.user_id <> p_user then
@@ -189,45 +227,48 @@ begin
 
   update public.checkout_carts set status = 'paid', stripe_session_id = coalesce(stripe_session_id, p_session) where id = p_cart;
 
-  -- Applies any refund or dispute that arrived before this purchase event.
+  -- Applies refund and dispute facts already stored for this payment, including events that
+  -- arrived before this purchase event (tests 30 to 33).
   perform public.sync_order_access(v_order);
   return jsonb_build_object('result', 'ok', 'order_id', v_order);
 end $$;
 
 -- ---------------------------------------------------------------- refunds and disputes (R3)
--- p_refunded: Stripe's cumulative amount_refunded (never lowers the stored value, so
---             out-of-order refund events are safe).
--- p_dispute:  'open', 'won' or 'lost'. A final outcome (won or lost) is never replaced by an
---             older 'open' event for the same dispute.
--- Returns {"result":"ok"} or {"result":"no_order"} when the payment did not come from the store.
+-- Records a refund or dispute fact for a Stripe payment, then updates the order if it exists.
+-- p_refunded: Stripe's cumulative amount_refunded. The stored value never goes down, so an
+--             older refund event cannot undo a newer one.
+-- p_dispute:  'open', 'won' or 'lost' for dispute p_dispute_id. A dispute that already reached
+--             won or lost keeps that outcome; a late event for it changes nothing.
+-- Returns {"result":"ok"} when an order exists, or {"result":"no_order"}: the fact is still saved
+-- and is applied automatically if the store purchase arrives later.
 create function public.apply_payment_state(
   p_payment_intent text, p_refunded int, p_dispute_id text, p_dispute text
 ) returns jsonb
 language plpgsql security definer set search_path = public as $$
-declare o record;
+declare v_order uuid;
 begin
   if p_payment_intent is null then return jsonb_build_object('result', 'no_order'); end if;
-  select * into o from public.orders where stripe_payment_intent = p_payment_intent for update;
-  if not found then return jsonb_build_object('result', 'no_order'); end if;
+  perform pg_advisory_xact_lock(hashtextextended('gcs-payment:' || p_payment_intent, 0));
 
   if p_refunded is not null then
-    update public.orders set refunded_cents = greatest(refunded_cents, p_refunded) where id = o.id;
+    insert into public.payment_refunds (payment_intent, refunded_cents) values (p_payment_intent, p_refunded)
+    on conflict (payment_intent) do update
+       set refunded_cents = greatest(public.payment_refunds.refunded_cents, excluded.refunded_cents), updated_at = now();
   end if;
 
   if p_dispute is not null then
-    if o.dispute_id is null or o.dispute_id = p_dispute_id then
-      -- coalesce: with no earlier dispute the status is NULL, and NULL IN (...) would skip the update.
-      if not (coalesce(o.dispute_status, '') in ('won', 'lost') and p_dispute = 'open') then
-        update public.orders set dispute_id = p_dispute_id, dispute_status = p_dispute where id = o.id;
-      end if;
-    else
-      -- A second, different dispute on the same payment: a new open dispute takes over.
-      update public.orders set dispute_id = p_dispute_id, dispute_status = p_dispute where id = o.id;
-    end if;
+    if p_dispute_id is null then raise exception 'dispute event without a dispute id'; end if;
+    insert into public.payment_disputes (dispute_id, payment_intent, status) values (p_dispute_id, p_payment_intent, p_dispute)
+    on conflict (dispute_id) do update
+       set status = case when public.payment_disputes.status in ('won', 'lost') then public.payment_disputes.status
+                         else excluded.status end,
+           updated_at = now();
   end if;
 
-  perform public.sync_order_access(o.id);
-  return jsonb_build_object('result', 'ok', 'order_id', o.id);
+  select id into v_order from public.orders where stripe_payment_intent = p_payment_intent limit 1;
+  if v_order is null then return jsonb_build_object('result', 'no_order'); end if;
+  perform public.sync_order_access(v_order);
+  return jsonb_build_object('result', 'ok', 'order_id', v_order);
 end $$;
 
 -- ---------------------------------------------------------------- lock the functions down

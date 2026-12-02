@@ -19,6 +19,7 @@ export type VideoDeps = {
   sign: (videoId: string, seconds: number) => Promise<string>;
   site: string;
   now?: () => Date;
+  log?: (msg: string, extra?: unknown) => void;
 };
 
 export const PREVIEW_SECONDS = 60 * 30;
@@ -34,7 +35,20 @@ export function createVideoHandler(d: VideoDeps) {
     new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
   const now = d.now ?? (() => new Date());
 
+  const log = d.log ?? ((m: string, e?: unknown) => console.error(m, e));
+
   return async (req: Request): Promise<Response> => {
+    try {
+      return await handle(req);
+    } catch (e) {
+      // A database read failed. Fail closed (no link) but say so honestly and log it,
+      // instead of telling the customer the video does not exist or is not theirs.
+      log("video-access read failed", e);
+      return json({ error: "We could not check your access right now. Try again in a minute." }, 500);
+    }
+  };
+
+  async function handle(req: Request): Promise<Response> {
     if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
     if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
     let productId: string, lang: string, mode: string;
@@ -68,7 +82,7 @@ export function createVideoHandler(d: VideoDeps) {
     if (!allowed) return json({ error: "Your account does not include this video in this language." }, 403);
     if (!media?.bunny_video_id) return json({ error: "The video file has not been uploaded yet." }, 404);
     return json({ url: await d.sign(media.bunny_video_id, FULL_SECONDS) });
-  };
+  }
 }
 
 /** Bunny Stream token-authenticated embed URL. */

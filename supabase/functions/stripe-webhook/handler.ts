@@ -10,6 +10,8 @@
 //   acknowledged, never treated as an error. A store payment with a missing or wrong account
 //   is recorded as an exception for the owner and never unlocks anything.
 // - R3: refunds and disputes update access per purchase.
+//   Refund and dispute facts are saved by payment id even before the purchase event arrives,
+//   so an early refund or chargeback is applied when the purchase lands.
 
 export type PurchaseResult = { result: "ok"; order_id: string } | { result: "exception"; reason: string };
 export type StateResult = { result: "ok"; order_id: string } | { result: "no_order" };
@@ -174,11 +176,15 @@ export function createWebhookHandler(d: WebhookDeps) {
           dispute: null,
         });
         if (r.result === "no_order") {
-          return review("non_marketplace", "Refund for a payment that did not come from the website store.", {
-            amount_cents: o.amount_refunded ?? null,
-            currency: o.currency ?? null,
-            details: { payment_intent: idOf(o.payment_intent) },
-          });
+          return review(
+            "non_marketplace",
+            "Refund for a payment with no store order yet. Saved; applied automatically if the store purchase arrives later.",
+            {
+              amount_cents: o.amount_refunded ?? null,
+              currency: o.currency ?? null,
+              details: { payment_intent: idOf(o.payment_intent) },
+            },
+          );
         }
         return;
       }
@@ -195,11 +201,15 @@ export function createWebhookHandler(d: WebhookDeps) {
           dispute: outcome,
         });
         if (r.result === "no_order") {
-          return review("non_marketplace", "Dispute on a payment that did not come from the website store.", {
-            amount_cents: o.amount ?? null,
-            currency: o.currency ?? null,
-            details: { payment_intent: idOf(o.payment_intent), charge: idOf(o.charge), status: o.status },
-          });
+          return review(
+            "non_marketplace",
+            "Dispute on a payment with no store order yet. Saved; applied automatically if the store purchase arrives later.",
+            {
+              amount_cents: o.amount ?? null,
+              currency: o.currency ?? null,
+              details: { payment_intent: idOf(o.payment_intent), charge: idOf(o.charge), status: o.status },
+            },
+          );
         }
         return;
       }
