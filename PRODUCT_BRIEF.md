@@ -94,7 +94,10 @@ These exist in code and are hidden from customers. They are not live features.
 ## Resolved by Phase 0 (D3, 2026-12-02)
 
 - **Database tables:** all 8 present, `products` has 26 rows. OWNER-REPORTED (screenshots).
-- **Supabase secrets:** 9 names. `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` set. `PLANS_LIVE`, `PLAN_PRICES`, `BUNNY_LIBRARY_ID`, `BUNNY_TOKEN_KEY`, `SITE_URL` and `BOTH_LANG_CENTS` not set. VERIFIED (names only, through the Supabase API).
+- **Supabase secrets:** 9 names. VERIFIED (names only, through the Supabase API).
+  - Set: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, plus 7 Supabase defaults.
+  - Missing and needed by a feature: `PLANS_LIVE` and `PLAN_PRICES` (plan checkout; missing keeps plans closed, as intended), `BUNNY_LIBRARY_ID` and `BUNNY_TOKEN_KEY` (video playback; no video host yet).
+  - Not set but covered by code defaults: `SITE_URL` (defaults to `https://gcsafetygroup.com`) and `BOTH_LANG_CENTS` (defaults to 2500).
 - **Stripe webhook:** live mode has none. Sandbox has 1 active endpoint at `.../functions/v1/stripe-webhook`, listening to the 5 events the code handles. OWNER-REPORTED (screenshots).
 - **Function deployment:** 3 functions active, versions and timestamps recorded. VERIFIED (Supabase API).
 

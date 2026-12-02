@@ -39,7 +39,7 @@ Status key: **Done**, **Off** (built, switched off), **Partial**, **Not started*
 | 2.1 | Produce the first library videos and mark them `live` in `catalog.json` | Not started (0 of 26) | Yes |
 | 2.2 | Set up Bunny Stream and store video IDs | Not started | Yes, paid service |
 | 2.3 | Rebase `platform-backend` onto current `main` without losing the logo assets, then review it through a PR | Partial (code exists, unmerged) | Yes |
-| 2.4 | Functions `create-checkout`, `stripe-webhook`, `video-access` are deployed (owner screenshot 2026-12-02, 0 requests). Still to confirm: tables exist, which secrets are set (names only), whether the Stripe key is test or live, and that deployed code matches `platform-backend` | Partial | Yes |
+| 2.4 | Backend environment. Confirmed in Phase 0 (`DECISIONS.md` D3): 3 functions deployed and active, all 8 tables present, secret names known, live mode has no webhook and Sandbox has 1 matching webhook. Still open: (a) whether the saved Stripe key is test or live, (b) byte-level match of deployed code with `platform-backend`, (c) the missing secrets `BUNNY_LIBRARY_ID` and `BUNNY_TOKEN_KEY` before any video plays, and `PLANS_LIVE` and `PLAN_PRICES` only when plans reopen | Partial | Yes |
 | 2.5 | End to end test in Stripe test mode (Sandbox), never with live keys: sign in, buy, webhook, library shows the topic, video plays | Not started | Yes |
 | 2.6 | Flip `MARKET_LIVE` to true | Off | Yes, payment |
 | 2.7 | Replace or delete the browser-only admin panel | Off | Yes |
