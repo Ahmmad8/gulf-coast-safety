@@ -65,9 +65,11 @@ These exist in code and are hidden from customers. They are not live features.
 - **Partner program.** Terms are proposals only.
 - **SEO.** Hash routing means search engines see one URL. The sitemap lists only the home page.
 
-## Unknowns the owner should confirm
+## Open questions and owner answers (2026-12-02)
 
-1. Whether the Stripe Payment Links in the code are live mode or test mode.
-2. Whether the Supabase migrations and functions from `platform-backend` were ever deployed.
-3. Whether the OSHA Top 10 list on the intel page (commented as preliminary FY2026 data from osha.gov/top10) matches OSHA's published figures. This audit did not verify it.
-4. Whether the presenter named on the custom production page has agreed to appear in marketing.
+1. **Stripe mode.** Owner believes the Stripe links are not live mode and states that nothing should be live right now. Not verified in the Stripe dashboard. Treat as unconfirmed until someone checks.
+2. **Supabase deployment.** Owner believes the `platform-backend` migrations and functions were deployed earlier. Not verified. Before relying on it, check the Supabase dashboard for the 8 tables and 3 functions.
+3. **OSHA Top 10 figures.** Not checked by the owner or this audit. Needs a check against osha.gov/top10 before it is used in sales material.
+4. **Presenter "Brian".** A fictional AI presenter created by the owner. The site already says "Brian is our AI presenter, produced with HeyGen," so no consent issue. Keep that disclosure wherever Brian appears.
+
+Owner rule: nothing goes live (payments, accounts, subscriptions) until the owner approves it in writing.
