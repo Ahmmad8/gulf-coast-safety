@@ -35,7 +35,7 @@ Setting `MARKET_LIVE=true` (or visiting with `?market=1`, which only affects tha
 
 - **Unfinished work:** yes. Customers would see a cart for 26 topics with no video. Based on the backend code (point 6), checkout should refuse them, so the visible result would be an error, not a charge.
 - **Security:** the front end switch is **not** a security control. Anyone can add `?market=1` today. Protection has to come from the backend.
-- **Payment risk outside this switch:** the 3 monthly plan Stripe Payment Links (`PLAN_LINKS`) and the billing portal link sit in the page source as plain URLs. Hiding them with `PLANS_LIVE=false` does not stop someone who reads the source from opening them. Stripe mode is **confirmed live** (see the 2026-12-02 check below). A person who opens one of these links from the source can subscribe and be charged for a plan whose library does not exist.
+- **Payment risk outside this switch:** the 3 monthly plan Stripe Payment Links (`PLAN_LINKS`) and the billing portal link sit in the page source as plain URLs. Hiding them with `PLANS_LIVE=false` does not stop someone who reads the source from opening them. Stripe mode is **confirmed live** (see the 2026-12-02 check below). A person who opens one of these links from the source can subscribe and be charged for a plan whose library does not exist. _[Superseded 2026-12-02 by D3: the 3 plan links were deactivated through the Stripe API on the owner's instruction and verified inactive; see D3 item G.]_
 
 ### 6. Safeguards independent of the switch
 
@@ -54,12 +54,12 @@ These are in the code on the `platform-backend` branch (commits `93d6b34`, `4109
 
 **Supabase check, 2026-12-02 (owner screenshot of Edge Functions, project "GcSafety", branch main):** `create-checkout`, `stripe-webhook` and `video-access` are deployed, all updated "5 hours ago," with no requests recorded.
 
-Still **unknown**: whether the deployed code is identical to the `platform-backend` branch (the dashboard list does not show code), whether the database migrations ran, and which secrets (Stripe keys, webhook secret, Bunny keys, `PLANS_LIVE`) are set. Until those are checked, the safeguards above are expected, not verified. None of them covers the Stripe Payment Links in point 5, because those links skip the backend entirely.
+Still **unknown**: whether the deployed code is identical to the `platform-backend` branch (the dashboard list does not show code), whether the database migrations ran, and which secrets (Stripe keys, webhook secret, Bunny keys, `PLANS_LIVE`) are set. Until those are checked, the safeguards above are expected, not verified. None of them covers the Stripe Payment Links in point 5, because those links skip the backend entirely. _[Superseded 2026-12-02 by D3: all 8 tables present (owner-reported) and secret names verified; see D3 items A and E. The byte-level code match remains unknown; see D3 item B.]_
 
 ### Open items for review
 
-- Functions deployed: **confirmed** 2026-12-02. Code match with `platform-backend`, migrations and secrets: **unknown.**
-- ~~Decide whether the plan Payment Links should stay active while plans are closed.~~ Resolved 2026-12-02: owner deactivated them in Stripe. Whether the URLs should also come out of the site source is for ChatGPT to classify and the owner to decide.
+- Functions deployed: **confirmed** 2026-12-02. Code match with `platform-backend`, migrations and secrets: **unknown.** _[Superseded 2026-12-02 by D3: tables present, secret names verified, code match still unknown with strong timestamp evidence; see D3 items A, B and E.]_
+- ~~Decide whether the plan Payment Links should stay active while plans are closed.~~ Reported resolved 2026-12-02, but the Phase 0 recheck (D3) found all 3 still Active. **Reopened.** _[Superseded 2026-12-02 by D3: after the recheck, the 3 plan links were deactivated through the Stripe API on the owner's instruction and verified inactive. Current status: resolved; see D3 item G.]_ Whether the URLs should also come out of the site source is for ChatGPT to classify and the owner to decide.
 
 ### Stripe check, 2026-12-02 (owner screenshots)
 
@@ -72,12 +72,14 @@ Still **unknown**: whether the deployed code is identical to the `platform-backe
   - 2 Safety Topics, 4 Custom Videos (English and Spanish), $250: Active
   - Custom safety training videos, customer chooses price: Deactivated
 - Payment volume on every link: none.
-- The site source holds 3 `buy.stripe.com` links (`PLAN_LINKS`). Whether those 3 URLs are exactly the 3 plan links above is **unknown**: the screenshots do not show the URLs. The $250 and $400 links do not appear in the site source.
+- The site source holds 3 `buy.stripe.com` links (`PLAN_LINKS`). Whether those 3 URLs are exactly the 3 plan links above is **unknown**: the screenshots do not show the URLs. The $250 and $400 links do not appear in the site source. _[Superseded 2026-12-02 by D3: the Stripe API matched all 3 URLs exactly; see D3 item H.]_
 - This corrects the owner's earlier belief that the links were test mode.
 
 ### Action taken, 2026-12-02
 
 The owner deactivated the 3 monthly plan Payment Links (Crew, Company, Enterprise) in the live Stripe dashboard. Reported by the owner; not independently verified by Claude. Anyone opening those URLs should now see that the link is no longer available. To reopen plans later, reactivate them in Stripe and flip `PLANS_LIVE` only with the owner's written approval. The $250 and $400 production package links stay active in Stripe. Owner confirmed on 2026-12-02 that they are not sent to anyone and are not on the site. The owner plans to send prospects to the website instead of using these links directly.
+
+**Correction (Phase 0 recheck, 2026-12-02 8:20 to 8:22):** the live payment links list shows Crew, Company and Enterprise as **Active**, and all 3 URLs from the site source open working live checkout pages. The earlier deactivation did not take effect. See D3, items G and H.
 
 ## D2. Individual video sales and the made-to-order idea
 
@@ -124,9 +126,11 @@ Backend line numbers refer to the `platform-backend` branch (`supabase/functions
 
 ### Unknowns
 
-- Whether the deployed functions match the `platform-backend` source.
-- Whether the database tables exist and which secrets are set, including whether the Stripe key in Supabase is test or live.
-- Whether a Stripe webhook endpoint is configured.
+_Status of the first 3 items as of Phase 0 is in D3. The list below is kept as originally written._
+
+- Whether the deployed functions match the `platform-backend` source. _[Superseded 2026-12-02 by D3: still unknown at byte level; timestamps match; D3 item B.]_
+- Whether the database tables exist and which secrets are set, including whether the Stripe key in Supabase is test or live. _[Superseded 2026-12-02 by D3: tables present, secret names verified; key mode still unknown; D3 items A, D and E.]_
+- Whether a Stripe webhook endpoint is configured. _[Superseded 2026-12-02 by D3: none in live mode; 1 in Sandbox matching the code; D3 item C.]_
 - Why the $250 and $400 links were created and what they were meant for.
 - Whether the license text on the site (`index.html:298`, `LICENSE`) was ever approved by the owner or a lawyer.
 - How long it actually takes to produce one finished library video in 2 languages.
@@ -144,7 +148,7 @@ Backend line numbers refer to the `platform-backend` branch (`supabase/functions
 
 | # | Risk | Evidence | Applies to |
 |---|---|---|---|
-| R1 | A payment made through the $250 or $400 Payment Link, if the webhook endpoint is configured, fails in `recordPurchase` with "checkout session has no user." The handler returns 500 and deletes the event, so Stripe retries it again and again, and no order is recorded | `stripe-webhook` lines 16, 17, 82, 90 to 94. Payment Links create `mode: payment` sessions without `user_id` | Existing, if the webhook is configured (unknown) |
+| R1 | A payment made through the $250 or $400 Payment Link, if the webhook endpoint is configured, fails in `recordPurchase` with "checkout session has no user." The handler returns 500 and deletes the event, so Stripe retries it again and again, and no order is recorded | `stripe-webhook` lines 16, 17, 82, 90 to 94. Payment Links create `mode: payment` sessions without `user_id` | Existing, if the webhook is configured (unknown at the time). _[Superseded 2026-12-02 by D3: live mode has no webhook, so R1 cannot fire in live mode today; it can in Sandbox; D3 item C.]_ |
 | R2 | `create-checkout` cuts the cart list to 500 characters (line 95). A cart of about 12 or more topics produces broken JSON, the webhook fails with 500 on every retry, and a paying customer gets no order and no access | `create-checkout` line 95, `stripe-webhook` line 18 | Existing, any large cart |
 | R3 | Refunds do not remove access | No refund events handled | Existing |
 | R4 | Duplicate charges from double clicks are not fully blocked: the front end makes a new request id on every click (`index.html:582`), so Stripe's idempotency key differs each time. A customer would still have to finish 2 separate Stripe pages to pay twice | `index.html:582`, `create-checkout` line 98 | Existing, low |
@@ -161,7 +165,7 @@ Backend line numbers refer to the `platform-backend` branch (`supabase/functions
 
 **C. Made-to-order fulfillment.** (1) Partly. An order can be stored, but access is granted at payment and nothing tracks production. (2) The column would accept a status, but nothing uses one. (3) Not to an order. The finished file attaches to the topic, which then serves every buyer. That works for a generic library topic. **It does not work for a customer branded video**, which needs its own file per customer. (4) Today only by signing in at `#account`. No email. (5) Nothing handles it: no due date, no cancel, no refund handling. (6) See the phased proposal below.
 
-**D. Stripe.** (1) Unknown. They never appeared in the repo. (2) No. No website checkout or fulfillment uses them. If the webhook is configured, a payment through them would fail as described in R1. (3) Yes. They are priced as 2 or 4 custom branded topics, not single library topics. They carry no customer account, so no order or access would be recorded, and a buyer would expect their logo. **Do not reuse them for individual video sales.** (4) Server built Stripe Checkout through `create-checkout`: signed in customer, price from the database, order and access recorded by the signed webhook. For made-to-order, consider Stripe's manual capture (authorize at order, charge on delivery) so a missed delivery needs no refund. Stripe card authorizations expire after a limited time (usually 7 days for online card payments). Confirm the current limit with Stripe, and a lawyer should confirm it fits the terms. (5) Yes. `create-checkout` already works that way; the plan links are the only payment URLs in the source. (6) Already in place: event dedup (`webhook_events`), a unique order per Stripe session, prices from the database, signature check. Still needed: fixes for R1 to R5, a stable idempotency key per cart, and a stored due date and fulfillment status.
+**D. Stripe.** (1) Unknown. They never appeared in the repo. (2) No. No website checkout or fulfillment uses them. If the webhook is configured, a payment through them would fail as described in R1. _[Superseded 2026-12-02 by D3: no live webhook exists; D3 item C. The links are marked not for customer use; D3 item 1b.]_ (3) Yes. They are priced as 2 or 4 custom branded topics, not single library topics. They carry no customer account, so no order or access would be recorded, and a buyer would expect their logo. **Do not reuse them for individual video sales.** (4) Server built Stripe Checkout through `create-checkout`: signed in customer, price from the database, order and access recorded by the signed webhook. For made-to-order, consider Stripe's manual capture (authorize at order, charge on delivery) so a missed delivery needs no refund. Stripe card authorizations expire after a limited time (usually 7 days for online card payments). Confirm the current limit with Stripe, and a lawyer should confirm it fits the terms. (5) Yes. `create-checkout` already works that way; the plan links are the only payment URLs in the source. (6) Already in place: event dedup (`webhook_events`), a unique order per Stripe session, prices from the database, signature check. Still needed: fixes for R1 to R5, a stable idempotency key per cart, and a stored due date and fulfillment status.
 
 ### Option A versus Option B
 
@@ -214,7 +218,7 @@ Before payment, a made-to-order customer must be told:
 
 | Phase | Work | Depends on | Complexity |
 |---|---|---|---|
-| 0 | Owner confirms in Supabase: tables exist, secret names set, and the Stripe key is test or live. Owner confirms whether a Stripe webhook endpoint exists | Owner, about 10 minutes | Low |
+| 0 | Owner confirms in Supabase: tables exist, secret names set, and the Stripe key is test or live. Owner confirms whether a Stripe webhook endpoint exists. _[Superseded 2026-12-02 by D3: done as Phase 0; results in D3.]_ | Owner, about 10 minutes | Low |
 | 1 | Bring `platform-backend` into `main` through a PR without losing the logo, so deployed code has source control. Fix R1 (ignore sessions without a user), R2 (store the cart server side instead of in 500 characters), R3 (refunds remove access) | Phase 0 | Medium |
 | 2 | Video host account (paid, owner approval). Upload 3 to 5 finished topics with 30 second previews. Real preview button and real player in place of the simulated one | Owner approves the host; videos produced | Medium |
 | 3 | Test mode end to end in Stripe Sandbox: preview, sign in, buy, webhook, library, play, refund | Phases 1 and 2 | Low to medium |
@@ -229,3 +233,87 @@ Before payment, a made-to-order customer must be told:
 4. Which 3 to 5 topics to finish first.
 5. Who does the legal review, and when.
 6. What to do with the active $250 and $400 links, given R1.
+
+## D3. Phase 0 environment verification
+
+Status: **owner checks complete; ready for review.** Work order approved by the owner on 2026-12-02, after PR #7 merged (2026-12-02 14:05 UTC, merge commit `dd2f867`). Owner steps are in `docs/phase-0-owner-checks.md`.
+
+Evidence labels:
+
+- **VERIFIED:** Claude checked it directly (repository, GitHub API).
+- **OWNER-REPORTED:** the owner checked it in an account Claude cannot reach and supplied a screenshot or statement.
+- **UNKNOWN:** not established. The reason is given.
+- **PENDING:** the owner check has not been done yet.
+
+### Status table
+
+| Item | Finding | Label | Evidence |
+|---|---|---|---|
+| A. All 8 tables | **Present** (owner screenshots; Claude did not query the database): `bundles`, `entitlements`, `orders`, `product_media`, `products`, `profiles`, `subscriptions`, `webhook_events` (schema public). No other tables listed | OWNER-REPORTED | Owner screenshots 8:12 and 8:18 |
+| A. `products` rows | 26, matching the seed file | OWNER-REPORTED | Owner statement |
+| B. 3 functions deployed | Deployed, 0 requests (screenshot from 2026-12-02) | OWNER-REPORTED | Earlier owner screenshot, D1 |
+| B. `create-checkout` details | Deployed "7 hours ago", 0 invocations in the last hour, 0% error rates. The function page has Overview, Logs, **Code** and Settings tabs and a Download button | OWNER-REPORTED | Owner screenshot 8:19 |
+| B. Function versions | `video-access` v5 (deployed 07:36:47 UTC), `create-checkout` v6 (created 07:36:47, updated 07:37:39), `stripe-webhook` v6 (created 07:37:00, updated 07:37:39). All `ACTIVE` | VERIFIED | Supabase API `list functions` |
+| B. Deployed code matches source | Byte comparison not possible: the function body exceeds the connector's size limit. **Strong circumstantial match:** commit `4109ad7` (07:37:28 UTC) changed exactly `create-checkout` and `stripe-webhook`, and exactly those 2 were redeployed 11 seconds later; `video-access`, untouched by that commit, kept its earlier version | UNKNOWN (byte level), consistent with `platform-backend` tip | git + Supabase API |
+| B. JWT setting | `create-checkout` and `video-access` require a JWT (`verify_jwt: true`); `stripe-webhook` does not (correct: Stripe cannot send one). Possible issue for Phase 1: anonymous preview requests send the publishable key, which is not a JWT, so the gateway may reject previews before the function runs. Not tested | VERIFIED setting, effect UNKNOWN | Supabase API |
+| C. Stripe webhook, live mode | No destination configured. Workbench > Webhooks shows the empty "Add destination" page. Page shows no Sandbox banner, so it is read as live mode. The JSON box on that page is Stripe's sample illustration, not account data | OWNER-REPORTED | Owner screenshot, 2026-12-02 |
+| C. "Import · 1" button in live mode | Most likely refers to the 1 Sandbox destination below. Not opened | Inferred, not verified | Same screenshot |
+| C. Stripe webhook, test mode (Sandbox) | 1 destination, "energetic-rhythm", Active. Endpoint URL `https://upxyzvdaarcdzmkjcklz.supabase.co/functions/v1/stripe-webhook`, exactly the deployed function. API version `2026-11-18.endive`. Signing secret not revealed | OWNER-REPORTED | Owner screenshots, 2026-12-02 |
+| C. Subscribed events | 5 events, matching the 5 the code handles: `checkout.session.completed`, `checkout.session.async_payment_succeeded` (shown truncated as `async_payment_s...`), `customer.subscription.created`, `.updated`, `.deleted`. No refund or dispute events, consistent with the current code, which handles none (R3) | OWNER-REPORTED | Same |
+| C. Result | **Check 3 complete.** Live mode: 0 destinations. Test mode: 1 destination wired to the backend as the code expects | OWNER-REPORTED | |
+| D. Stripe key mode in Supabase | Still UNKNOWN (value never readable): Supabase never shows secret values, and no test checkout is possible (0 topics live, backend plans off). Indirect evidence points to test mode: the only webhook destination in the account is in Sandbox, so if `STRIPE_WEBHOOK_SECRET` is set, the only existing endpoint it can match is the Sandbox one (a live endpoint created and later deleted cannot be ruled out). That says nothing certain about `STRIPE_SECRET_KEY`, which is a separate value | UNKNOWN, evidence leans test | Check 3 and 4 |
+| E. Secret names | 9 total. Supabase defaults: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_PUBLISHABLE_KEYS`, `SUPABASE_SECRET_KEYS`, `SUPABASE_DB_URL`, `SUPABASE_JWKS`. Custom: `STRIPE_WEBHOOK_SECRET` (set 08:08 UTC), `STRIPE_SECRET_KEY` (set 08:24 UTC). Values were not read or recorded | VERIFIED | Supabase API, names only |
+| E. Secrets the code needs that are **missing** | `PLANS_LIVE` and `PLAN_PRICES` (needed only for plan checkout; while missing, plan checkout always refuses, which matches the owner's "plans closed" decision). `BUNNY_LIBRARY_ID` and `BUNNY_TOKEN_KEY` (needed by `video-access`; while missing it cannot sign any video link; no video host exists yet) | VERIFIED | Same |
+| E. Variables **not set but with code defaults** | `SITE_URL` (default `https://gcsafetygroup.com`, `create-checkout` line 7 and `video-access` line 6) and `BOTH_LANG_CENTS` (default 2500, `create-checkout` line 64). Not setting them is safe while the defaults are correct | VERIFIED | Same + source |
+| F1. Website `PLANS_LIVE` | `false` | VERIFIED | `index.html` on `main` at `dd2f867` |
+| F1b. Website `MARKET_LIVE` | `false` | VERIFIED | same |
+| F2. Backend `PLANS_LIVE` secret | **Not set.** `create-checkout` line 45 refuses plan checkout unless it equals `"true"`, so backend plans are off | VERIFIED | Supabase API |
+| G. 3 monthly payment links, before | Active in live mode at 8:20 (owner screenshot) and at 14:25 UTC (Stripe API: `active: true`, `livemode: true`, metadata `plan` = `starter`, `pro`, `ent`). Contradicts the earlier report that they were deactivated | VERIFIED | Stripe API via the owner's Composio connection |
+| G. **Owner-directed change** | On the owner's explicit instruction ("You go do it"), Claude set `active: false` on exactly 3 links: `plink_1UhtbcHqApfkHDiUcBBAPVMs` (Crew), `plink_1UhtbcHqApfkHDiUp6kQVa4d` (Company), `plink_1UhtbcHqApfkHDiUBGwmGvfa` (Enterprise). This is outside Phase 0's "no payment link changed" limit and was done because the owner directed it to close a live payment exposure. Nothing else was changed | VERIFIED | Stripe API responses |
+| G. 3 monthly payment links, after | A fresh list of active links returns only 2: the $400 and $250 packages. All 3 plan links are inactive | VERIFIED | Stripe API, `active=true` filter |
+| H. Payment URLs in website source | 3 payment link URLs (`PLAN_LINKS`, line 309) plus 1 billing portal URL (line 308) | VERIFIED count | `index.html` |
+| H. Mapping | Exact URL match from the Stripe API: `aFaeVd57...03` = Crew (`starter`), `5kQaEX43...04` = Company (`pro`), `14AcN543...05` = Enterprise (`ent`). All 3 now inactive | VERIFIED | Stripe API |
+| H. Billing portal URL | The site's `PORTAL` URL `billing.stripe.com/p/login/9B6cN5bvU2066j532Z7Zu00` reuses the exact token of the **$250 payment link** (`buy.stripe.com/9B6cN5bvU2066j532Z7Zu00`). A real customer portal login link is configured separately in Stripe, so this URL is probably not a working portal link. Not opened. It only shows to signed-in marketplace users, which no customer can reach today | UNKNOWN, likely broken | Stripe API + `index.html:308` |
+| Repository: `main` protection | **Protected.** Ruleset "Protect main" (id 28574766), enforcement active, targets the default branch, no configured bypass actors. Rules: restrict deletions, block force pushes, require a pull request (0 approvals). Created by the owner on 2026-12-02. Before that, `main` was unprotected (see report) | VERIFIED | GitHub API, rechecked during the PR #8 review |
+| Repository: branches | 16 branches including `main`. All except `platform-backend` are fully contained in `main` | VERIFIED | git, below |
+
+### Repository and branch protection report (VERIFIED)
+
+**Branch protection, current (rechecked during the PR #8 review).** `GET /repos/Ahmmad8/gulf-coast-safety/branches/main` returns `"protected": true`. `GET .../rulesets` returns 1 ruleset, "Protect main" (id 28574766), enforcement `active`. `GET .../rulesets/28574766` shows target `~DEFAULT_BRANCH` and an empty bypass list: no user, team or app is configured to bypass the rules while the ruleset is active. This is not absolute. An administrator with permission to edit the ruleset, such as the repository owner, could still modify, disable or delete it. `GET .../rules/branches/main` returns 3 rules: `deletion`, `non_fast_forward` and `pull_request` (0 required approvals). Changes reach `main`, and so gcsafetygroup.com, only through a merged pull request.
+
+**Branch protection, before (start of Phase 0, superseded).** At the start of Phase 0, `branches/main` returned `"protected": false`, `branches/main/protection` returned 404 "Branch not protected," and both ruleset endpoints returned an empty list. Anyone with write access could push straight to `main`.
+
+**Owner action, completed 2026-12-02.** The owner created the ruleset in GitHub with the 3 settings Claude recommended: require a pull request, block force pushes, restrict deletions. Required approvals were left at 0, because on a 1-person account the owner cannot approve their own PR.
+
+**Branches.** Ahead and behind are counted against `main` at `dd2f867`.
+
+| Branch | Last commit | Ahead of main | Contents | Anything depends on it? |
+|---|---|---|---|---|
+| `main` | 2026-12-02 | n/a | Live site | GitHub Pages deploys from it |
+| `platform-backend` | 2026-12-02 | **2** | Only copy of the backend source: migrations and 3 functions. Based on an older `main` (14 behind) | **Yes.** It is the source for the deployed Supabase functions. Keep it until Phase 1 brings it into `main` |
+| `claude/gcsafetygroup-ai-setup-fcmu1m` | 2026-12-02 | 0 | PR #7, merged. Restarted from `main` for this Phase 0 work | This PR |
+| `backup/pre-logo-2026-12-02` | 2026-12-02 | 0 | Snapshot before the logo commit | No |
+| `backup-before-catalog-2026-12-02` | 2026-12-02 | 0 | Snapshot | No |
+| `backup-before-fixes-2026-12-02` | 2026-12-01 | 0 | Snapshot at PR #6 merge | No |
+| `backup-before-homepage-2026-12-02` | 2026-12-02 | 0 | Snapshot | No |
+| `backup-before-market-2026-12-02` | 2026-12-02 | 0 | Snapshot | No |
+| `backup-before-waitlist-2026-12-02` | 2026-12-02 | 0 | Snapshot | No |
+| `catalog-json` | 2026-12-02 | 0 | Old feature branch | No |
+| `staging-fixes` | 2026-12-02 | 0 | Old feature branch | No |
+| `add-website` | 2026-12-01 | 0 | PR #1 and #2 | No |
+| `cleanup` | 2026-12-01 | 0 | PR #6 | No |
+| `custom-domain` | 2026-12-01 | 0 | PR #5 | No |
+| `fix-send-timeout` | 2026-12-01 | 0 | PR #3 | No |
+| `jotform-requests` | 2026-12-01 | 0 | PR #4 | No |
+
+Every branch except `platform-backend` has 0 commits that `main` lacks, so deleting them would lose no code: each one's history lives in `main`. The backup branches only mark older points in that history. Nothing was deleted. Deleting is an owner decision.
+
+### Unresolved questions
+
+1. Results of the remaining checks.
+1a. Consequence of live mode having no webhook: R1 (D2) cannot trigger in live mode today, so a payment through the $250 or $400 link would not cause webhook errors. Payments through them are not recorded in the website database; they appear only in Stripe.
+1b. **$250 and $400 links: not for customer use until payment and fulfillment are verified** (ChatGPT review of PR #8, MUST FIX BEFORE CUSTOMER USE). This corrects Claude's earlier advice that they were safe to send. Open gaps: after payment, buyers are redirected to a Google Form that is not in this repo and has not been reviewed (the website uses Jotform); no terms of service exist, including reuse rights; and the Stripe line item names differ from the dashboard names ("2 Custom Safety Training Videos" vs "2 Safety Topics, 4 Custom Videos"). The links stay active in Stripe; deactivating or changing them needs separate owner approval.
+2. Phase 1 dependency: when refund and dispute handling (R3) is built, this webhook must also subscribe to the matching refund and dispute events. That is a Stripe setting change, for the deployment proposal.
+2a. Stripe key mode will likely remain UNKNOWN. A later phase could replace the secret with a known test key, which needs separate owner approval.
+3. Whether to delete the 13 old branches that are fully merged and unused (the 6 backups and 7 old feature branches). Owner decision.
+4. ~~Whether to turn on branch protection.~~ Done by the owner on 2026-12-02, verified (see report).
