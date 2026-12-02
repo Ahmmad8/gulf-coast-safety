@@ -57,7 +57,7 @@ These are in the code on the `platform-backend` branch (commits `93d6b34`, `4109
 ### Open items for review
 
 - Confirm deployed Supabase functions match the `platform-backend` code. **Unknown.**
-- Decide whether the Payment Links should stay in the public source, or stay active in Stripe, while plans are closed. ChatGPT to evaluate and classify; owner to decide.
+- ~~Decide whether the plan Payment Links should stay active while plans are closed.~~ Resolved 2026-12-02: owner deactivated them in Stripe. Whether the URLs should also come out of the site source is for ChatGPT to classify and the owner to decide.
 
 ### Stripe check, 2026-12-02 (owner screenshots)
 
@@ -72,3 +72,7 @@ These are in the code on the `platform-backend` branch (commits `93d6b34`, `4109
 - Payment volume on every link: none.
 - The site source holds 3 `buy.stripe.com` links (`PLAN_LINKS`). Whether those 3 URLs are exactly the 3 plan links above is **unknown**: the screenshots do not show the URLs. The $250 and $400 links do not appear in the site source.
 - This corrects the owner's earlier belief that the links were test mode.
+
+### Action taken, 2026-12-02
+
+The owner deactivated the 3 monthly plan Payment Links (Crew, Company, Enterprise) in the live Stripe dashboard. Reported by the owner; not independently verified by Claude. Anyone opening those URLs should now see that the link is no longer available. To reopen plans later, reactivate them in Stripe and flip `PLANS_LIVE` only with the owner's written approval. The $250 and $400 production package links stay active; their intended use is **unknown** until the owner confirms it.

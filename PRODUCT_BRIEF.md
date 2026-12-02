@@ -67,7 +67,7 @@ These exist in code and are hidden from customers. They are not live features.
 
 ## Open questions and owner answers (2026-12-02)
 
-1. **Stripe mode.** Checked by the owner on 2026-12-02: the 3 monthly plan Payment Links are **live mode and Active** in Stripe. The owner had believed they were test mode and states that nothing should be live right now. Details in `DECISIONS.md` D1.
+1. **Stripe mode.** Checked by the owner on 2026-12-02: the 3 monthly plan Payment Links are **live mode and Active** in Stripe. The owner had believed they were test mode, and deactivated all 3 in Stripe the same day. Details in `DECISIONS.md` D1.
 2. **Supabase deployment.** Owner believes the `platform-backend` migrations and functions were deployed earlier. Not verified. Before relying on it, check the Supabase dashboard for the 8 tables and 3 functions.
 3. **OSHA Top 10 figures.** Not checked by the owner or this audit. Needs a check against osha.gov/top10 before it is used in sales material.
 4. **Presenter "Brian".** A fictional AI presenter created by the owner. The site says "Brian is our AI presenter," so no consent issue. Keep that line. Do not name the production tools on the site or in docs; the owner treats them as confidential.
