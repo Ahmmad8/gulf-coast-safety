@@ -60,7 +60,7 @@ Monthly plans are not on sale right now. When they open:
 
 Please contact us before disputing a charge with your bank. We usually solve problems faster.
 
-If a chargeback is opened, access to the videos in that purchase is paused while the bank reviews it. If the bank decides in our favor, access is restored.
+If a chargeback is opened, access to the videos in that purchase is paused while the bank reviews it. If the bank decides in our favor, access is restored. If the bank decides against us, access stays removed.
 
 ## 8. How to ask for a refund
 
