@@ -317,3 +317,31 @@ Every branch except `platform-backend` has 0 commits that `main` lacks, so delet
 2a. Stripe key mode will likely remain UNKNOWN. A later phase could replace the secret with a known test key, which needs separate owner approval.
 3. Whether to delete the 13 old branches that are fully merged and unused (the 6 backups and 7 old feature branches). Owner decision.
 4. ~~Whether to turn on branch protection.~~ Done by the owner on 2026-12-02, verified (see report).
+
+## D4. Owner decisions for Phase 1: R1 and R3
+
+Status: **decided by the owner on 2026-12-02** ("use your recommendations" / "do all that you just said"). These set how Phase 1 code must behave. Phase 1 itself still needs its own approved work order.
+
+### R1: a payment arrives with no website customer account
+
+| Case | Decision |
+|---|---|
+| Payment did not come from the website store (no marketplace reference), for example a custom production sale through the $250 or $400 link | The webhook records it for the owner and acknowledges it to Stripe. It is not treated as an error, and nothing is unlocked on the website |
+| Payment came from the website store but the customer account is missing or invalid | Flagged for the owner to fix by hand. Not silently ignored |
+| Guest checkout (buying without an account) | Not built. A separate future project |
+
+### R3: refunds and chargebacks (system behavior)
+
+| Event in Stripe | What happens to video access |
+|---|---|
+| Full refund | Access to the refunded videos is removed |
+| Partial refund | Access stays |
+| Chargeback opened | Access to the videos in that purchase is paused |
+| Chargeback won by the business | Access is restored |
+| Chargeback lost | Access stays removed |
+
+Deployment dependency (from Phase 0): the Stripe webhook currently listens to only 5 checkout and subscription events. It must also subscribe to the refund and dispute events before this behavior can work. That is a Stripe setting change and needs owner approval at deployment.
+
+### Customer refund policy
+
+A plain-language draft is in `docs/REFUND-POLICY-DRAFT.md`, written at the owner's request. It is **not in effect and not published**. It must be reviewed by a lawyer and approved by the owner in writing before it appears on the website or is sent to customers. It matches the R3 behavior above. Its "Notes for the owner and the lawyer" section lists 6 items to resolve, including a conflict with the site's license text ("purchased topics stay licensed").

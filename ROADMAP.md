@@ -29,6 +29,7 @@ Status key: **Done**, **Off** (built, switched off), **Partial**, **Not started*
 |---|---|---|---|
 | 1.1 | Confirm the Jotform production form delivers to the business inbox and send one test submission | Not started | No |
 | 1.2 | Finish the privacy policy and add terms of service | Partial (draft only) | Yes, legal |
+| 1.2b | Refund policy: plain-language draft in `docs/REFUND-POLICY-DRAFT.md` (2026-12-02). Next: lawyer review, owner approval, then publish | Partial (draft only, not published) | Yes, legal |
 | 1.3 | Real pages per route for SEO (or prerendered HTML) and a full sitemap | Not started | Yes, major change |
 | 1.4 | Add sample work (a real finished video or clip) once one exists | Not started | Yes |
 
