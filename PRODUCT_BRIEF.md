@@ -1,0 +1,73 @@
+# Product Brief: Gulf Coast Safety Solutions (GCSafetyGroup)
+
+Last audited: 2026-12-02, against `main` at commit `a4dc1fd`.
+
+This file records what the business sells and what the website actually does today. If something is not listed under "Working today," treat it as not built. Update this file whenever a feature changes state.
+
+## The business
+
+Gulf Coast Safety Solutions, based in Conroe, Texas, sells bilingual (English and Spanish) safety training media for construction, energy and industrial crews. The owner is a working site safety manager and is the final decision maker on every change.
+
+Offers shown on the site today:
+
+1. **Custom branded production packages.** Production Starter at $250 (2 topics, 4 videos) and Production Professional at $400 (4 topics, 8 videos). Leads come in through a Jotform request form. Payment is arranged by quote, not on the site.
+2. **Safety training library.** 26 topics and 4 bundles are listed. All 26 are status `planned`. No finished video exists for any of them, and every topic page says so.
+3. **Monthly plans.** Crew $299, Company $499, Enterprise $799 per month. These show as a waitlist only. The Stripe subscription links exist in the code but are switched off (`PLANS_LIVE=false`).
+4. **Monthly Incident Brief.** A free newsletter signup through a second Jotform form.
+5. **Enterprise and consultant partner pages.** Informational pages with request forms. Partner commission terms on the site are labeled "Proposed." No partner agreement exists in the repo.
+
+## Architecture
+
+| Layer | What it is | Where it lives |
+|---|---|---|
+| Hosting | GitHub Pages, deployed automatically from `main` by the "pages build and deployment" workflow | GitHub repo settings |
+| Domain | `gcsafetygroup.com` via the `CNAME` file. DNS is managed at Squarespace | Squarespace (off limits to AI) |
+| Front end | One static file, `index.html` (632 lines, about 142 KB), with inline CSS and JavaScript. Hash routing (`#market`, `#p-fall`, and so on). No build step, no framework, no package.json | repo root |
+| Catalog | `catalog.json` holds the 26 topics, 4 bundles and pricing. `index.html` also carries an inline copy as a fallback if the file fails to load | repo root |
+| Spanish | `i18n-es.js` swaps visible text to Spanish when the visitor picks ES. Loaded with a version query string (`?v=20261202b`) to bust caches | repo root |
+| Images | Logo, favicon and share image in `assets/` | repo root |
+| Lead capture | Jotform form `263344703498060` (production requests, embedded) and `263351579250055` (Incident Brief). Other request forms open the visitor's email app addressed to the business inbox (`LEAD_EMAIL` in `index.html`) | Jotform account |
+| Payments | Stripe Payment Links for 3 plans plus a Stripe customer portal link, all hidden. Stripe Checkout through a Supabase function, hidden behind a test switch | Stripe account |
+| Accounts and library | Supabase magic link sign in, orders, entitlements and subscriptions tables. Front end code is on `main`, hidden behind a test switch | Supabase project `upxyzvdaarcdzmkjcklz` |
+| Video host | Bunny Stream is the planned host. Not connected. No video IDs exist in `catalog.json` | not set up |
+| SEO files | `robots.txt` and a one URL `sitemap.xml` | repo root |
+
+The Supabase key in `index.html` is a publishable (anon) key. It is designed to be public, and the database rules decide what it can read. It is not a secret.
+
+## Working today (verified in this audit)
+
+Verified by serving the repo locally and loading each route in headless Chromium on 2026-12-02. The live domain could not be reached from the audit environment, so the live site itself was not checked.
+
+- All 16 public routes render with zero JavaScript errors: home, market, industries, intel, plans, custom, corporate, partners, about, faq, privacy, a topic page (`#p-fall`), a bundle page (`#b-heights`), an industry page (`#ind-solar`), and the not found page.
+- `#admin`, `#cart` and `#account` redirect to home for normal visitors, as intended.
+- The library renders 52 topic links (26 topics, shown in more than one place) and labels each one "Sample listing."
+- The EN and ES toggle switches page text to Spanish.
+- At phone width (375 px) the home page has no horizontal scroll.
+- GitHub Pages deployments from `main` succeeded on 2026-12-02 (latest at 12:25 UTC).
+- The production request form is the embedded Jotform. The Incident Brief button opens the second Jotform.
+
+## Built but switched off
+
+These exist in code and are hidden from customers. They are not live features.
+
+| Feature | Switch | State |
+|---|---|---|
+| Monthly plan checkout (Stripe Payment Links) and billing portal link | `PLANS_LIVE=false` in `index.html` | Hidden. Plans page shows a waitlist |
+| Cart, sign in, Stripe Checkout, customer library | `MARKET_LIVE=false`. Testers can turn it on in their own browser with `?market=1` and off with `?market=0` | Test mode only. Depends on Supabase functions whose deployment state is unknown |
+| Admin "Control center" (videos, bundles, orders, customers, requests, pricing) | Route always redirects to home | Unreachable. It only saves to the visitor's own browser storage, plus a `claude.use('db')` hook left over from an earlier artifact build that does nothing on GitHub Pages |
+
+## Planned or incomplete
+
+- **Video production.** 0 of 26 library topics have a finished video.
+- **Marketplace backend.** Database schema, `create-checkout`, `stripe-webhook` and `video-access` functions sit on the `platform-backend` branch. That branch is not merged, is based on an older `main`, and would remove the logo assets and the test switch if merged as is. This audit could not confirm whether any of it is deployed to Supabase, or whether Stripe keys or webhooks are configured.
+- **Bunny Stream video host.** Not set up. Needed before anyone can watch a paid video.
+- **Privacy policy.** Labeled draft on the site. No terms of service page exists. Both need the owner's legal review.
+- **Partner program.** Terms are proposals only.
+- **SEO.** Hash routing means search engines see one URL. The sitemap lists only the home page.
+
+## Unknowns the owner should confirm
+
+1. Whether the Stripe Payment Links in the code are live mode or test mode.
+2. Whether the Supabase migrations and functions from `platform-backend` were ever deployed.
+3. Whether the OSHA Top 10 list on the intel page (commented as preliminary FY2026 data from osha.gov/top10) matches OSHA's published figures. This audit did not verify it.
+4. Whether the presenter named on the custom production page has agreed to appear in marketing.
