@@ -59,7 +59,7 @@ These exist in code and are hidden from customers. They are not live features.
 ## Planned or incomplete
 
 - **Video production.** 0 of 26 library topics have a finished video.
-- **Marketplace backend.** Database schema, `create-checkout`, `stripe-webhook` and `video-access` functions sit on the `platform-backend` branch. That branch is not merged, is based on an older `main`, and would remove the logo assets and the test switch if merged as is. This audit could not confirm whether any of it is deployed to Supabase, or whether Stripe keys or webhooks are configured.
+- **Marketplace backend.** Database schema, `create-checkout`, `stripe-webhook` and `video-access` functions sit on the `platform-backend` branch. That branch is not merged, is based on an older `main`, and would remove the logo assets and the test switch if merged as is. The 3 functions are deployed to Supabase (owner screenshot, 2026-12-02). Whether the tables, Stripe keys and webhook are configured is unknown.
 - **Bunny Stream video host.** Not set up. Needed before anyone can watch a paid video.
 - **Privacy policy.** Labeled draft on the site. No terms of service page exists. Both need the owner's legal review.
 - **Partner program.** Terms are proposals only.
@@ -68,7 +68,7 @@ These exist in code and are hidden from customers. They are not live features.
 ## Open questions and owner answers (2026-12-02)
 
 1. **Stripe mode.** Checked by the owner on 2026-12-02: the 3 monthly plan Payment Links are **live mode and Active** in Stripe. The owner had believed they were test mode, and deactivated all 3 in Stripe the same day. Details in `DECISIONS.md` D1.
-2. **Supabase deployment.** Owner believes the `platform-backend` migrations and functions were deployed earlier. Not verified. Before relying on it, check the Supabase dashboard for the 8 tables and 3 functions.
+2. **Supabase deployment.** Owner screenshot on 2026-12-02 confirms the 3 functions (`create-checkout`, `stripe-webhook`, `video-access`) are deployed, with no requests yet. Unknown: whether the 8 tables exist, which secrets are set, and whether the deployed code matches the `platform-backend` branch.
 3. **OSHA Top 10 figures.** Not checked by the owner or this audit. Needs a check against osha.gov/top10 before it is used in sales material.
 4. **Presenter "Brian".** A fictional AI presenter created by the owner. The site says "Brian is our AI presenter," so no consent issue. Keep that line. Do not name the production tools on the site or in docs; the owner treats them as confidential.
 

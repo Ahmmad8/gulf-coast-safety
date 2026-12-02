@@ -52,11 +52,13 @@ These are in the code on the `platform-backend` branch (commits `93d6b34`, `4109
 | Stripe webhook verifies the signature and processes each event once | `stripe-webhook` lines 70, 75 |
 | Database rules let a customer read only their own orders, entitlements and subscription; video IDs are server only | `supabase/migrations/20261202000000_init.sql` |
 
-**Unknown:** whether this exact code is what is deployed to Supabase. The owner believes the backend was deployed but has not checked. Until someone confirms it in the Supabase dashboard, these safeguards are expected, not verified. None of them covers the Stripe Payment Links in point 5, because those links skip the backend entirely.
+**Supabase check, 2026-12-02 (owner screenshot of Edge Functions, project "GcSafety", branch main):** `create-checkout`, `stripe-webhook` and `video-access` are deployed, all updated "5 hours ago," with no requests recorded.
+
+Still **unknown**: whether the deployed code is identical to the `platform-backend` branch (the dashboard list does not show code), whether the database migrations ran, and which secrets (Stripe keys, webhook secret, Bunny keys, `PLANS_LIVE`) are set. Until those are checked, the safeguards above are expected, not verified. None of them covers the Stripe Payment Links in point 5, because those links skip the backend entirely.
 
 ### Open items for review
 
-- Confirm deployed Supabase functions match the `platform-backend` code. **Unknown.**
+- Functions deployed: **confirmed** 2026-12-02. Code match with `platform-backend`, migrations and secrets: **unknown.**
 - ~~Decide whether the plan Payment Links should stay active while plans are closed.~~ Resolved 2026-12-02: owner deactivated them in Stripe. Whether the URLs should also come out of the site source is for ChatGPT to classify and the owner to decide.
 
 ### Stripe check, 2026-12-02 (owner screenshots)
