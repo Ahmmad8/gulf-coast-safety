@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Instructions for Claude working in this repo. Read `PRODUCT_BRIEF.md` for what exists, `AI-TEAM-PROTOCOL.md` for how work flows, and `ROADMAP.md` for what is next.
+Instructions for Claude working in this repo. Read `PRODUCT_BRIEF.md` for what exists, `AI-TEAM-PROTOCOL.md` for how work flows, `ROADMAP.md` for what is next, and `DECISIONS.md` for why existing choices were made. When ChatGPT asks why something exists, answer with evidence under the "Ask why first" process and record the answer in `DECISIONS.md`. Do not change existing behavior just because a review suggests it; change it only through an owner approved work order.
 
 ## What this repo is
 

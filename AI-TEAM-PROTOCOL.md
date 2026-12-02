@@ -18,11 +18,37 @@ Neither AI approves its own work for production. The owner merges.
 2. **Requirements.** ChatGPT writes a work order (template below) with numbered acceptance criteria. The owner approves it, then pastes it to Claude.
 3. **Build.** Claude creates a feature branch from the latest `main` and implements only what the work order covers.
 4. **Report.** Claude opens a pull request with the report template below: files changed, tests run, results, unresolved issues.
-5. **Review.** The owner gives ChatGPT the PR link or diff. ChatGPT reviews against the acceptance criteria and lists findings, each marked must fix, should fix or nit.
-6. **Fix.** Claude fixes valid findings on the same branch and replies to each one: fixed (with commit), or not fixed (with the reason). Claude may push back on a finding it believes is wrong, with evidence.
+5. **Review.** The owner gives ChatGPT the PR link or diff. ChatGPT reviews against the acceptance criteria. Any finding that would change existing code goes through the "Ask why first" process below before it is classified.
+6. **Fix.** Claude fixes only findings the owner approved, on the same branch, and replies to each one: fixed (with commit), or not fixed (with the reason). Claude may push back on a finding it believes is wrong, with evidence.
 7. **Ship.** The owner merges the PR into `main`. GitHub Pages deploys `main` to gcsafetygroup.com within minutes.
 
 If a step is skipped, say so in the PR. Do not pretend it happened.
+
+## Ask why first
+
+Something that looks incomplete, disabled, unusual or different from a textbook build is not wrong by default. Before recommending a change to existing code, architecture, business logic, a feature switch or an implementation decision:
+
+1. **Observe.** ChatGPT states the observation or concern, with the file and line.
+2. **Ask.** ChatGPT asks Claude for the reasoning and the evidence.
+3. **Explain.** Claude answers these 6 questions with evidence (commit messages, code, docs):
+   1. Why was it built this way?
+   2. What business or technical problem does it solve?
+   3. Was it an intentional decision from an earlier phase? Who approved it, and when?
+   4. What happens when it is changed or switched on?
+   5. Does changing it expose unfinished work, or create a security, payment or customer-access risk?
+   6. What safeguards exist independent of it (for example, backend checks behind a front end switch)?
+4. **Evaluate.** ChatGPT judges Claude's explanation independently. It does not accept it just because Claude said it.
+5. **Classify.** ChatGPT labels the finding must fix, should fix, nit, or no change needed.
+6. **Propose.** Only then does ChatGPT write a work order, and only the owner approves it.
+7. **Implement.** Claude builds only the approved change and submits a PR for review.
+
+Rules for this process:
+
+- If the original decision was intentional and still fits, keep it.
+- Anything that cannot be verified is labeled **unknown**. Neither AI guesses.
+- Each AI challenges the other's reasoning with evidence. Neither one rewrites the other's work without an approved work order.
+- Recorded explanations go in `DECISIONS.md` so the same question is not asked twice.
+- Nothing is merged or switched on without the owner's approval.
 
 ## Work order template (ChatGPT to Claude)
 
