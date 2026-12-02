@@ -59,7 +59,7 @@ Still **unknown**: whether the deployed code is identical to the `platform-backe
 ### Open items for review
 
 - Functions deployed: **confirmed** 2026-12-02. Code match with `platform-backend`, migrations and secrets: **unknown.**
-- ~~Decide whether the plan Payment Links should stay active while plans are closed.~~ Resolved 2026-12-02: owner deactivated them in Stripe. Whether the URLs should also come out of the site source is for ChatGPT to classify and the owner to decide.
+- ~~Decide whether the plan Payment Links should stay active while plans are closed.~~ Reported resolved 2026-12-02, but the Phase 0 recheck (D3) found all 3 still Active. **Reopened.** Whether the URLs should also come out of the site source is for ChatGPT to classify and the owner to decide.
 
 ### Stripe check, 2026-12-02 (owner screenshots)
 
@@ -78,6 +78,8 @@ Still **unknown**: whether the deployed code is identical to the `platform-backe
 ### Action taken, 2026-12-02
 
 The owner deactivated the 3 monthly plan Payment Links (Crew, Company, Enterprise) in the live Stripe dashboard. Reported by the owner; not independently verified by Claude. Anyone opening those URLs should now see that the link is no longer available. To reopen plans later, reactivate them in Stripe and flip `PLANS_LIVE` only with the owner's written approval. The $250 and $400 production package links stay active in Stripe. Owner confirmed on 2026-12-02 that they are not sent to anyone and are not on the site. The owner plans to send prospects to the website instead of using these links directly.
+
+**Correction (Phase 0 recheck, 2026-12-02 8:20 to 8:22):** the live payment links list shows Crew, Company and Enterprise as **Active**, and all 3 URLs from the site source open working live checkout pages. The earlier deactivation did not take effect. See D3, items G and H.
 
 ## D2. Individual video sales and the made-to-order idea
 
@@ -245,22 +247,25 @@ Evidence labels:
 
 | Item | Finding | Label | Evidence |
 |---|---|---|---|
-| A. Table `products` | Present, 26 rows (matches the seed file's 26 topics) | OWNER-REPORTED | Owner statement, 2026-12-02 |
-| A. Other 7 tables (`profiles`, `product_media`, `bundles`, `orders`, `entitlements`, `subscriptions`, `webhook_events`) | Not yet checked | PENDING | Check 1, table list screenshot |
+| A. All 8 tables | **Present:** `bundles`, `entitlements`, `orders`, `product_media`, `products`, `profiles`, `subscriptions`, `webhook_events` (schema public). No other tables listed | OWNER-REPORTED | Owner screenshots 8:12 and 8:18 |
+| A. `products` rows | 26, matching the seed file | OWNER-REPORTED | Owner statement |
 | B. 3 functions deployed | Deployed, 0 requests (screenshot from 2026-12-02) | OWNER-REPORTED | Earlier owner screenshot, D1 |
-| B. Deployed code matches source | Not yet checked | PENDING | Check 2 |
+| B. `create-checkout` details | Deployed "7 hours ago", 0 invocations in the last hour, 0% error rates. The function page has Overview, Logs, **Code** and Settings tabs and a Download button | OWNER-REPORTED | Owner screenshot 8:19 |
+| B. Deployed code matches source | Code tab exists but its contents not yet seen. `stripe-webhook` and `video-access` pages not yet seen | PENDING | Check 2 |
 | C. Stripe webhook, live mode | No destination configured. Workbench > Webhooks shows the empty "Add destination" page. Page shows no Sandbox banner, so it is read as live mode. The JSON box on that page is Stripe's sample illustration, not account data | OWNER-REPORTED | Owner screenshot, 2026-12-02 |
 | C. "Import · 1" button in live mode | Most likely refers to the 1 Sandbox destination below. Not opened | Inferred, not verified | Same screenshot |
 | C. Stripe webhook, test mode (Sandbox) | 1 destination, "energetic-rhythm", Active. Endpoint URL `https://upxyzvdaarcdzmkjcklz.supabase.co/functions/v1/stripe-webhook`, exactly the deployed function. API version `2026-11-18.endive`. Signing secret not revealed | OWNER-REPORTED | Owner screenshots, 2026-12-02 |
 | C. Subscribed events | 5 events, matching the 5 the code handles: `checkout.session.completed`, `checkout.session.async_payment_succeeded` (shown truncated as `async_payment_s...`), `customer.subscription.created`, `.updated`, `.deleted`. No refund or dispute events, consistent with the current code, which handles none (R3) | OWNER-REPORTED | Same |
 | C. Result | **Check 3 complete.** Live mode: 0 destinations. Test mode: 1 destination wired to the backend as the code expects | OWNER-REPORTED | |
 | D. Stripe key mode in Supabase | Still UNKNOWN: Supabase never shows secret values, and no test checkout is possible (0 topics live, backend plans off). Indirect evidence points to test mode: the only webhook destination in the account is in Sandbox, so if `STRIPE_WEBHOOK_SECRET` is set, the only existing endpoint it can match is the Sandbox one (a live endpoint created and later deleted cannot be ruled out). That says nothing certain about `STRIPE_SECRET_KEY`, which is a separate value | UNKNOWN, evidence leans test | Check 3 and 4 |
-| E. Secret names | Not yet checked. Expected names listed in Check 4 | PENDING | Check 4 |
+| E. Secret names | Seen so far: `STRIPE_SECRET_KEY`, and a second row partly hidden behind an overlay that appears to be `STRIPE_WEBHOOK_SECRET`. Rest of the list not yet seen. Digests are not recorded here | OWNER-REPORTED (partial), rest PENDING | Owner screenshot 8:20 |
 | F1. Website `PLANS_LIVE` | `false` | VERIFIED | `index.html` on `main` at `dd2f867` |
 | F1b. Website `MARKET_LIVE` | `false` | VERIFIED | same |
 | F2. Backend `PLANS_LIVE` secret | Name: pending. Value: cannot be seen | PENDING / UNKNOWN | Check 4 |
-| G. 3 monthly payment links | Deactivated by the owner on 2026-12-02. Current status not yet rechecked | OWNER-REPORTED, recheck PENDING | Check 5 |
-| H. Payment URLs in website source | 3 payment link URLs (`PLAN_LINKS`, line 309) plus 1 billing portal URL (line 308). Mapping to Stripe links not yet established | VERIFIED count, mapping PENDING | Check 6 |
+| G. 3 monthly payment links | **Active in live mode.** Crew $299, Company $499, Enterprise $799 per month, payment volume none. The "Custom safety training videos" link is Deactivated; the $250 and $400 links are Active. Contradicts the earlier report that the 3 plans were deactivated | OWNER-REPORTED | Owner screenshot 8:20, 2026-12-02 |
+| H. Payment URLs in website source | 3 payment link URLs (`PLAN_LINKS`, line 309) plus 1 billing portal URL (line 308) | VERIFIED count | `index.html` |
+| H. Mapping | `aFaeVd57...03` opens "Subscribe to Crew Plan (Monthly)" $299. `5kQaEX43...04` opens Company Plan $499. `14AcN543...05` opens Enterprise Plan $799. All 3 are working live checkout pages with no test mode badge. Exact URL-to-screenshot pairing assumes the owner opened them in the listed order; the plan names on each page make the mapping unambiguous | OWNER-REPORTED | Owner screenshots 8:21 and 8:22 |
+| H. Billing portal URL | Not checked (optional) | UNKNOWN | |
 | Repository: `main` protection | Not protected. No rulesets | VERIFIED | GitHub API, below |
 | Repository: branches | 16 branches including `main`. All except `platform-backend` are fully contained in `main` | VERIFIED | git, below |
 
