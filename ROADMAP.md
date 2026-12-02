@@ -13,12 +13,13 @@ Status key: **Done**, **Off** (built, switched off), **Partial**, **Not started*
 - Incident Brief signup through Jotform.
 - Logo, favicon and share image.
 
-## Phase 0: Process and safety (next)
+## Phase 0: Process and safety (done, PR #7 and PR #8)
 
 | # | Item | Status | Owner approval |
 |---|---|---|---|
-| 0.1 | Adopt this protocol and the four docs | Partial (this PR) | Merge this PR |
-| 0.2 | Turn on branch protection for `main` (require a PR before merge). Today `main` is unprotected and 11 commits since PR #6 went straight to `main` | Not started | Owner does this in GitHub settings |
+| 0.1 | Adopt this protocol and the four docs | Done: PR #7 merged 2026-12-02 | n/a |
+| 0.1b | Phase 0 environment verification (`DECISIONS.md` D3) | Done: PR #8, pending owner merge | Owner merges PR #8 |
+| 0.2 | Branch protection for `main` | Done 2026-12-02 by the owner: ruleset "Protect main" active (require PR, block force pushes, restrict deletions). Verified through the GitHub API. Before this, `main` was unprotected and 11 commits after PR #6 went straight to `main` | n/a |
 | 0.3 | Add a repeatable smoke test script (load each route, fail on JS errors) so every PR reports the same checks | Not started | No |
 | 0.4 | Decide what to do with the 6 `backup-*` branches and the stale `add-website`, `cleanup`, `custom-domain`, `fix-send-timeout`, `jotform-requests`, `catalog-json`, `staging-fixes` branches | Not started | Yes, deleting branches |
 

@@ -271,20 +271,16 @@ Evidence labels:
 | H. Payment URLs in website source | 3 payment link URLs (`PLAN_LINKS`, line 309) plus 1 billing portal URL (line 308) | VERIFIED count | `index.html` |
 | H. Mapping | Exact URL match from the Stripe API: `aFaeVd57...03` = Crew (`starter`), `5kQaEX43...04` = Company (`pro`), `14AcN543...05` = Enterprise (`ent`). All 3 now inactive | VERIFIED | Stripe API |
 | H. Billing portal URL | The site's `PORTAL` URL `billing.stripe.com/p/login/9B6cN5bvU2066j532Z7Zu00` reuses the exact token of the **$250 payment link** (`buy.stripe.com/9B6cN5bvU2066j532Z7Zu00`). A real customer portal login link is configured separately in Stripe, so this URL is probably not a working portal link. Not opened. It only shows to signed-in marketplace users, which no customer can reach today | UNKNOWN, likely broken | Stripe API + `index.html:308` |
-| Repository: `main` protection | Not protected. No rulesets | VERIFIED | GitHub API, below |
-| Repository: `main` protection, after owner action | Ruleset "Protect main" (id 28574766), enforcement **active**, targets the default branch. Rules: restrict deletions, block force pushes, require a pull request (0 approvals required). Created by the owner on 2026-12-02 | VERIFIED | GitHub API `rules/branches/main` |
+| Repository: `main` protection | **Protected.** Ruleset "Protect main" (id 28574766), enforcement active, targets the default branch, no bypass actors. Rules: restrict deletions, block force pushes, require a pull request (0 approvals). Created by the owner on 2026-12-02. Before that, `main` was unprotected (see report) | VERIFIED | GitHub API, rechecked during the PR #8 review |
 | Repository: branches | 16 branches including `main`. All except `platform-backend` are fully contained in `main` | VERIFIED | git, below |
 
 ### Repository and branch protection report (VERIFIED)
 
-**Branch protection.** `GET /repos/Ahmmad8/gulf-coast-safety/branches/main` returns `"protected": false`. `GET .../branches/main/protection` returns 404 "Branch not protected." `GET .../rulesets` and `GET .../rules/branches/main` both return an empty list. Anyone with write access can push straight to `main`, and `main` deploys to gcsafetygroup.com through GitHub Pages.
+**Branch protection, current (rechecked during the PR #8 review).** `GET /repos/Ahmmad8/gulf-coast-safety/branches/main` returns `"protected": true`. `GET .../rulesets` returns 1 ruleset, "Protect main" (id 28574766), enforcement `active`. `GET .../rulesets/28574766` shows target `~DEFAULT_BRANCH` and an empty bypass list, so no one, including admins and Claude, can skip it. `GET .../rules/branches/main` returns 3 rules: `deletion`, `non_fast_forward` and `pull_request` (0 required approvals). Changes reach `main`, and so gcsafetygroup.com, only through a merged pull request.
 
-**Settings the owner should change** (owner-only, not changed by Claude). In GitHub, Settings > Branches > Add branch ruleset (or "Add classic branch protection rule") for `main`:
+**Branch protection, before (start of Phase 0, superseded).** At the start of Phase 0, `branches/main` returned `"protected": false`, `branches/main/protection` returned 404 "Branch not protected," and both ruleset endpoints returned an empty list. Anyone with write access could push straight to `main`.
 
-1. Require a pull request before merging.
-2. Block force pushes.
-3. Restrict deletions.
-4. Optional: require 1 approval. On a 1-person account the owner cannot approve their own PR, so leave this off unless a second reviewer account exists.
+**Owner action, completed 2026-12-02.** The owner created the ruleset in GitHub with the 3 settings Claude recommended: require a pull request, block force pushes, restrict deletions. Required approvals were left at 0, because on a 1-person account the owner cannot approve their own PR.
 
 **Branches.** Ahead and behind are counted against `main` at `dd2f867`.
 
@@ -312,8 +308,9 @@ Every branch except `platform-backend` has 0 commits that `main` lacks, so delet
 ### Unresolved questions
 
 1. Results of the remaining checks.
-1a. Consequence of live mode having no webhook: R1 (D2) cannot trigger in live mode today, so the $250 and $400 Payment Links can take payment without causing webhook errors. Payments through them are not recorded in the website database; they appear only in Stripe.
+1a. Consequence of live mode having no webhook: R1 (D2) cannot trigger in live mode today, so a payment through the $250 or $400 link would not cause webhook errors. Payments through them are not recorded in the website database; they appear only in Stripe.
+1b. **$250 and $400 links: not for customer use until payment and fulfillment are verified** (ChatGPT review of PR #8, MUST FIX BEFORE CUSTOMER USE). This corrects Claude's earlier advice that they were safe to send. Open gaps: after payment, buyers are redirected to a Google Form that is not in this repo and has not been reviewed (the website uses Jotform); no terms of service exist, including reuse rights; and the Stripe line item names differ from the dashboard names ("2 Custom Safety Training Videos" vs "2 Safety Topics, 4 Custom Videos"). The links stay active in Stripe; deactivating or changing them needs separate owner approval.
 2. Phase 1 dependency: when refund and dispute handling (R3) is built, this webhook must also subscribe to the matching refund and dispute events. That is a Stripe setting change, for the deployment proposal.
 2a. Stripe key mode will likely remain UNKNOWN. A later phase could replace the secret with a known test key, which needs separate owner approval.
 3. Whether to delete the 13 old branches that are fully merged and unused (the 6 backups and 7 old feature branches). Owner decision.
-4. ~~Whether to turn on branch protection.~~ Done by the owner on 2026-12-02, verified.
+4. ~~Whether to turn on branch protection.~~ Done by the owner on 2026-12-02, verified (see report).

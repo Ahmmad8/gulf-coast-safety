@@ -1,12 +1,12 @@
 # Product Brief: Gulf Coast Safety Solutions (GCSafetyGroup)
 
-Last audited: 2026-12-02, against `main` at commit `a4dc1fd`.
+Last audited: 2026-12-02, against `main` at commit `dd2f867`, updated with the Phase 0 verification (PR #8, `DECISIONS.md` D3). The first audit was against `a4dc1fd`.
 
 This file records what the business sells and what the website actually does today. If something is not listed under "Working today," treat it as not built. Update this file whenever a feature changes state.
 
 ## The business
 
-Gulf Coast Safety Solutions, based in Conroe, Texas, sells bilingual (English and Spanish) safety training media for construction, energy and industrial crews. The owner is a working site safety manager and is the final decision maker on every change.
+Gulf Coast Safety Solutions, a Texas business, sells bilingual (English and Spanish) safety training media for construction, energy and industrial crews. The owner is a working site safety manager and is the final decision maker on every change.
 
 Offers shown on the site today:
 
@@ -53,11 +53,11 @@ Verified by serving the repo locally and loading each route in headless Chromium
 | Crew Plan (Monthly) | $299/month | **Deactivated** 2026-12-02 by Claude on the owner's instruction, verified through the Stripe API. It had still been Active until then. Payment volume: none | URL is in the page source (`PLAN_LINKS`), button hidden by `PLANS_LIVE=false` | No |
 | Company Plan (Monthly) | $499/month | **Deactivated** (same) | Same | No |
 | Enterprise Plan (Monthly) | $799/month | **Deactivated** (same) | Same | No |
-| 2 Safety Topics, 4 Custom Videos (EN and ES) | $250 | **Live mode, Active** | No. Never appeared in the repo history | No |
-| 4 Safety Topics, 8 Custom Videos (EN and ES) | $400 | **Live mode, Active** | No. Never appeared in the repo history | No |
+| 2 Safety Topics, 4 Custom Videos (EN and ES) | $250 | **Live mode, Active. Not for customer use** until payment and fulfillment are verified (`DECISIONS.md` D3, item 1b) | No. Never appeared in the repo history | No |
+| 4 Safety Topics, 8 Custom Videos (EN and ES) | $400 | **Live mode, Active. Not for customer use** (same) | No. Never appeared in the repo history | No |
 | Custom safety training videos | Customer chooses | Deactivated | No | No |
 
-The Sandbox (test mode) account has 0 payment links. Payment volume on every link: none. The Stripe customer portal link (`PORTAL`) is also in the page source; its status was not checked.
+The Sandbox (test mode) account has 0 payment links. Payment volume on every link: none. The Stripe customer portal URL (`PORTAL`) in the page source reuses the $250 link's token and is probably not a working portal link (UNKNOWN, `DECISIONS.md` D3). The $250 and $400 links stay active in Stripe; changing them needs separate owner approval.
 
 The 3 plan URLs in the page source open working live checkout pages: Crew $299, Company $499, Enterprise $799 per month (owner screenshots 8:21 and 8:22, 2026-12-02). Until 2026-12-02 anyone reading the page source could subscribe; all 3 are now inactive (Stripe API). The $250 and $400 package links redirect buyers to a Google Form after payment.
 
@@ -85,16 +85,24 @@ These exist in code and are hidden from customers. They are not live features.
 
 ## Unknown or unverified
 
-- Whether the 8 database tables from the migrations exist in Supabase.
-- Which Supabase secrets are set (Stripe keys, webhook secret, Bunny keys, `PLANS_LIVE`, `PLAN_PRICES`, `SITE_URL`).
-- Whether the deployed function code is identical to the `platform-backend` branch.
-- Whether a Stripe webhook endpoint points at `stripe-webhook`.
-- The status of the billing portal link.
+- Whether the deployed function code is byte-for-byte identical to the `platform-backend` branch. Deploy timestamps match its last commit (D3), but the code itself could not be compared.
+- Whether the saved `STRIPE_SECRET_KEY` is a test or live key. Evidence leans test (D3).
+- Whether the billing portal URL works. Probably not (D3).
+- Whether the Google Form that $250 and $400 buyers are sent to works and what it collects.
 - Whether the OSHA Top 10 figures on the intel page match osha.gov/top10.
+
+## Resolved by Phase 0 (D3, 2026-12-02)
+
+- **Database tables:** all 8 present, `products` has 26 rows. OWNER-REPORTED (screenshots).
+- **Supabase secrets:** 9 names. `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` set. `PLANS_LIVE`, `PLAN_PRICES`, `BUNNY_LIBRARY_ID`, `BUNNY_TOKEN_KEY`, `SITE_URL` and `BOTH_LANG_CENTS` not set. VERIFIED (names only, through the Supabase API).
+- **Stripe webhook:** live mode has none. Sandbox has 1 active endpoint at `.../functions/v1/stripe-webhook`, listening to the 5 events the code handles. OWNER-REPORTED (screenshots).
+- **Function deployment:** 3 functions active, versions and timestamps recorded. VERIFIED (Supabase API).
 
 ## Other owner answers (2026-12-02)
 
 - **Presenter "Brian".** A fictional AI presenter created by the owner. The site says "Brian is our AI presenter," so no consent issue. Keep that line. Do not name the production tools on the site or in docs; the owner treats them as confidential.
 - **Lead flow.** The owner plans to send prospects from email campaigns to the website instead of YouTube links.
+
+- **Business location.** The city is shown on the live website (footer and privacy page, `index.html` lines 227 and 458, plus `i18n-es.js` line 11) and in the public git history. Removed from this brief on 2026-12-02 because public disclosure in the docs was never approved. Whether to keep it on the site is an owner decision, and changing the site is a code change.
 
 Owner rule: nothing goes live (payments, accounts, subscriptions) until the owner approves it in writing.
