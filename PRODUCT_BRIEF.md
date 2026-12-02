@@ -86,8 +86,8 @@ These exist in code and are hidden from customers. They are not live features.
 
 ## Unknown or unverified
 
-- Whether the deployed function code is byte-for-byte identical to the `platform-backend` branch. Deploy timestamps match its last commit (D3), but the code itself could not be compared.
-- Whether the saved `STRIPE_SECRET_KEY` is a test or live key. Evidence leans test (D3).
+- ~~Whether the deployed function code matches the repository.~~ Resolved 2026-12-02: Phase 1 bundles deployed from `supabase/dist/` with fingerprints (D6).
+- ~~Whether the saved `STRIPE_SECRET_KEY` is a test or live key.~~ Resolved 2026-12-02: test key (the only order's session id starts `cs_test_`; D6).
 - Whether the billing portal URL works. Probably not (D3).
 - Whether the Google Form that $250 and $400 buyers are sent to works and what it collects.
 - Whether the OSHA Top 10 figures on the intel page match osha.gov/top10.
