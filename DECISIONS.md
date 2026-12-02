@@ -488,3 +488,59 @@ Remaining BLOCKED or NOT PERFORMED:
 - Live Stripe has no webhook; the Sandbox webhook needs the refund and dispute events added (deployment proposal).
 - The $250 and $400 links stay active and not approved for customer use (D3 1b).
 - Preview JWT blocker, billing portal URL, R4 and R5 decisions: above.
+
+## D6. Phase 1 deployment record
+
+Status: **steps 1 to 3 done and verified by Claude on 2026-12-02 (15:53 to 16:00 UTC); step 4 waits on the owner (Stripe Sandbox); step 5 deferred.** Owner instruction: "deploy phase 1". Done through the owner's Supabase connection (Composio). No live payment, switch, secret or website change.
+
+### Pre-checks (read-only)
+
+| Check | Expected | Found | Label |
+|---|---|---|---|
+| `orders` | Empty (proposal assumption) | **1 order**, status `paid`, $50, Fall Protection (EN), created 08:25:41 UTC, Stripe session id starting `cs_test_`; 1 matching entitlement; 1 `webhook_events` row (`checkout.session.completed`, 08:25:41) | VERIFIED |
+| What that order is | n/a | A **test-mode** purchase from the earlier setup session: `cs_test_` ids exist only in Stripe test mode. The topic is `planned`, so the entitlement unlocks nothing. Left unchanged | VERIFIED |
+| `profiles` | n/a | 2 accounts (one on the business domain, one other, likely the test buyer). Not changed | VERIFIED |
+| Supabase backups | n/a | **None available** (`backups: []`, point-in-time recovery off) | VERIFIED |
+| Migration history | 2 recorded | `20261202073530 init_marketplace`, `20261202073639 seed_catalog` | VERIFIED |
+
+**Stripe key mode, now resolved.** The only order's Stripe session id starts with `cs_test_`. It was created at 08:25:41 UTC, 91 seconds after `STRIPE_SECRET_KEY` was last saved (08:24:10 UTC, unchanged since). A session made with a key is in that key's mode, so the saved key is a **test-mode key**. Label: VERIFIED (by evidence; the value itself was never read). This supersedes the UNKNOWN in D3 item D.
+
+### Step 1: backup
+
+Supabase had no backups, so the 8 public tables were copied into schema `backup_20261202` (access revoked from `public`, `anon`, `authenticated`; not exposed through the API). Row counts match the originals: profiles 2, products 26, product_media 0, bundles 4, orders 1, entitlements 1, subscriptions 0, webhook_events 1. Remove the schema once the owner is satisfied: `drop schema backup_20261202 cascade;` (owner approval).
+
+### Step 2: migration
+
+`supabase/migrations/20261203000000_payment_integrity.sql` was downloaded from GitHub at merge commit `f025db7`, its SHA-256 checked (`199234269e6e…a3d6e01`), and run in one transaction together with its history record. Verified afterwards:
+
+- 13 public tables, including the 5 new ones, all with row level security on.
+- `orders` has `cart_id`, `refunded_cents`, `dispute_status`.
+- All 7 new functions present. `anon` cannot execute `apply_payment_state`; `authenticated` cannot execute `record_marketplace_purchase`; `service_role` can.
+- History: `20261203000000 payment_integrity` recorded.
+- The existing test order is intact (`paid`).
+
+Note: the old test order has no `order_grants` row (it predates them). Its entitlement stays as it was. It is test data on a planned topic.
+
+### Step 3: functions
+
+Built with `deno bundle` (npm packages kept as imports) from `main` at `f025db7`. The exact bundles are committed in `supabase/dist/` with `SHA256SUMS`, so the running code can now be compared byte for byte (supersedes the Phase 0 "never byte-compared" item). Each bundle was booted locally first (webhook 503 without keys, checkout 503, video-access 400). Deployed from GitHub with fingerprint checks:
+
+| Function | Before | After | JWT check | Live check on Supabase |
+|---|---|---|---|---|
+| `video-access` | v5 | **v6**, ACTIVE | on (unchanged) | Bad request: 400. Preview of a planned topic: 404 "not released yet" (reads the database) |
+| `create-checkout` | v6 | **v7**, ACTIVE | on (unchanged) | Not signed in: 401 "Please sign in before checkout." |
+| `stripe-webhook` | v6 | **v7**, ACTIVE | off (unchanged, required) | Forged event: 400 "Invalid signature" |
+
+Rollback: redeploy the `platform-backend` versions (`4109ad7`); restore data from `backup_20261202` if ever needed.
+
+### Step 4: Sandbox webhook events (owner)
+
+The connected Stripe account is live mode and lists **0** event destinations (confirms no live webhook). It cannot reach the Sandbox, so the owner adds the 4 events in the Stripe dashboard. Status: **PENDING owner**.
+
+### Step 5: preview JWT setting
+
+Deferred, as the proposal allows: it only matters once a video host and previews exist. `video-access` keeps `verify_jwt: true`.
+
+### Not done (outside this approval)
+
+Live webhook, `MARKET_LIVE`, either `PLANS_LIVE`, `PLAN_PRICES`, Bunny secrets, any live payment, website changes.
