@@ -78,3 +78,154 @@ Still **unknown**: whether the deployed code is identical to the `platform-backe
 ### Action taken, 2026-12-02
 
 The owner deactivated the 3 monthly plan Payment Links (Crew, Company, Enterprise) in the live Stripe dashboard. Reported by the owner; not independently verified by Claude. Anyone opening those URLs should now see that the link is no longer available. To reopen plans later, reactivate them in Stripe and flip `PLANS_LIVE` only with the owner's written approval. The $250 and $400 production package links stay active in Stripe. Owner confirmed on 2026-12-02 that they are not sent to anyone and are not on the site. The owner plans to send prospects to the website instead of using these links directly.
+
+## D2. Individual video sales and the made-to-order idea
+
+Status: **discovery only, no code changed.** Recorded 2026-12-02. For ChatGPT to evaluate and classify; owner decides.
+
+Backend line numbers refer to the `platform-backend` branch (`supabase/functions/*/index.ts`, `supabase/migrations/20261202000000_init.sql`). Front end line numbers refer to `index.html` on `main`.
+
+### Verified facts (from code and owner checks)
+
+**Previews**
+
+- The real preview path is `video-access` with `mode: "preview"` (lines 42 to 45). It returns a signed player link for the `bunny_preview_id` stored per topic and language in `product_media`.
+- Previews need **no sign in and no payment**. The sign in check only starts at line 47, after the preview branch returns.
+- Previews only play for products with status `live` (line 38). A topic that is not `live` cannot show a preview either.
+- **Nothing limits a preview to 30 seconds.** The preview is a separate video file, and it is as long as whatever clip is uploaded. The `60 * 30` on line 44 is a **30 minute link expiry**, not a 30 second clip. The 30 second length is only the intended design.
+- **No page renders a real preview button.** The front end listens for a `data-act=preview` click (`index.html` marketplace block), but no view outputs that button.
+- The player on topic pages (`index.html:497` to `502`) is a **simulated player**: it moves a progress bar, shows sample captions and locks at "30 seconds" of a fake timer. It plays no video. Commit `78b6822` switched it off for sample listings, so all 26 topics show "Preview in production."
+
+**The `live` restriction**
+
+- `create-checkout` says on lines 2 and 3: "Only products marked live (finished video files exist) can be bought." It is enforced on line 72 (single topics) and line 80 (bundles: every topic must be live).
+- `video-access` enforces it again on line 38 for both previews and full videos.
+- **The database does not enforce it.** No constraint or trigger ties orders or entitlements to product status. The webhook (`recordPurchase`, lines 14 to 46) grants access for whatever the checkout session lists, without checking status again. That is safe today only because `create-checkout` is the only code that builds those sessions.
+- Database rules stop customers from changing it: only admins can write `products` (`products_admin` policy). Orders and entitlements have no insert policy, so only the server writes them.
+
+**Orders and fulfillment**
+
+- `orders.status` is free text with default `'paid'` and no allowed list. It could hold a value like `production_pending`, but no code sets or reads anything except `'paid'`.
+- Access is granted **at payment**: the webhook writes the entitlement right away (lines 40 to 45).
+- Video files attach to a **topic and language** (`product_media`), not to an order or a customer. Once a topic is finished and marked `live`, every buyer of that topic can watch it.
+- **No code sends email** to customers when a video becomes available. A buyer would only see it by signing in at `#account`.
+- **No refund handling.** The webhook handles `checkout.session.completed`, `checkout.session.async_payment_succeeded` and subscription events only (lines 79 to 89). A refunded customer keeps access.
+
+**Stripe**
+
+- Only 3 `buy.stripe.com` URLs have ever appeared in the repo: the 3 plan links (`git log -S`). The $250 and $400 package links were created directly in Stripe.
+- The site promises custom production "1 to 2 business days after payment and your logo."
+- `create-checkout` builds a Stripe Checkout page on request and returns its URL (lines 90 to 99). **This path puts no payment URL in the page source.**
+
+**Video host pricing (public sources, not a quote)**
+
+- Bunny Stream: storage $0.01 per GB per region, delivery about $0.005 to $0.01 per GB in North America, standard encoding free. A third party review reports a $1 monthly minimum. Sources: [bunny.net/pricing/stream](https://bunny.net/pricing/stream/), [docs.bunny.net/stream/pricing](https://docs.bunny.net/stream/pricing), [swarmify.com review](https://swarmify.com/blog/bunny-stream-review/).
+- **Estimate, not verified:** 26 topics in 2 languages at about 8 minutes is 52 videos. At roughly 0.3 to 0.5 GB each, that is 15 to 25 GB, under $1 a month to store. 1,000 full plays of about 0.4 GB each is about 400 GB, roughly $2 to $4. Check current rates at bunny.net before deciding.
+
+### Unknowns
+
+- Whether the deployed functions match the `platform-backend` source.
+- Whether the database tables exist and which secrets are set, including whether the Stripe key in Supabase is test or live.
+- Whether a Stripe webhook endpoint is configured.
+- Why the $250 and $400 links were created and what they were meant for.
+- Whether the license text on the site (`index.html:298`, `LICENSE`) was ever approved by the owner or a lawyer.
+- How long it actually takes to produce one finished library video in 2 languages.
+- Supabase plan cost at the expected volume.
+
+### Existing intentional decisions (keep unless the owner decides otherwise)
+
+1. Only `live` topics can be bought or played (code comments, commit `93d6b34`, `docs/PLATFORM.md` on `platform-backend`).
+2. Prices come from the database, never the browser (`create-checkout` line 61, migration header comment).
+3. Bundles sell only when every topic in them is finished (line 80).
+4. Plans need the server secret `PLANS_LIVE="true"` (line 45), separate from the front end switch.
+5. The marketplace stays hidden behind `MARKET_LIVE` (D1).
+
+### Risks found
+
+| # | Risk | Evidence | Applies to |
+|---|---|---|---|
+| R1 | A payment made through the $250 or $400 Payment Link, if the webhook endpoint is configured, fails in `recordPurchase` with "checkout session has no user." The handler returns 500 and deletes the event, so Stripe retries it again and again, and no order is recorded | `stripe-webhook` lines 16, 17, 82, 90 to 94. Payment Links create `mode: payment` sessions without `user_id` | Existing, if the webhook is configured (unknown) |
+| R2 | `create-checkout` cuts the cart list to 500 characters (line 95). A cart of about 12 or more topics produces broken JSON, the webhook fails with 500 on every retry, and a paying customer gets no order and no access | `create-checkout` line 95, `stripe-webhook` line 18 | Existing, any large cart |
+| R3 | Refunds do not remove access | No refund events handled | Existing |
+| R4 | Duplicate charges from double clicks are not fully blocked: the front end makes a new request id on every click (`index.html:582`), so Stripe's idempotency key differs each time. A customer would still have to finish 2 separate Stripe pages to pay twice | `index.html:582`, `create-checkout` line 98 | Existing, low |
+| R5 | A customer can buy a topic they already own | No ownership check in `create-checkout` | Existing, low |
+| R6 | Made-to-order sales with today's code would grant access at payment to a topic that is not live. The library page would show a button that returns "not released yet" | Webhook lines 40 to 45, `video-access` line 38 | New model |
+| R7 | Made-to-order customers are not told when the video is ready, because no email is sent | No email code | New model |
+| R8 | Refund and chargeback exposure if delivery slips, with no due date stored anywhere | No due date column | New model |
+
+### Answers to the owner's questions
+
+**A. Previews.** (1) `video-access` lines 42 to 45, plus `product_media.bunny_preview_id`. (2) Working: the backend function is deployed. Not built: video host account, preview clips, a front end preview button, a real player in place of the simulated one, and at least one `live` topic. (3) Yes, no sign in or payment, but only for `live` topics. (4) Not restricted; the clip length decides it. (5) Signed embed links (token key plus expiry), a video library, separate preview and full files per language, encoding. (6) Bunny Stream, a paid service. Pricing above.
+
+**B. Purchase restrictions.** (1) So no one pays for a video that does not exist. (2) In `create-checkout` and again in `video-access`. Not in the database. (3) Charging for missing content, refunds and chargebacks, misleading customers, bundles with missing topics, and price tampering. (4) Yes, by adding a separate made-to-order path instead of loosening `live`. (5) Yes: code comments, the commit message of `93d6b34`, and `docs/PLATFORM.md`. Explicit owner approval of this rule: unknown.
+
+**C. Made-to-order fulfillment.** (1) Partly. An order can be stored, but access is granted at payment and nothing tracks production. (2) The column would accept a status, but nothing uses one. (3) Not to an order. The finished file attaches to the topic, which then serves every buyer. That works for a generic library topic. **It does not work for a customer branded video**, which needs its own file per customer. (4) Today only by signing in at `#account`. No email. (5) Nothing handles it: no due date, no cancel, no refund handling. (6) See the phased proposal below.
+
+**D. Stripe.** (1) Unknown. They never appeared in the repo. (2) No. No website checkout or fulfillment uses them. If the webhook is configured, a payment through them would fail as described in R1. (3) Yes. They are priced as 2 or 4 custom branded topics, not single library topics. They carry no customer account, so no order or access would be recorded, and a buyer would expect their logo. **Do not reuse them for individual video sales.** (4) Server built Stripe Checkout through `create-checkout`: signed in customer, price from the database, order and access recorded by the signed webhook. For made-to-order, consider Stripe's manual capture (authorize at order, charge on delivery) so a missed delivery needs no refund. Stripe card authorizations expire after a limited time (usually 7 days for online card payments). Confirm the current limit with Stripe, and a lawyer should confirm it fits the terms. (5) Yes. `create-checkout` already works that way; the plan links are the only payment URLs in the source. (6) Already in place: event dedup (`webhook_events`), a unique order per Stripe session, prices from the database, signature check. Still needed: fixes for R1 to R5, a stable idempotency key per cart, and a stored due date and fulfillment status.
+
+### Option A versus Option B
+
+| | A: Sell first, produce after | B: Finish first, sell after |
+|---|---|---|
+| Cash | Money before production cost | Production cost before any sale |
+| Customer experience | Pays, then waits. Needs a promise, a date and a notice when ready | Pays and watches right away |
+| Fits current code | No. Needs a new status, a due date, notifications, refund handling, and a preview path for topics that are not live | Yes, once the host is set up and topics are marked live. Only the preview button and real player are missing |
+| Refund exposure | High if delivery slips. Every late order is a possible refund or chargeback | Low. Refunds only for dissatisfaction, under the license terms |
+| Operations | A production queue with deadlines driven by orders | A planned production schedule |
+| Previews | Still need a finished 30 second clip for each topic, so some production happens first anyway | Clip cut from the finished video |
+| Legal | Delivery promise, cancellation and refund terms must be written and reviewed | Standard license and refund terms |
+| Works for bundles and plans | No | Yes |
+
+### Recommendation (honest assessment)
+
+1. **Keep the `live` rule exactly as is.** It protects finished library sales and costs nothing.
+2. **Use Option B for the library, starting small.** The site already promises custom videos in 1 to 2 business days. If that is the real production time, finishing 3 to 5 topics before launch costs about a week of work. That removes the delivery and refund risk and gives email campaigns something to send people to on day one. The 5 most cited topics on the site's own list (fall protection, hazard communication, lockout tagout, scaffolding, ladders) are a reasonable first set, pending the OSHA figure check.
+3. **Do not use made-to-order for generic library topics.** A topic produced for the first buyer becomes stock for everyone, so it is really a pre-order. That adds delivery risk for little gain over finishing the topic first.
+4. **Made-to-order already exists as custom branded production** ($250 and $400, quoted through Jotform). If it moves online, it should be its own product type, kept separate from library topics, with per-order files, a due date, a fulfillment status and an email when ready.
+5. **Fix R1 and R2 before any live payment**, whichever option is chosen.
+6. **The `?market=1` test mode reaches deployed functions.** Before any test purchase, confirm the Supabase Stripe key is test mode.
+
+Keep the 4 models separate:
+
+| Model | Sold when | Access |
+|---|---|---|
+| Finished library video | Topic is `live` | Immediately, through `video-access` |
+| Made-to-order custom video | Any time, by quote or a separate product type | When the per-order file is delivered |
+| Bundle | Every topic in it is `live` | Immediately |
+| Monthly plan | Library ready, owner approves, `PLANS_LIVE` on (front end and server) | While active |
+
+### Customer disclosures for made-to-order (topics, not legal language)
+
+Before payment, a made-to-order customer must be told:
+
+1. That the video is made to order and not available immediately.
+2. The delivery timeframe, in business days.
+3. When that timeframe starts: payment, or receipt of the logo and details, whichever is later. The site already uses "after payment and your logo."
+4. What happens if production is late: a notice, a new date, and the customer's right to cancel.
+5. Cancellation and refund conditions: before production starts, after it starts, and for a missed date.
+6. What they receive: topic, languages, length, branding, quiz and sign in sheet if included.
+7. How it is delivered: account library, an email when ready, and how long access lasts.
+8. That the 30 second preview is a sample clip, and the finished video is the full topic.
+9. The license: who may show it and where (the existing `LICENSE` text).
+
+**Needs legal review and owner approval:** refund and cancellation terms, the delivery promise and remedies for lateness, the license text, terms of service (none exist), a privacy policy update for accounts and payments (the current one is a draft), and whether any pre-order or advance payment rules apply to digital goods sold to businesses in Texas. Nothing here is legal language. None of it should be published until a lawyer reviews it.
+
+### Phased proposal (no work order yet)
+
+| Phase | Work | Depends on | Complexity |
+|---|---|---|---|
+| 0 | Owner confirms in Supabase: tables exist, secret names set, and the Stripe key is test or live. Owner confirms whether a Stripe webhook endpoint exists | Owner, about 10 minutes | Low |
+| 1 | Bring `platform-backend` into `main` through a PR without losing the logo, so deployed code has source control. Fix R1 (ignore sessions without a user), R2 (store the cart server side instead of in 500 characters), R3 (refunds remove access) | Phase 0 | Medium |
+| 2 | Video host account (paid, owner approval). Upload 3 to 5 finished topics with 30 second previews. Real preview button and real player in place of the simulated one | Owner approves the host; videos produced | Medium |
+| 3 | Test mode end to end in Stripe Sandbox: preview, sign in, buy, webhook, library, play, refund | Phases 1 and 2 | Low to medium |
+| 4 | Owner approves, legal terms ready, `MARKET_LIVE` on for single finished topics only | Phase 3, legal review | Low (switch), owner decision |
+| 5 | Optional: made-to-order custom production online, as a separate product type with per-order files, due date, status, emails and capture-on-delivery or refund rules | Legal terms, owner decision | High |
+
+### Decisions for the owner
+
+1. Option A or B for library topics (recommendation: B).
+2. Whether made-to-order stays a quoted custom service or becomes an online product (Phase 5).
+3. Approval to set up a paid video host.
+4. Which 3 to 5 topics to finish first.
+5. Who does the legal review, and when.
+6. What to do with the active $250 and $400 links, given R1.

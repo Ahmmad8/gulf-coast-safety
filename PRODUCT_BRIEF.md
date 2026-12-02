@@ -24,11 +24,11 @@ Offers shown on the site today:
 | Domain | `gcsafetygroup.com` via the `CNAME` file. DNS is managed at Squarespace | Squarespace (off limits to AI) |
 | Front end | One static file, `index.html` (632 lines, about 142 KB), with inline CSS and JavaScript. Hash routing (`#market`, `#p-fall`, and so on). No build step, no framework, no package.json | repo root |
 | Catalog | `catalog.json` holds the 26 topics, 4 bundles and pricing. `index.html` also carries an inline copy as a fallback if the file fails to load | repo root |
-| Spanish | `i18n-es.js` swaps visible text to Spanish when the visitor picks ES. Loaded with a version query string (`?v=20261202b`) to bust caches | repo root |
+| Spanish | `i18n-es.js` swaps visible text to Spanish when the visitor picks ES. Loaded with a version query string (`?v=20261202c`) to bust caches | repo root |
 | Images | Logo, favicon and share image in `assets/` | repo root |
 | Lead capture | Jotform form `263344703498060` (production requests, embedded) and `263351579250055` (Incident Brief). Other request forms open the visitor's email app addressed to the business inbox (`LEAD_EMAIL` in `index.html`) | Jotform account |
-| Payments | Stripe Payment Links for 3 plans plus a Stripe customer portal link, all hidden. Stripe Checkout through a Supabase function, hidden behind a test switch | Stripe account |
-| Accounts and library | Supabase magic link sign in, orders, entitlements and subscriptions tables. Front end code is on `main`, hidden behind a test switch | Supabase project `upxyzvdaarcdzmkjcklz` |
+| Payments | Stripe live mode. See "Stripe payment links" below. Website checkout goes through the Supabase `create-checkout` function, hidden behind a test switch | Stripe account |
+| Accounts and library | Supabase magic link sign in and 3 deployed Edge Functions. Front end code is on `main`, hidden behind a test switch. Backend source is on the unmerged `platform-backend` branch | Supabase project `upxyzvdaarcdzmkjcklz` |
 | Video host | Bunny Stream is the planned host. Not connected. No video IDs exist in `catalog.json` | not set up |
 | SEO files | `robots.txt` and a one URL `sitemap.xml` | repo root |
 
@@ -46,30 +46,55 @@ Verified by serving the repo locally and loading each route in headless Chromium
 - GitHub Pages deployments from `main` succeeded on 2026-12-02 (latest at 12:25 UTC).
 - The production request form is the embedded Jotform. The Incident Brief button opens the second Jotform.
 
+## Stripe payment links (owner checked 2026-12-02)
+
+| Link | Price | Stripe status | On the website? | Sent to anyone? |
+|---|---|---|---|---|
+| Crew Plan (Monthly) | $299/month | **Deactivated** by the owner on 2026-12-02 (was live mode, Active) | URL is in the page source (`PLAN_LINKS`), button hidden by `PLANS_LIVE=false` | No |
+| Company Plan (Monthly) | $499/month | **Deactivated** 2026-12-02 (was live, Active) | Same | No |
+| Enterprise Plan (Monthly) | $799/month | **Deactivated** 2026-12-02 (was live, Active) | Same | No |
+| 2 Safety Topics, 4 Custom Videos (EN and ES) | $250 | **Live mode, Active** | No. Never appeared in the repo history | No |
+| 4 Safety Topics, 8 Custom Videos (EN and ES) | $400 | **Live mode, Active** | No. Never appeared in the repo history | No |
+| Custom safety training videos | Customer chooses | Deactivated | No | No |
+
+The Sandbox (test mode) account has 0 payment links. Payment volume on every link: none. The Stripe customer portal link (`PORTAL`) is also in the page source; its status was not checked.
+
+Whether the 3 plan URLs in the page source are exactly the 3 deactivated links is unverified: the dashboard screenshots do not show URLs. The owner can confirm by opening one URL from the source.
+
 ## Built but switched off
 
 These exist in code and are hidden from customers. They are not live features.
 
 | Feature | Switch | State |
 |---|---|---|
-| Monthly plan checkout (Stripe Payment Links) and billing portal link | `PLANS_LIVE=false` in `index.html` | Hidden. Plans page shows a waitlist |
-| Cart, sign in, Stripe Checkout, customer library | `MARKET_LIVE=false`. Testers can turn it on in their own browser with `?market=1` and off with `?market=0` | Test mode only. Depends on Supabase functions whose deployment state is unknown |
+| Monthly plan buttons, Stripe Payment Links and billing portal link | `PLANS_LIVE=false` in `index.html` | Hidden. Plans page shows a waitlist. The 3 plan links are also deactivated in Stripe |
+| Cart, sign in, Stripe Checkout, customer library | `MARKET_LIVE=false`. Testers can turn it on in their own browser with `?market=1` and off with `?market=0` | Test mode only, intentionally (see `DECISIONS.md` D1). Calls the deployed Supabase functions |
+| Supabase Edge Functions `create-checkout`, `stripe-webhook`, `video-access` | Server side checks: products must be `live`; plans need the server secret `PLANS_LIVE="true"` | Deployed (owner screenshot 2026-12-02), 0 requests recorded |
+| Product page player | Only for products not marked sample | A simulated player with captions and a 30 second lock, not real video. Shows "Preview in production" for all 26 topics today |
 | Admin "Control center" (videos, bundles, orders, customers, requests, pricing) | Route always redirects to home | Unreachable. It only saves to the visitor's own browser storage, plus a `claude.use('db')` hook left over from an earlier artifact build that does nothing on GitHub Pages |
 
 ## Planned or incomplete
 
 - **Video production.** 0 of 26 library topics have a finished video.
-- **Marketplace backend.** Database schema, `create-checkout`, `stripe-webhook` and `video-access` functions sit on the `platform-backend` branch. That branch is not merged, is based on an older `main`, and would remove the logo assets and the test switch if merged as is. The 3 functions are deployed to Supabase (owner screenshot, 2026-12-02). Whether the tables, Stripe keys and webhook are configured is unknown.
-- **Bunny Stream video host.** Not set up. Needed before anyone can watch a paid video.
+- **Backend source control.** Database schema and function source sit on the `platform-backend` branch. That branch is not merged, is based on an older `main`, and would remove the logo assets and the test switch if merged as is.
+- **Video host.** Bunny Stream is planned and not set up. Needed before any preview or paid video can play.
+- **Real preview button.** The front end listens for a preview click that calls the backend, but no page renders that button yet.
 - **Privacy policy.** Labeled draft on the site. No terms of service page exists. Both need the owner's legal review.
 - **Partner program.** Terms are proposals only.
 - **SEO.** Hash routing means search engines see one URL. The sitemap lists only the home page.
 
-## Open questions and owner answers (2026-12-02)
+## Unknown or unverified
 
-1. **Stripe mode.** Checked by the owner on 2026-12-02: the 3 monthly plan Payment Links are **live mode and Active** in Stripe. The owner had believed they were test mode, and deactivated all 3 in Stripe the same day. Details in `DECISIONS.md` D1.
-2. **Supabase deployment.** Owner screenshot on 2026-12-02 confirms the 3 functions (`create-checkout`, `stripe-webhook`, `video-access`) are deployed, with no requests yet. Unknown: whether the 8 tables exist, which secrets are set, and whether the deployed code matches the `platform-backend` branch.
-3. **OSHA Top 10 figures.** Not checked by the owner or this audit. Needs a check against osha.gov/top10 before it is used in sales material.
-4. **Presenter "Brian".** A fictional AI presenter created by the owner. The site says "Brian is our AI presenter," so no consent issue. Keep that line. Do not name the production tools on the site or in docs; the owner treats them as confidential.
+- Whether the 8 database tables from the migrations exist in Supabase.
+- Which Supabase secrets are set (Stripe keys, webhook secret, Bunny keys, `PLANS_LIVE`, `PLAN_PRICES`, `SITE_URL`).
+- Whether the deployed function code is identical to the `platform-backend` branch.
+- Whether a Stripe webhook endpoint points at `stripe-webhook`.
+- Whether the plan URLs in the page source are the 3 deactivated links, and the status of the billing portal link.
+- Whether the OSHA Top 10 figures on the intel page match osha.gov/top10.
+
+## Other owner answers (2026-12-02)
+
+- **Presenter "Brian".** A fictional AI presenter created by the owner. The site says "Brian is our AI presenter," so no consent issue. Keep that line. Do not name the production tools on the site or in docs; the owner treats them as confidential.
+- **Lead flow.** The owner plans to send prospects from email campaigns to the website instead of YouTube links.
 
 Owner rule: nothing goes live (payments, accounts, subscriptions) until the owner approves it in writing.
