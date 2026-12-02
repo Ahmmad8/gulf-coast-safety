@@ -59,7 +59,7 @@ Still **unknown**: whether the deployed code is identical to the `platform-backe
 ### Open items for review
 
 - Functions deployed: **confirmed** 2026-12-02. Code match with `platform-backend`, migrations and secrets: **unknown.** _[Superseded 2026-12-02 by D3: tables present, secret names verified, code match still unknown with strong timestamp evidence; see D3 items A, B and E.]_
-- ~~Decide whether the plan Payment Links should stay active while plans are closed.~~ Reported resolved 2026-12-02, but the Phase 0 recheck (D3) found all 3 still Active. **Reopened.** Whether the URLs should also come out of the site source is for ChatGPT to classify and the owner to decide.
+- ~~Decide whether the plan Payment Links should stay active while plans are closed.~~ Reported resolved 2026-12-02, but the Phase 0 recheck (D3) found all 3 still Active. **Reopened.** _[Superseded 2026-12-02 by D3: after the recheck, the 3 plan links were deactivated through the Stripe API on the owner's instruction and verified inactive. Current status: resolved; see D3 item G.]_ Whether the URLs should also come out of the site source is for ChatGPT to classify and the owner to decide.
 
 ### Stripe check, 2026-12-02 (owner screenshots)
 
