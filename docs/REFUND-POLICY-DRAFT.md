@@ -1,6 +1,8 @@
 # Refund Policy (DRAFT)
 
-> **DRAFT. NOT IN EFFECT. NOT PUBLISHED.**
+> **Update 2026-12-02: PUBLISHED on gcsafetygroup.com/#refunds by the owner's explicit decision, before legal review.** The live text is `V.refunds` in `index.html`, using the bracketed numbers below as written, plus one added sentence: a fully refunded video is no longer licensed. The owner plans a lawyer review later. This file stays as the working draft for that review.
+>
+> **Original status: DRAFT. NOT IN EFFECT. NOT PUBLISHED.**
 > Written by Claude on 2026-12-02 at the owner's request, in plain language, as a starting point for legal review.
 > It is not legal advice. A lawyer must review it, and the owner must approve it in writing, before it appears on gcsafetygroup.com or is sent to any customer.
 > Numbers in **[brackets]** are proposals for the owner and the lawyer to confirm or change.

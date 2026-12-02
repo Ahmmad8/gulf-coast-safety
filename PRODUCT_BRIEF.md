@@ -44,6 +44,7 @@ Verified by serving the repo locally and loading each route in headless Chromium
 - The EN and ES toggle switches page text to Spanish.
 - At phone width (375 px) the home page has no horizontal scroll.
 - GitHub Pages deployments from `main` succeeded on 2026-12-02 (latest at 12:25 UTC).
+- Refund policy page at `#refunds`, linked in the footer (added 2026-12-02, published before legal review by owner decision; English only).
 - The production request form is the embedded Jotform. The Incident Brief button opens the second Jotform.
 
 ## Stripe payment links (owner checked 2026-12-02)
