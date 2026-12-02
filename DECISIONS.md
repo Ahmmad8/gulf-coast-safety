@@ -249,7 +249,9 @@ Evidence labels:
 | A. Other 7 tables (`profiles`, `product_media`, `bundles`, `orders`, `entitlements`, `subscriptions`, `webhook_events`) | Not yet checked | PENDING | Check 1, table list screenshot |
 | B. 3 functions deployed | Deployed, 0 requests (screenshot from 2026-12-02) | OWNER-REPORTED | Earlier owner screenshot, D1 |
 | B. Deployed code matches source | Not yet checked | PENDING | Check 2 |
-| C. Stripe webhook endpoint and events | Not yet checked | PENDING | Check 3 |
+| C. Stripe webhook, live mode | No destination configured. Workbench > Webhooks shows the empty "Add destination" page. Page shows no Sandbox banner, so it is read as live mode. The JSON box on that page is Stripe's sample illustration, not account data | OWNER-REPORTED | Owner screenshot, 2026-12-02 |
+| C. "Import · 1" button on that page | Suggests 1 webhook endpoint exists somewhere Stripe can import from, most likely test mode. Not opened | UNKNOWN | Same screenshot |
+| C. Stripe webhook, test mode | Not yet checked | PENDING | Check 3 |
 | D. Stripe key mode in Supabase | No safe method exists: Supabase never shows secret values, and no test checkout is possible (0 topics live, backend plans off) | UNKNOWN unless the owner recalls it | Check 4 |
 | E. Secret names | Not yet checked. Expected names listed in Check 4 | PENDING | Check 4 |
 | F1. Website `PLANS_LIVE` | `false` | VERIFIED | `index.html` on `main` at `dd2f867` |
@@ -296,7 +298,8 @@ Every branch except `platform-backend` has 0 commits that `main` lacks, so delet
 
 ### Unresolved questions
 
-1. Results of Checks 1 to 6.
+1. Results of the remaining checks.
+1a. Consequence of live mode having no webhook: R1 (D2) cannot trigger in live mode today, so the $250 and $400 Payment Links can take payment without causing webhook errors. Payments through them are not recorded in the website database; they appear only in Stripe.
 2. Stripe key mode will likely remain UNKNOWN. A later phase could replace the secret with a known test key, which needs separate owner approval.
 3. Whether to delete the 13 old branches that are fully merged and unused (the 6 backups and 7 old feature branches). Owner decision.
 4. Whether to turn on branch protection (owner action).
