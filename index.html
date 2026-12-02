@@ -292,6 +292,7 @@ const LICENSE='One purchase licenses one company to show this video to its own w
 /* Leads: every request form opens the visitor's email app addressed to this inbox. SHOP=false turns cart buttons into requests until real checkout is set up. */
 const LEAD_EMAIL='stacy@gcsafetygroup.com';
 const MARKET_LIVE=false;
+(()=>{const m=/^#account\?paid=([A-Za-z0-9_]+)/.exec(location.hash);if(m)history.replaceState(null,'','/?market=1&paid='+m[1]+'#account')})();
 const MARKET=MARKET_LIVE||(()=>{try{const q=new URLSearchParams(location.search).get('market');if(q==='1')localStorage.setItem('gcs-market','1');if(q==='0')localStorage.removeItem('gcs-market');return localStorage.getItem('gcs-market')==='1'}catch(e){return false}})();
 const SHOP=MARKET;
 /* PLANS_LIVE=false keeps the live Stripe subscription links off the site until the streaming library, accounts and protected video host exist. Flip to true only when a paying subscriber can actually watch the library. */
@@ -584,7 +585,7 @@ async function initAccount(){const box=$('#acct');if(!box)return;let sb;try{sb=a
   $('#signin').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,btn=f.querySelector('button'),em=f.email.value.trim();busy(btn,true,'Sending');$('#sierr').style.display='none';
    try{const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+'/?market=1#account'}});if(error)throw error;box.innerHTML=`<h3 class="ok">Check your email</h3><p>We sent a sign in link to <b>${esc(em)}</b>. Open it on this device. It expires in 1 hour.</p>`}
    catch(err){busy(btn,false,'Email me a sign in link');showErr($('#sierr'),'We could not send the link: '+(err.message||'unknown error')+'. Your email is still filled in; try again in a minute.')}});return}
- const u=session.user,paid=new URLSearchParams(location.search).get('paid');
+ const u=session.user,paid=new URLSearchParams(location.search).get('paid');if(paid&&S.cart.length){S.cart=[];save();const n=$('#cartn');if(n)n.textContent='0'}
  const load=async()=>{const [e,o,s]=await Promise.all([sb.from('entitlements').select('product_id,lang,created_at'),sb.from('orders').select('created_at,amount_cents,items,stripe_session_id').order('created_at',{ascending:false}),sb.from('subscriptions').select('plan,status,current_period_end').maybeSingle()]);return{ents:e.data||[],orders:o.data||[],sub:s.data}};
  let d=await load();
  if(paid&&!d.orders.some(x=>x.stripe_session_id===paid)){box.innerHTML='<p>Payment received. Adding your training to your library.</p>';for(let i=0;i<6&&!d.orders.some(x=>x.stripe_session_id===paid);i++){await new Promise(r=>setTimeout(r,2500));d=await load()}}
