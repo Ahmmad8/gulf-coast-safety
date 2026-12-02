@@ -573,6 +573,6 @@ if(window.claude&&claude.use){claude.use('db').then(db=>{if(!db)return;dbDoc=db.
  dbDoc.onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(to);if(s.exists){const d=s.data();if(d&&Array.isArray(d.products)){CAT=normCat({products:JSON.parse(JSON.stringify(d.products)),bundles:d.bundles||[],settings:Object.assign({},DEFSET,d.settings)});CAT.settings.plans=Object.assign({},DEFSET.plans,(d.settings||{}).plans);dbNote='Live catalog';if(!document.querySelector('form:focus-within'))render(true)}}},()=>{clearTimeout(to);dbNote='Live catalog unavailable, local copy'})}).catch(()=>{})}
 }
 </script>
-<script src="i18n-es.js"></script>
+<script src="i18n-es.js?v=20261202b"></script>
 </body>
 </html>
