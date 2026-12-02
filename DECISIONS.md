@@ -245,7 +245,8 @@ Evidence labels:
 
 | Item | Finding | Label | Evidence |
 |---|---|---|---|
-| A. 8 database tables | Not yet checked | PENDING | Check 1 |
+| A. Table `products` | Present, 26 rows (matches the seed file's 26 topics) | OWNER-REPORTED | Owner statement, 2026-12-02 |
+| A. Other 7 tables (`profiles`, `product_media`, `bundles`, `orders`, `entitlements`, `subscriptions`, `webhook_events`) | Not yet checked | PENDING | Check 1, table list screenshot |
 | B. 3 functions deployed | Deployed, 0 requests (screenshot from 2026-12-02) | OWNER-REPORTED | Earlier owner screenshot, D1 |
 | B. Deployed code matches source | Not yet checked | PENDING | Check 2 |
 | C. Stripe webhook endpoint and events | Not yet checked | PENDING | Check 3 |
