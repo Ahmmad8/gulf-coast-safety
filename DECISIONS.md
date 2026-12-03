@@ -778,11 +778,11 @@ Reviewed under the D15 rules (29 CFR 1926, PPE, and what a crew would copy):
 
 | Image | Result | Checked |
 |---|---|---|
-| Hero (`assets/home/hero-*`) | Pass | Hard hat (1926.100), safety glasses (1926.102), high visibility vest, gloves, long sleeves, boots. Standing on level ground. Nobody at height, no open edge, no suspended load. |
+| Hero | Pass, then removed | Hard hat (1926.100), safety glasses (1926.102), high visibility vest, gloves, long sleeves, boots. Standing on level ground. Nobody at height, no open edge, no suspended load. |
 | Hero, second candidate | Not used | Passed. The first had more dark space for the headline. |
 | Excavation, first try A | Fail | Spoil piles at the trench edge (1926.651(j)(2)). Ladder does not reach 3 feet above the top (1926.1053(b)(1)). |
 | Excavation, first try B | Fail | Loose rock and clods within 2 feet of the edge (1926.651(j)(2)). |
 | Excavation, edit of B (`assets/home/excavation-*`) | Pass | Worker inside a trench box (1926.652). Ladder within the box, leaning, rails more than 3 feet above the top (1926.651(c)(2), 1926.1053(b)(1)). Spoil pile well back, edges clear (1926.651(j)(2)). No water in the trench (1926.651(h)). Supervisor well back from the edge. Full PPE on both workers. |
 | Excavation, other edit | Not used | Passed. The chosen one is cleaner. |
 
-These photos are used on the homepage only. The `trench` product poster stays rejected under D15 and is not replaced.
+**Owner decision, 2026-12-03:** the owner rejected the Grok hero as not cinematic and said not to use Grok for the hero. The hero stays on the oil and gas banner, and the Grok hero files were deleted. Only the Excavation photo is used, on the homepage only. The `trench` product poster stays rejected under D15 and is not replaced.
