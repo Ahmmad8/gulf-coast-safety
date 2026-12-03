@@ -1,6 +1,6 @@
 # Free Safety Checklist Pack: discovery, design and first implementation
 
-Work order: "GCS Free Safety Checklist Lead Magnet" (owner, 2026-12-03). Status: **proposed, in PR, not merged.** Decision record: `DECISIONS.md` D20.
+Work order: "GCS Free Safety Checklist Lead Magnet" (owner, 2026-12-03). Status: **approved by the owner on 2026-12-03 ("I approve it all", then "Release now"). Delivery option A built. See D20 for what the approval covered.** Decision record: `DECISIONS.md` D20.
 
 ## 1. Ask why first: what exists today and why
 
@@ -42,7 +42,7 @@ None. The repo has images, posters and a logo, and no PDF, DOCX or checklist. Th
 
 ## 2. The product: three checklist drafts
 
-See `_checklist-drafts/README.md` and `_checklist-drafts/SOURCES.md`.
+See `_checklists/README.md` and `_checklists/SOURCES.md`. Released as Rev. 1.0 in `assets/checklists/`. Sections 2 and 3 below describe the design as first proposed; the release replaced the DRAFT marks and the email-app form.
 
 | Code | Checklist | Items | Pages (Letter) |
 |---|---|---|---|

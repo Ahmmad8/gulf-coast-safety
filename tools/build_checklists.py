@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build the GCS checklist drafts from _checklist-drafts/data/*.json.
+"""Build the GCS checklists from _checklists/data/*.json.
 
-Writes one HTML file per checklist and language to _checklist-drafts/html/.
-The folder name starts with "_", so GitHub Pages (Jekyll) does not publish it.
+Writes one HTML file per checklist and language to assets/checklists/, which
+GitHub Pages publishes. The source folder _checklists/ is not published.
 Make PDFs afterwards with: node tools/checklists_pdf.js
 
 Usage: python3 tools/build_checklists.py
@@ -12,9 +12,10 @@ import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SRC = ROOT / "_checklist-drafts" / "data"
-OUT = ROOT / "_checklist-drafts" / "html"
-REV = "0.1"
+SRC = ROOT / "_checklists" / "data"
+OUT = ROOT / "assets" / "checklists"
+REV = "1.0"
+APPROVED = {"en": "December 3, 2026", "es": "3 de diciembre de 2026"}
 VERIFIED = {"en": "December 1, 2026", "es": "1 de diciembre de 2026"}
 
 L = {
@@ -46,7 +47,7 @@ L = {
             "Gulf Coast Safety Solutions is an independent company, not affiliated with or endorsed by OSHA.",
         ],
         "scope": "Scope",
-        "page_note": "Draft document. Pending owner safety review.",
+        "page_note": "Approved for use {d}.",
     },
     "es": {
         "lang": "es", "other": "en", "other_label": "English version",
@@ -76,7 +77,7 @@ L = {
             "Gulf Coast Safety Solutions es una compañía independiente, sin afiliación ni respaldo de OSHA.",
         ],
         "scope": "Alcance",
-        "page_note": "Documento en borrador. Pendiente de revisión de seguridad del dueño.",
+        "page_note": "Aprobada para uso el {d}.",
     },
 }
 
@@ -284,18 +285,16 @@ def build(doc, lang):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>{e(doc["code"])} {e(title)} ({e(t["draft"])})</title>
+<title>{e(doc["code"])} {e(title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head>
 <body>
 <div class="doc">
-<div class="wm" aria-hidden="true"><span>{"DRAFT" if lang == "en" else "BORRADOR"}</span></div>
-<header class="top"><img src="../../assets/logo-480.webp" alt="{e(t["brand"])}"><div class="b"><b>{e(t["brand"])}</b><span>{e(doc["short"][lang])}</span></div>
+<header class="top"><img src="../logo-480.webp" alt="{e(t["brand"])}"><div class="b"><b>{e(t["brand"])}</b><span>{e(doc["short"][lang])}</span></div>
 <div class="code"><b>{e(doc["code"])}</b>{e(t["rev"])} {REV}</div></header>
 <div class="bar"></div>
-<div class="stamp" role="note">{e(t["draft"])}<span>{e(t["draft_short"])}</span></div>
 <main class="pad">
 <h1>{e(title)}</h1>
 <p class="scope"><b>{e(t["scope"])}:</b> {e(doc["scope"][lang])}</p>
@@ -309,7 +308,7 @@ def build(doc, lang):
 {closeout}
 {crew}
 {notes}
-<div class="foot"><span>{e(doc["code"])} · {e(t["rev"])} {REV} · {e(t["page_note"])}</span><span>{e(t["brand"])}</span></div>
+<div class="foot"><span>{e(doc["code"])} · {e(t["rev"])} {REV} · {e(t["page_note"].format(d=APPROVED[lang]))}</span><span>{e(t["brand"])}</span></div>
 </main>
 </div>
 </body>
