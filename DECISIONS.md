@@ -591,3 +591,15 @@ Date: 2026-12-03. Owner request in chat: when a company orders custom production
 
 **Honesty:** the panel says presenters are AI characters, not real people, and that choices are matched as closely as possible. It promises no preview step or turnaround that the owner has not set.
 
+
+## D11. Posters on the home slides, topic pages and the 10 most cited standards
+
+Date: 2026-12-03. Owner request in chat: the "Topics in production" list, the "#N most cited OSHA standard" slides and topic pages, and all 10 most cited standards need play cards, reusing the existing posters instead of making new ones.
+
+**What changed (no new images):**
+- Home hero slides, the home "Topics in production" thumbnails and the topic page player now show the topic's existing poster. It sits over a blurred, darkened copy of the same poster, so a portrait poster fills a wide frame. The helper is `wimg()`. The old drawn art stays underneath as the fallback if an image fails.
+- The poster bottom fades out, so the dark title space each poster leaves at the bottom does not show as a black band.
+- A new `rankCard()` shows each of OSHA's 10 most cited standards as a poster card with its rank and 29 CFR number. These cards are used on the home rail (previously 8 untitled topic cards) and in a new grid on `#intel` above the table.
+- 2 standards have no topic yet. Their cards reuse a related poster and say "In production queue": #8 Fall Protection Training uses the fall poster, and #9 Eye and Face Protection uses the power tools poster (the worker wears safety glasses). These 2 cards are not links.
+- Fix for a bug already live: on phones, the slide dots overlapped the "#1 most cited" label because a later CSS rule overrode the mobile rule. The mobile rule now targets `.hero .dots` and `.hero .hin`.
+- Spanish: "Lockout/Tagout" added. `i18n-es.js` bumped to `?v=20261203e`.
