@@ -572,3 +572,11 @@ Date: 2026-12-03. Owner request in chat: "put the play cards also on the industr
 **Safety review:** every scene shows correct practice (harnesses tied off, guardrails, arc-rated PPE behind a barricade, pedestrian lane, seat belted forklift operator, FR clothing and gas monitors, roofers on lifelines to a ridge anchor). 2 posters regenerated before the PR: solar (first versions showed the installer standing on the panels) and transport. Owner then redirected transport to heavy trucking for DOT fleets and concrete haulers: the poster is now an 18-wheeler with the driver doing a pre-trip inspection (wheel chock, clipboard, hi-vis), and the banner is a ready-mix yard of parked, chocked concrete mixer trucks with a driver in hard hat and hi-vis doing the walkaround. A small unreadable grille badge on the semi was softened so it cannot read as a real brand.
 
 **Not changed:** homepage hero, product page heroes, prices, switches, routes, payments. Sample labels stay.
+
+## D9. Production page artwork: Brian hero and concept poster cards
+
+Date: 2026-12-03. Owner request in chat: a play card for the "Your logo on the shirt. Your topic. Brian presents it." hero, and play cards for the example concepts.
+
+**What changed:** `assets/production/` (348 KB): a cinematic hero of Brian, the AI presenter, on a branded jobsite set with a camera and film light, wearing a work shirt with a blank logo patch (WebP 800x450, 1600x900); and 3 poster cards for the example concepts (WebP 400x600, 800x1200) with the same presenter: roofing contractor (red company shirt and hard hat, harness on a lifeline), utility contractor (orange shirt beside a trench box with ladder), solar EPC (green shirt, water, shade, cooling towel). Concept cards carry a CONCEPT badge (Spanish CONCEPTO, `i18n-es.js` bumped to `?v=20261203b`). Same fallback as D7.
+
+**Honesty:** the page already says Brian is an AI presenter and that these are concept illustrations; the CONCEPT badge repeats it on each card. No client logo or real company appears.
