@@ -548,3 +548,17 @@ Deferred, as the proposal allows: it only matters once a video host and previews
 ### Not done (outside this approval)
 
 Live webhook, `MARKET_LIVE`, either `PLANS_LIVE`, `PLAN_PRICES`, Bunny secrets, any live payment, website changes.
+
+## D7. Poster artwork on library cards
+
+Date: 2026-12-03. Owner approval: in chat ("put the 26 posters on the library cards", "you can merge everything"), after reviewing every poster with Claude's per-image safety notes.
+
+**What changed:** each of the 26 topics has original AI poster artwork in `assets/posters/` (WebP, 400x600 and 800x1200, 2.5 MB total). `catalog.json` `thumbnail` now points to it, the inline `DEMO` fallback uses the same path, and the topic and pack cards show the poster over the existing drawn artwork. If an image fails to load it removes itself and the drawn artwork shows, as before.
+
+**Why:** the library showed only generic drawn scenes. Real-looking posters per topic make the catalog read like a streaming library, which was the goal of the homepage discovery.
+
+**Honesty:** the artwork is illustration, not footage from a finished video. Every card keeps its "Sample" label and every topic stays `planned`. No people, logos or brands were copied.
+
+**Safety review:** every scene was checked for correct practice. 2 were regenerated before merge (H2S now walks upwind; scaffold shows top rail, midrail and toeboard). Notes the owner accepted as is: trench uses a shoring frame rather than a full trench box; solar gloves look like leather protectors; light stubble on the respirator user; machinist's hands near a guarded chuck; wind tower climb-system connection not visible; driver's seatbelt not visible.
+
+**Not changed:** product page heroes, industry tiles and the homepage hero keep the drawn artwork. No price, switch, route or payment change.

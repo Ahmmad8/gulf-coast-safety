@@ -44,7 +44,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/fall",
    "video": {
     "en": null,
     "es": null
@@ -84,7 +84,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/ladder",
    "video": {
     "en": null,
     "es": null
@@ -125,7 +125,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/scaffold",
    "video": {
     "en": null,
     "es": null
@@ -166,7 +166,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/roofedge",
    "video": {
     "en": null,
     "es": null
@@ -207,7 +207,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/trench",
    "video": {
     "en": null,
     "es": null
@@ -250,7 +250,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/loto",
    "video": {
     "en": null,
     "es": null
@@ -292,7 +292,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/arcflash",
    "video": {
     "en": null,
     "es": null
@@ -334,7 +334,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/overhead",
    "video": {
     "en": null,
     "es": null
@@ -374,7 +374,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/dcsolar",
    "video": {
     "en": null,
     "es": null
@@ -418,7 +418,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/heat",
    "video": {
     "en": null,
     "es": null
@@ -458,7 +458,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/silica",
    "video": {
     "en": null,
     "es": null
@@ -501,7 +501,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/hazcom",
    "video": {
     "en": null,
     "es": null
@@ -540,7 +540,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/h2s",
    "video": {
     "en": null,
     "es": null
@@ -582,7 +582,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/confined",
    "video": {
     "en": null,
     "es": null
@@ -623,7 +623,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/respirator",
    "video": {
     "en": null,
     "es": null
@@ -664,7 +664,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/hearing",
    "video": {
     "en": null,
     "es": null
@@ -706,7 +706,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/forklift",
    "video": {
     "en": null,
     "es": null
@@ -746,7 +746,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/dock",
    "video": {
     "en": null,
     "es": null
@@ -789,7 +789,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/crane",
    "video": {
     "en": null,
     "es": null
@@ -829,7 +829,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/guarding",
    "video": {
     "en": null,
     "es": null
@@ -871,7 +871,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/tools",
    "video": {
     "en": null,
     "es": null
@@ -910,7 +910,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/tower",
    "video": {
     "en": null,
     "es": null
@@ -952,7 +952,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/workzone",
    "video": {
     "en": null,
     "es": null
@@ -995,7 +995,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/driving",
    "video": {
     "en": null,
     "es": null
@@ -1038,7 +1038,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/fire",
    "video": {
     "en": null,
     "es": null
@@ -1080,7 +1080,7 @@
    ],
    "price": null,
    "subscription_eligible": true,
-   "thumbnail": null,
+   "thumbnail": "assets/posters/eap",
    "video": {
     "en": null,
     "es": null
