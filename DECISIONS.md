@@ -627,3 +627,20 @@ Date: 2026-12-03. The owner asked Claude to test the "Build your presenter" pref
 Date: 2026-12-03. The homepage said "Workers scan the QR code, pass the quiz, and the sign in sheet fills itself." The owner confirmed in chat that nothing fills the sheet automatically today, and approved this wording: "Workers scan the QR code to take the quiz, and you get a sign in sheet to keep on file." Spanish updated to match; `i18n-es.js` bumped to `?v=20261203f`. Source: Claude's homepage assessment, section 7.
 
 **Also confirmed the same day:** the homepage heading "Topics in production" stays. The owner said in chat that every library topic is being filmed now and will be released when production is done. The catalog `status` stays `planned`, and the "Sample listing" labels stay, until videos are delivered and the owner approves the release.
+
+## D14. OSHA claims checked against sources
+
+Date: 2026-12-03. Owner request in chat: "Fix those OSHA claims." Source: Claude's homepage assessment, section 3.
+
+**Checked:**
+- **The Top 10 list.** https://www.osha.gov/top10citedstandards (read 2026-12-03, page marked "Updated: 10/5/26") shows "Fiscal Year 2026 (Oct. 1, 2025, to Aug. 31, 2026)", preliminary. Its 10 standards and their order match `TOP10` exactly. The page gives no citation counts and no streak. No change.
+- **The streak.** Safety+Health Magazine (NSC), 2026-09-15, https://www.safetyandhealthmagazine.com/fall-protection-remains-atop-oshas-annual-top-10-list-of-most-frequently-cited-standards/ : "For the 16th consecutive fiscal year, Fall Protection – General Requirements is OSHA's most frequently cited standard, the agency announced Tuesday during the 2026 NSC Safety Congress & Expo."
+
+**What changed (English and Spanish, `i18n-es.js` `?v=20261203g`):**
+- Home: "...for 15 straight years. Most crews still train from the same binder." becomes "Fall protection has been OSHA's most cited standard for 16 years in a row. We build training around the citations inspectors actually write." The "same binder" claim had no source.
+- Intel KPI: "15 · FY2011 to FY2025" becomes "16 · FY2011 to FY2026, preliminary".
+- Home: "Generic safety libraries bury your crew in 400 titles. We publish fewer videos..." becomes "We focus on fewer topics, each built from a real OSHA or NIOSH case..." The "400 titles" claim had no source, and "we publish" implied finished videos.
+
+**Recheck:** when OSHA publishes the final FY2026 list, confirm the order, then drop "preliminary".
+
+**Not changed:** the coverage bars on the home page (`cover()`) use decorative widths. OSHA publishes no counts on that page. Listed in the assessment as a later item.
