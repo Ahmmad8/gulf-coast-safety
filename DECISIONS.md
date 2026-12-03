@@ -567,8 +567,8 @@ Date: 2026-12-03. Owner approval: in chat ("put the 26 posters on the library ca
 
 Date: 2026-12-03. Owner request in chat: "put the play cards also on the industry libraries."
 
-**What changed:** 10 original AI images, one per industry, in `assets/industries/` (WebP 800x450 and 1600x900, 1.7 MB). They show on the 10 tiles at `#industries` (and wherever those tiles appear) and as the banner at the top of each `#ind-<industry>` page. Topic and pack cards on those pages already used the D7 posters. Same fallback as D7: if an image fails it removes itself and the drawn artwork shows.
+**What changed:** each industry has 2 original AI images in `assets/industries/` (2.7 MB total): a tall movie-poster card (`<k>-poster-*`, WebP 400x600 and 800x1200, owner asked for "their own" cinematic play cards, not the topic posters) and a wide banner (WebP 800x450 and 1600x900). The 10 industry tiles on `#industries` and the homepage rail are now 2:3 poster cards with a LIBRARY badge (Spanish: BIBLIOTECA, `i18n-es.js` bumped to `?v=20261203a`). The wide banner is the header of each `#ind-<industry>` page. Topic and pack cards on those pages already used the D7 posters. Same fallback as D7: if an image fails it removes itself and the drawn artwork shows.
 
-**Safety review:** every scene shows correct practice (harnesses tied off, guardrails, arc-rated PPE behind a barricade, pedestrian lane, seat belted forklift operator, FR clothing and gas monitors, roofers on lifelines to a ridge anchor). No issues found that needed a redo.
+**Safety review:** every scene shows correct practice (harnesses tied off, guardrails, arc-rated PPE behind a barricade, pedestrian lane, seat belted forklift operator, FR clothing and gas monitors, roofers on lifelines to a ridge anchor). 2 posters regenerated before the PR: solar (first versions showed the installer standing on the panels) and transport (first versions showed a real truck brand badge).
 
 **Not changed:** homepage hero, product page heroes, prices, switches, routes, payments. Sample labels stay.
