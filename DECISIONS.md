@@ -621,3 +621,7 @@ Date: 2026-12-03. The owner asked Claude to test the "Build your presenter" pref
 - The presenter button keeps the last chosen interest.
 
 **Verified on the live form:** Production Professional with a presenter, and a single topic with its name, both fill the right boxes with normal spaces.
+
+## D13. Sign in sheet wording matches what exists
+
+Date: 2026-12-03. The homepage said "Workers scan the QR code, pass the quiz, and the sign in sheet fills itself." The owner confirmed in chat that nothing fills the sheet automatically today, and approved this wording: "Workers scan the QR code to take the quiz, and you get a sign in sheet to keep on file." Spanish updated to match; `i18n-es.js` bumped to `?v=20261203f`. Source: Claude's homepage assessment, section 7.
