@@ -573,10 +573,10 @@ Date: 2026-12-03. Owner request in chat: "put the play cards also on the industr
 
 **Not changed:** homepage hero, product page heroes, prices, switches, routes, payments. Sample labels stay.
 
-## D9. Production page artwork: Brian hero and concept poster cards
+## D9. Production page artwork: diverse presenters, no fixed name
 
-Date: 2026-12-03. Owner request in chat: a play card for the "Your logo on the shirt. Your topic. Brian presents it." hero, and play cards for the example concepts.
+Date: 2026-12-03. Owner request in chat: a play card for the production hero and play cards for the example concepts. Then a second owner decision the same day: stop naming the presenter "Brian." Customers should not expect one fixed person. The site now says "your presenter," and clients choose the presenter's look, name and voice.
 
-**What changed:** `assets/production/` (348 KB): a cinematic hero of Brian, the AI presenter, on a branded jobsite set with a camera and film light, wearing a work shirt with a blank logo patch (WebP 800x450, 1600x900); and 3 poster cards for the example concepts (WebP 400x600, 800x1200) with the same presenter: roofing contractor (red company shirt and hard hat, harness on a lifeline), utility contractor (orange shirt beside a trench box with ladder), solar EPC (green shirt, water, shade, cooling towel). Concept cards carry a CONCEPT badge (Spanish CONCEPTO, `i18n-es.js` bumped to `?v=20261203b`). Same fallback as D7.
+**What changed:** every "Brian" string removed from `index.html` and `i18n-es.js` (English and Spanish), including the sample caption line, which now reads "Presenter:" / "Presentador:". Hero lead: "Choose your AI presenter: the look, the name, the voice." `i18n-es.js` bumped to `?v=20261203c`. `assets/production/`: a hero with 3 presenters (Hispanic, white and Black men) on a jobsite set with a camera, blank logo patches on their shirts (WebP 800x450, 1600x900); and 3 concept poster cards (WebP 400x600, 800x1200), each with a different presenter: roofing (a Black woman, red shirt, harness tied off on the roof), utility (a Hispanic man, orange shirt, beside a trench box with ladder), solar (a white man, green shirt, solar farm). Concept cards carry a CONCEPT badge. Same fallback as D7.
 
-**Honesty:** the page already says Brian is an AI presenter and that these are concept illustrations; the CONCEPT badge repeats it on each card. No client logo or real company appears.
+**Honesty:** the page says the presenter is AI and that these are concept illustrations; the CONCEPT badge repeats it on each card. No client logo, real company or real person appears.

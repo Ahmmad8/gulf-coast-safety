@@ -104,7 +104,7 @@ These exist in code and are hidden from customers. They are not live features.
 
 ## Other owner answers (2026-12-02)
 
-- **Presenter "Brian".** A fictional AI presenter created by the owner. The site says "Brian is our AI presenter," so no consent issue. Keep that line. Do not name the production tools on the site or in docs; the owner treats them as confidential.
+- **Presenter.** No fixed presenter name or face (owner decision, 2026-12-03, see D9). The site says "your AI presenter" and clients choose the look, name and voice. Artwork shows presenters of different backgrounds so no one expects one person. Do not name the production tools on the site or in docs; the owner treats them as confidential.
 - **Lead flow.** The owner plans to send prospects from email campaigns to the website instead of YouTube links.
 
 - **Business location.** The city is shown on the live website (footer and privacy page, `index.html` lines 227 and 458, plus `i18n-es.js` line 11) and in the public git history. Removed from this brief on 2026-12-02 because public disclosure in the docs was never approved. Whether to keep it on the site is an owner decision, and changing the site is a code change.
