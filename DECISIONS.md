@@ -786,3 +786,17 @@ Reviewed under the D15 rules (29 CFR 1926, PPE, and what a crew would copy):
 | Excavation, other edit | Not used | Passed. The chosen one is cleaner. |
 
 **Owner decision, 2026-12-03:** the owner rejected the Grok hero as not cinematic and said not to use Grok for the hero. The hero stays on the oil and gas banner, and the Grok hero files were deleted. Only the Excavation photo is used, on the homepage only. The `trench` product poster stays rejected under D15 and is not replaced.
+
+## D19. Daily talks and weekly OSHA check are automated
+
+Date: 2026-12-03. Owner, in chat: "Set up the daily talks. Set up the weekly OSHA checks." This carries out option B from D16.
+
+**Daily talk (every morning, 4:37 a.m. Central, before crews roll out):** a fresh session finds 1 safety story from the past 14 days, checks every fact against the original page, and writes the talk in English and Spanish. It runs `tools/check_toolbox.py` and opens a PR. It merges that PR only when the PR changes `toolbox.json` alone and the check passes. Wednesdays it looks for a "Big picture" talk (AI and the future of safety work); other days "Today in safety". If nothing can be verified, nothing is posted. The owner gets a notice with the title and source either way, and can ask for any talk to come down.
+
+**Weekly OSHA check (Sundays, 7:13 p.m. Central):** a fresh session reviews the past week of OSHA news, Federal Register OSHA documents and enforcement changes, then compares them with what the site says. Anything out of date goes in a PR with sources, and the owner merges it. Nothing is merged automatically.
+
+**Why a checker script:** the daily run merges without a person reading it first, so `tools/check_toolbox.py` blocks the mistakes a script can catch: missing Spanish, fewer than 3 crew questions, a source that is not a full https link, HTML, em dashes, certification claims, and any edit or removal of a published talk.
+
+**Sources, so the run never waits on the owner:** first OSHA pages through Composio when the run has it, then sources the cloud reaches directly (CSB, the Federal Register API, ISHN, Occupational Health & Safety, EHS Today, Construction Dive, NSC). A trade press article can be the linked source when it names its own source, and the talk reports only what the article states. Unverified stories are skipped; a day with nothing verifiable posts nothing.
+
+**Network:** a personal cloud environment named "gulf-coast-safety" allows CSB, the Federal Register, DOL, CDC/NIOSH and trade press. osha.gov refuses requests from the cloud container, so the runs read OSHA pages through the Composio sandbox.

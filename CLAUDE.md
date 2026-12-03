@@ -7,7 +7,7 @@ Instructions for Claude working in this repo. Read `PRODUCT_BRIEF.md` for what e
 The public website for Gulf Coast Safety Solutions at gcsafetygroup.com. A static site served by GitHub Pages from `main`. Every merge to `main` goes live within minutes.
 
 - `index.html`: the whole app. Inline CSS, inline JS, hash router (`render()` and the `V.<route>` view functions), data constants near the top of the script.
-- `toolbox.json`: Coffee & Toolbox talks (see D16). Every fact must link to its source.
+- `toolbox.json`: Coffee & Toolbox talks (see D16). Every fact must link to its source. Check it with `python3 tools/check_toolbox.py`.
 - `catalog.json`: library topics, bundles and prices. Edit this to add or change a topic; no code change needed. Keep the inline `DEMO` list in `index.html` in step as the fallback.
 - `i18n-es.js`: Spanish text. Exact phrases go in `D`, phrases with numbers in `P`. Bump the `?v=` query on its `<script>` tag in `index.html` whenever you change it.
 - `assets/`: logo, favicon, share image.
@@ -38,6 +38,14 @@ Never flip `PLANS_LIVE` or `MARKET_LIVE`, or change a price, without the owner's
 6. Report every check and its result in the PR. If you could not run a check, say so.
 
 The live domain is not reachable from Claude's cloud sandbox, so production checks are for the owner or ChatGPT.
+
+## Automated runs (D19)
+
+Two scheduled tasks run on this repo. Their rules here override "Never push to main" and "Open a PR" only where stated.
+
+- **Daily Coffee & Toolbox talk.** Adds at most 1 new talk to the top of the `talks` list in `toolbox.json`, following the D16 content rules. It may merge its own PR without the owner **only if** the PR changes `toolbox.json` and nothing else, and `python3 tools/check_toolbox.py toolbox.json --base <main copy>` prints OK. Published talks are never edited or removed by the run; only the owner does that. If no story can be checked against its original source, the run publishes nothing.
+- **Weekly OSHA standards check.** Compares the site's OSHA facts (`TOP10`, the intel page, catalog `standard` fields, FAQ, toolbox `std` lines) with OSHA and Federal Register sources from the past week. If something is out of date it opens a PR with sources and **does not merge**; the owner decides. If nothing changed it opens nothing and reports what it checked.
+- Both runs: never touch prices, `PLANS_LIVE`, `MARKET_LIVE`, legal text, DNS, `CNAME`, Stripe or Supabase.
 
 ## Rules
 
