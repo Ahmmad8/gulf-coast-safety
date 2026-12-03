@@ -2,6 +2,32 @@
  "_note": "Coffee & Toolbox talks. Every fact comes from the linked source. Write in our own words, never copy an article. kind: today (incidents, citations, rules) or big (what big world topics mean for safety). tag_en/tag_es: Investigation, OSHA citation, Whistleblower, Backed by data, Open question, Idea. Newest first within each kind.",
  "talks": [
   {
+   "id": "brooklyn-collapse-sweep",
+   "kind": "today",
+   "date": "2026-12-02",
+   "tag_en": "Inspections",
+   "tag_es": "Inspecciones",
+   "title_en": "After a deadly Brooklyn collapse, New York City inspected 167 related jobsites",
+   "title_es": "Tras un derrumbe mortal en Brooklyn, Nueva York inspeccionó 167 obras relacionadas",
+   "what_en": "After a fatal building collapse at 1321 Flatbush Ave. in Brooklyn on Nov. 11, the New York City Department of Buildings finished the first phase of a sweep of 167 jobsites tied to the six entities on the project team working next door. Inspectors issued 41 stop-work orders at 36 locations. Most of those orders have since been lifted after contractors asked for a reinspection and approval to keep working. Inspectors also wrote 147 violations for site safety issues, mostly for hazards to workers on site, not following design drawings and plans, or administrative issues. The agency said it found no structural hazards posing an imminent danger to public safety, and the investigation is ongoing.",
+   "what_es": "Después del derrumbe mortal de un edificio en el 1321 de Flatbush Ave. en Brooklyn el 11 de noviembre, el Departamento de Edificios de la Ciudad de Nueva York terminó la primera fase de una revisión de 167 obras ligadas a las seis entidades del equipo del proyecto que trabajaba al lado. Los inspectores emitieron 41 órdenes de paro de obra en 36 lugares. La mayoría de esas órdenes ya se levantaron después de que los contratistas pidieron otra inspección y permiso para seguir trabajando. Los inspectores también pusieron 147 infracciones por problemas de seguridad en las obras, la mayoría por peligros para los trabajadores, por no seguir los planos y diseños, o por asuntos administrativos. La agencia dijo que no encontró problemas estructurales que representaran un peligro inmediato para el público, y la investigación sigue.",
+   "why_en": "The Department of Buildings says checking the other jobs tied to the same project team is common practice after a major incident. Building to the plans, and stopping to ask when the field does not match them, is basic jobsite practice.",
+   "why_es": "El Departamento de Edificios dice que revisar las otras obras ligadas al mismo equipo del proyecto es práctica común después de un incidente grave. Construir según los planos, y parar a preguntar cuando lo que hay en el campo no cuadra, es lo básico en cualquier obra.",
+   "qs_en": [
+    "Does the work we have planned today match the current approved drawings, and who checked?",
+    "If what we find in the field does not match the plans, who do we call before we keep going?",
+    "If an inspector walked our site this morning, what would they write us up for first?"
+   ],
+   "qs_es": [
+    "¿El trabajo de hoy está de acuerdo con los planos aprobados más recientes, y quién lo revisó?",
+    "Si lo que encontramos en el campo no cuadra con los planos, ¿a quién le hablamos antes de seguir?",
+    "Si un inspector llegara a la obra esta mañana, ¿por qué nos pondría una infracción primero?"
+   ],
+   "src": "Construction Dive, Dec. 2, 2026, reporting information from the NYC Department of Buildings",
+   "src_es": "Construction Dive, 2 de diciembre de 2026, con información del Departamento de Edificios de Nueva York",
+   "url": "https://www.constructiondive.com/news/nyc-dob-wraps-inspection-jobsites-brooklyn-building-collapse/876127/"
+  },
+  {
    "id": "lightning-stop",
    "kind": "today",
    "date": "2026-10-01",
