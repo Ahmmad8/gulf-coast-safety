@@ -743,3 +743,29 @@ Date: 2026-12-03. Owner, in chat: a free section for site safety managers who ne
 - 3 Big picture: the NIOSH humanoid robot notice (OH&S, Nov. 23, 2026), the NAHB analysis of AI exposure in construction (HousingWire, Oct. 1, 2026), and the NSC and Wolters Kluwer Enablon AI survey (ISHN, 2026).
 
 **Owner decision, 2026-12-03 (option B):** the owner approves this page and the kinds of topics once (the 2 tabs and the content rules above). After that, new talks post to `toolbox.json` on their own without a daily merge. Each automatic update may change only `toolbox.json`, must follow the content rules, and is reported to the owner. The owner can remove any talk. Everything else on the site still needs the owner's merge. Not set up yet: the daily run is configured after this page is live.
+
+## D17. Homepage redesign (PR #23)
+
+Date: 2026-12-03. Owner directive: "Master homepage redesign" with a reference image. Owner approved in chat: the new headline, and "In production" in place of "Sample". The reference is a direction, not a spec; where it shows something that is not true for us, the honest version wins.
+
+**New home order:** hero, Browse by Hazard Category, Featured Collections, Coffee & Toolbox briefing, Business Solutions, plans waitlist (kept), FAQ (kept, holds the "not OSHA certified" answer), closing call to action.
+
+**Header:** Explore menu (Training library, Industry libraries, Safety intelligence), Toolbox link, Business menu (Custom production, Corporate and enterprise, Consultant partners, Plans, About us), a search box over the real catalog, EN/ES, and a gold Request Training button. Menus are disclosure buttons with `aria-expanded`; Escape closes them. Search is a combobox: arrow keys move, Enter opens a topic or the library filtered by the words typed. Under 1180 px everything sits in the Menu panel.
+
+**Where the reference and the truth differ (Ask why first):**
+- Reference "AVAILABLE" badges: our library videos are not produced yet. Badges say "In production" (owner approved).
+- Reference hazard tiles (LOTO, Hazard Communication, Confined Spaces, Solar, Heavy Equipment): tiles are our 7 real catalog categories with live counts, so a tile never points at an empty page. Clicking a tile opens the library filtered to it.
+- Reference "Healthcare" collection: we have 0 healthcare topics, so there is no healthcare card. The 7 collections are trades we cover, with live counts.
+- Reference briefing dates: replaced by the 3 newest real talks from `toolbox.json` (D16), each linked to its talk.
+- Reference social icons: none added; no account links exist.
+- Reference hard hat logo: the approved oval logo stays until the owner sends a new mark.
+- Reference hero worker image: not generated, because image spend is not approved. The hero and closing banner use 2 banners that passed the D15 review (oil and gas, wind).
+
+**Removed from home, and where it went:**
+- Logo block beside the headline: the reference has none. The logo stays in the header and footer. **Needs owner confirmation.**
+- Rotating hero carousel: replaced by one hero; the 4 featured topics stay in the library.
+- Most cited, industry and topic pack rails: the intelligence brief is under Explore and in the "OSHA Most Cited" card; industries are the collections; topic packs stay on #market.
+- "16 years" intelligence panel and "Cases, not clip art": the same facts live on #intel and in the FAQ.
+- Tailgate phone panel and How it works: moved to #custom, beside the request form.
+
+**Images:** only images that passed D15. Excavation has no passing photo, so its tile shows the drawn scene. New photos (hero, Excavation, Health) wait for the owner's approval of about $0.50 of image credits and the same D15 review.
