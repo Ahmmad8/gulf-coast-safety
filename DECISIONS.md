@@ -580,3 +580,14 @@ Date: 2026-12-03. Owner request in chat: a play card for the production hero and
 **What changed:** every "Brian" string removed from `index.html` and `i18n-es.js` (English and Spanish), including the sample caption line, which now reads "Presenter:" / "Presentador:". Hero lead: "Choose your AI presenter: the look, the name, the voice." `i18n-es.js` bumped to `?v=20261203c`. `assets/production/`: a hero with 3 presenters (Hispanic, white and Black men) on a jobsite set with a camera, blank logo patches on their shirts (WebP 800x450, 1600x900); and 3 concept poster cards (WebP 400x600, 800x1200), each with a different presenter: roofing (a Black woman, red shirt, harness tied off on the roof), utility (a Hispanic man, orange shirt, beside a trench box with ladder), solar (a white man, green shirt, solar farm). Concept cards carry a CONCEPT badge. Same fallback as D7.
 
 **Honesty:** the page says the presenter is AI and that these are concept illustrations; the CONCEPT badge repeats it on each card. No client logo, real company or real person appears.
+
+## D10. Build your presenter on the production page
+
+Date: 2026-12-03. Owner request in chat: when a company orders custom production, let them choose the presenter's ethnicity, gender and age range, "and other things."
+
+**What changed:** a "Build your presenter" panel on `#custom`, above the request form. Dropdowns: number of presenters, gender, ethnicity or look, age range, role on camera, wardrobe, voice and accent, tone. Two text boxes: presenter name and other details. Every dropdown starts on "No preference." The button writes one line such as `Presenter: Gender: Woman; Look: Hispanic or Latino; Age: 40s` into the Jotform prefill as `trainingRequirements` (the "Training requirements, deadlines or sites" box), shows the same line on the page, and copies it to the clipboard. Options live in `PRESENTER_OPTS` in `index.html`. Spanish in `i18n-es.js` (`?v=20261203d`).
+
+**Why prefill and not new Jotform questions:** the live form already has 3 submissions, and editing it is a production change the owner has not approved. The prefill name `trainingRequirements` follows Jotform's naming (the same rule produced `whatAre` and `safetyTopics`) but could not be confirmed, because the sandbox cannot reach jotform.com. If the box does not fill, the panel tells the customer to paste the line, and it is already on their clipboard. Dedicated Jotform questions are the clean follow up.
+
+**Honesty:** the panel says presenters are AI characters, not real people, and that choices are matched as closely as possible. It promises no preview step or turnaround that the owner has not set.
+
