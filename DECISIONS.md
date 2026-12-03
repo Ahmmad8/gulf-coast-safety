@@ -742,4 +742,4 @@ Date: 2026-12-03. Owner, in chat: a free section for site safety managers who ne
 - 4 Today: OSHA releases of Oct. 1, Oct. 7 and July 15, 2026, and the CSB Deer Park report of Feb. 23, 2026.
 - 3 Big picture: the NIOSH humanoid robot notice (OH&S, Nov. 23, 2026), the NAHB analysis of AI exposure in construction (HousingWire, Oct. 1, 2026), and the NSC and Wolters Kluwer Enablon AI survey (ISHN, 2026).
 
-**Not built yet:** automatic daily updates. The owner still has to choose between approving each talk (A) or letting talks post to this page only (B).
+**Owner decision, 2026-12-03 (option B):** the owner approves this page and the kinds of topics once (the 2 tabs and the content rules above). After that, new talks post to `toolbox.json` on their own without a daily merge. Each automatic update may change only `toolbox.json`, must follow the content rules, and is reported to the owner. The owner can remove any talk. Everything else on the site still needs the owner's merge. Not set up yet: the daily run is configured after this page is live.
