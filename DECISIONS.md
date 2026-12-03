@@ -644,3 +644,83 @@ Date: 2026-12-03. Owner request in chat: "Fix those OSHA claims." Source: Claude
 **Recheck:** when OSHA publishes the final FY2026 list, confirm the order, then drop "preliminary".
 
 **Not changed:** the coverage bars on the home page (`cover()`) use decorative widths. OSHA publishes no counts on that page. Listed in the assessment as a later item.
+
+## D15. Artwork held to OSHA, CFR and PPE standards (PR A)
+
+Date: 2026-12-03. Owner, in chat: the review is Claude's to do, "by the book," held to OSHA, PPE and Code of Federal Regulations standards. Owner then said "Start PR A."
+
+**Rule used.** Every image was opened at full size and checked against the CFR section for the task shown. If the picture should show a control (tie off, guard, seat belt, PPE) and it does not, the image fails. Things no picture can prove (glove voltage class, arc rating, gas readings, permits, training) are noted, not passed on faith. Lightning and storm scenes fail under OSHA's lightning guidance (stop outdoor work when thunder is heard), which is guidance, not a CFR section. Generated defects that read as unsafe or as injury also fail.
+
+**Result: 24 pass, 26 fail.** A failing image is not deleted. The site shows the drawn SVG art in its place. Source of truth: `art_review` on each topic in `catalog.json` (posters) and `ART_OK` in `index.html` (industry posters, industry banners, production images, and the fallback list). A failed image can return only after it is remade and passes the same review.
+
+**Correction to D8 and D9.** D8 said every industry scene showed correct practice. D9 said the roofing presenter was tied off. Both were wrong. The D8 roofing banner shows a worker with no visible connection, and the D9 roofer's lanyard runs from a side D-ring to an anchor at her feet.
+
+### Topic posters (26): 12 pass, 14 fail
+
+| Image | Result | Finding | Standard |
+|---|---|---|---|
+| arcflash | PASS | Arc hood and suit, rubber gloves with leather protectors, barricade. Cannot verify arc rating, label or energized work permit. | 1910.335, 1910.333, NFPA 70E 130.5 |
+| confined | FAIL | Entrant has no head protection. Retrieval line, attendant with meter and blower are shown. | 1910.135, 1910.146 |
+| crane | FAIL | Load rigged off center, tag lines not attached to the load, signal person near the end of the suspended beam. | 1926.1425(b), 1926.251 |
+| dcsolar | FAIL | Sleeves rolled up with bare forearms at an open energized box. Gloves are not visibly rated. | 1910.335(a)(1), 1910.137, NFPA 70E 130.7 |
+| dock | PASS | Both trailer wheels chocked, dock light green, hi-vis and gloves. | 1910.178(k)(1) |
+| driving | FAIL | No seat belt visible across the driver. | 49 CFR 392.16 |
+| eap | PASS | Head count at the posted assembly point, all in hard hats and hi-vis. | 1910.38 |
+| fall | PASS | Self retracting lifeline from an overhead beam anchor to the dorsal D-ring. | 1926.502(d) |
+| fire | PASS | Welder helmet down, welding screens, fire watch with extinguisher, welding blanket. | 1910.252(a)(2) |
+| forklift | PASS | Operator restrained and in a hard hat, load low, pedestrian behind a guardrail. | 1910.178(m), (n) |
+| guarding | FAIL | Operator's hands at the chuck of a lathe with the chuck shield open. No sign the machine is stopped or locked out. | 1910.212(a)(1), 1910.147 |
+| h2s | PASS | Personal gas monitor at the collar, hard hat, glasses, walking with the windsock in view. Cannot verify alarm settings. | 1910.1000 |
+| hazcom | FAIL | Container label text is unreadable, liquid dripping from pipes over chemical storage, damaged SDS binder. | 1910.1200(f)(1), (g)(8) |
+| hearing | FAIL | Unguarded abrasive wheel throwing sparks toward the worker. | 1910.215(a)(1) |
+| heat | PASS | Shade, water, rest, cooling towels, PPE on. | Heat injury and illness prevention practice |
+| ladder | FAIL | Extension ladder set far shallower than 4 to 1, top not secured. | 1926.1053(b)(5)(i), (b)(6) |
+| loto | PASS | Lock and tag on the disconnect, hard hat, glasses, gloves. Cannot verify zero energy. | 1910.147(d) |
+| overhead | FAIL | Boom raised toward power lines with a storm overhead. | 1926.1408, 1926.1407 |
+| respirator | FAIL | Facial hair at the facepiece seal. | 1910.134(g)(1)(i)(A) |
+| roofedge | PASS | Guardrail on the roof edge and around the skylight. | 1910.28(b)(3), 1926.502(b) |
+| scaffold | FAIL | Access ladder leans on the platform with no extension above it and no securing. | 1926.451(e)(1), 1926.1053(b)(1) |
+| silica | PASS | Water on the blade, half mask respirator, eye and hearing protection. | 1926.1153 Table 1 |
+| tools | FAIL | Circular saw lower blade guard not visible. | 1926.304(d), 1910.243(a)(1) |
+| tower | FAIL | Climbing a fixed ladder with the lanyard hanging free; no ladder safety system. | 1910.28(b)(9), 1910.29(i) |
+| trench | FAIL | Vertical walls with no protective system around the worker; spoil at the edge; duplicated hard hat defect. | 1926.652(a)(1), 1926.651(j)(2) |
+| workzone | PASS | Spotter beside, not behind, the backing dump truck; cones, drums, hi-vis. | 1926.601(b)(4), MUTCD 6E |
+
+### Industry posters (10): 3 pass, 7 fail
+
+| Image | Result | Finding | Standard |
+|---|---|---|---|
+| construction | FAIL | Lanyard anchored at foot level on the beam, storm sky. | 1926.502(d)(16)(iii) |
+| electrical | FAIL | Open panel arcing, outdoors in lightning. | 1910.333(a)(1) |
+| general | FAIL | Red streaks on a worker's face read as an injury (generated defect). | Image defect |
+| manufacturing | FAIL | Sparks pass through chain link cells into the walkway. | 1910.252(b)(2)(iii) |
+| oilgas | PASS | Hard hat, glasses, FR coveralls, gloves, gas monitor. | 1910.132, 1910.1000 |
+| roofing | FAIL | Lifeline clipped to the front of the harness. | 1926.502(d)(17) |
+| solar | PASS | Hard hat, hi-vis, glasses, gloves. | 1910.132 |
+| transport | FAIL | Pre-trip inspection outdoors with lightning in view. | OSHA lightning guidance |
+| warehouse | PASS | Pedestrian behind a guardrail, forklift load low. | 1910.178(n) |
+| wind | FAIL | Lanyard not visibly connected; blade and hub geometry wrong. | 1910.140, 1910.28 |
+
+### Industry banners (10): 7 pass, 3 fail
+
+| Image | Result | Finding | Standard |
+|---|---|---|---|
+| construction | FAIL | Welder with no eye or face protection; worker standing on top of a beam above the rail. | 1926.102, 1926.501 |
+| electrical | PASS | Face shield, gloves with leather protectors, barricade, operating controls with the door closed. | 1910.335 |
+| general | PASS | Hard hats, glasses, hi-vis, eyewash and extinguisher posted. | 1910.151(c), 1910.157 |
+| manufacturing | PASS | Robots inside enclosed cells, workers in a marked aisle with glasses and earmuffs. Cannot verify screen filter rating. | 1910.212, 1910.95 |
+| oilgas | PASS | Hard hats, glasses, FR coveralls, gas monitors. | 1910.132 |
+| roofing | FAIL | Right hand roofer has no visible connection on a steep roof. | 1926.501(b)(11) |
+| solar | PASS | Two person carry, hard hats, gloves, glasses. | 1910.132 |
+| transport | PASS | Wheels chocked, walkaround with hard hat and hi-vis. | 49 CFR 396.13 |
+| warehouse | FAIL | Pedestrian walking in the forklift travel lane. | 1910.178(n)(4), 1910.176(a) |
+| wind | PASS | Both lanyards connected to roof anchors, hard hats. Cannot verify lanyard length. | 1910.140 |
+
+### Production images (4): 2 pass, 2 fail
+
+| Image | Result | Finding | Standard |
+|---|---|---|---|
+| hero | PASS | Presenters standing on a set, hard hats and hi-vis, no task shown. | None |
+| concept-solar | PASS | Hard hat, glasses, hi-vis. | 1910.132 |
+| concept-roofing | FAIL | Lanyard from a side D-ring to an anchor at her feet. | 1926.502(d)(17), 1910.140(d) |
+| concept-utility | FAIL | Spoil and rocks at the trench box edge, box top below the spoil. | 1926.651(j)(2), 1926.652(g) |
