@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>GCS-EX-01 Excavation and Trenching Inspection Checklist (DRAFT: PENDING OWNER SAFETY REVIEW)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111418;--mut:#5b6470;--line:#c9ced6;--soft:#f3f4f6;--band:#0b0d10;--gold:#f5c400;--red:#b4231a;--paper:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#e7e9ec;color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.doc{max-width:880px;margin:24px auto;background:var(--paper);box-shadow:0 10px 40px rgba(0,0,0,.12);position:relative;overflow:hidden}
+.wm{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0}
+.wm span{font:700 120px/1 "Chakra Petch",Inter,sans-serif;color:rgba(180,35,26,.06);transform:rotate(-28deg);letter-spacing:8px}
+.top{background:var(--band);color:#fff;display:flex;align-items:center;gap:16px;padding:18px 28px;position:relative;z-index:1}
+.top img{width:46px;height:auto}
+.top .b{flex:1;min-width:0}
+.top .b b{display:block;font:700 15px/1.1 "Chakra Petch",Inter,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.top .b span{display:block;font-size:11px;color:#aeb6c2;letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}
+.top .code{text-align:right;font:600 12px/1.3 "Chakra Petch",Inter,sans-serif;letter-spacing:1px;color:#d6dbe2}
+.top .code b{display:block;color:var(--gold);font-size:15px}
+.bar{height:6px;background:repeating-linear-gradient(135deg,var(--gold) 0 14px,var(--band) 14px 28px)}
+.stamp{margin:18px 28px 0;border:2px solid var(--red);color:var(--red);padding:8px 12px;font:700 12px/1.3 "Chakra Petch",Inter,sans-serif;letter-spacing:1.2px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;position:relative;z-index:1;background:#fff}
+.stamp span{font-weight:600;letter-spacing:.3px;font-family:Inter,sans-serif}
+.pad{padding:8px 28px 28px;position:relative;z-index:1}
+h1{font:700 30px/1.1 "Chakra Petch",Inter,sans-serif;margin:16px 0 8px;letter-spacing:.3px}
+.scope{color:var(--mut);margin:0 0 14px;max-width:70ch}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+.tools a,.tools button{font:600 13px Inter,sans-serif;border:1px solid var(--ink);background:#fff;color:var(--ink);padding:9px 14px;border-radius:6px;cursor:pointer;text-decoration:none;min-height:40px}
+.tools button{background:var(--ink);color:#fff}
+.how{background:var(--soft);border-left:4px solid var(--gold);padding:10px 14px;margin:14px 0 4px;font-size:13px}
+.how b{display:block;font:700 11px/1.2 "Chakra Petch",Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:3px}
+h2{font:700 13px/1.2 "Chakra Petch",Inter,sans-serif;letter-spacing:1.6px;text-transform:uppercase;margin:24px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--ink);display:flex;gap:10px;align-items:baseline}
+h2 i{font-style:normal;color:#fff;background:var(--ink);padding:2px 7px;font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.grid label{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 8px 4px;display:flex;flex-direction:column;min-height:50px}
+.grid label.w2{grid-column:span 2}.grid label.w4{grid-column:span 4}
+.grid span,.ft span{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);font-weight:600}
+input[type=text],input[type=date],input[type=time],textarea{border:0;font:14px Inter,sans-serif;color:var(--ink);background:transparent;padding:4px 0;width:100%;outline:none}
+input[type=text]:focus,textarea:focus{background:#fffbe6}
+.grp{margin:16px 0 0}
+.grp h3{margin:0;font:700 12px/1.2 "Chakra Petch",Inter,sans-serif;letter-spacing:1.2px;text-transform:uppercase;background:var(--soft);padding:7px 10px;border-left:4px solid var(--gold)}
+.it{display:grid;grid-template-columns:34px 1fr 150px 162px;border-bottom:1px solid var(--line);align-items:center;break-inside:avoid}
+.it .n{font:700 12px "Chakra Petch",Inter,sans-serif;color:var(--mut);padding:9px 0 9px 10px;align-self:start}
+.it .t{padding:9px 10px 9px 0}
+.it .r{font:600 11px/1.3 Inter,sans-serif;color:var(--mut);padding:9px 8px}
+.it .r b{font-weight:600;white-space:nowrap}
+.it .r em{font-style:normal;display:inline-block;border:1px solid var(--line);padding:1px 5px;border-radius:3px;font-size:10px;letter-spacing:.3px;margin-top:2px}
+.pf{display:flex;gap:4px;padding:6px 8px 6px 0;justify-content:flex-end}
+.pf label{position:relative;cursor:pointer}
+.pf input{position:absolute;opacity:0;width:1px;height:1px}
+.pf span{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:34px;padding:0 6px;border:1.5px solid var(--line);border-radius:5px;font:600 11px Inter,sans-serif;color:var(--mut);letter-spacing:.2px;text-align:center;line-height:1.1}
+.pf input:focus-visible+span{outline:2px solid #2f8cff;outline-offset:1px}
+.pf input:checked+span.p{background:#13703f;border-color:#13703f;color:#fff}
+.pf input:checked+span.f{background:var(--red);border-color:var(--red);color:#fff}
+.pf input:checked+span.x{background:#4b5563;border-color:#4b5563;color:#fff}
+.head{display:grid;grid-template-columns:34px 1fr 150px 162px;font:600 10px Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);border-bottom:2px solid var(--ink);padding:0 0 5px}
+.head span:last-child{text-align:right;padding-right:8px}
+table.ft{width:100%;border-collapse:collapse;table-layout:fixed}
+.ft th{font:600 10px Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);text-align:left;padding:6px;border:1px solid var(--line);background:var(--soft)}
+.ft td{border:1px solid var(--line);height:42px;padding:2px 6px;vertical-align:top}
+.ft td input{height:36px}
+.ft col.c1{width:62px}
+.close{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.close>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 10px;min-height:56px}
+.close>div span{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);font-weight:600;display:block}
+.yn{display:flex;gap:6px;margin-top:6px}
+.yn label{position:relative}.yn input{position:absolute;opacity:0}
+.yn span{display:inline-flex;min-width:54px;height:32px;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:5px;font:600 12px Inter,sans-serif;color:var(--mut);text-transform:none;letter-spacing:0}
+.yn input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.notes{font-size:12px;color:#2b3138}
+.notes p{margin:0 0 8px}
+.notes ol{margin:8px 0 0;padding-left:18px}
+.notes li{margin:0 0 5px}
+.foot{border-top:1px solid var(--line);margin-top:18px;padding-top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 10px Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}
+@media (max-width:700px){
+ .doc{margin:0;box-shadow:none}
+ .top{padding:14px 16px}.top .b b{font-size:13px}.top .code{font-size:11px}
+ .stamp{margin:14px 16px 0}.pad{padding:6px 16px 22px}
+ h1{font-size:24px}
+ .grid{grid-template-columns:1fr 1fr}.grid label.w2,.grid label.w4{grid-column:span 2}
+ .head{display:none}
+ .it{grid-template-columns:28px 1fr;padding:6px 0}
+ .it .r{grid-column:2;padding:0 0 4px}
+ .pf{grid-column:2;justify-content:flex-start;padding:2px 0 8px}
+ .pf span{min-width:84px;height:44px;font-size:13px}
+ .yn span{height:44px;min-width:72px}
+ .close{grid-template-columns:1fr}
+ table.ft,table.ft tbody,table.ft tr,table.ft td{display:block;width:100%}
+ table.ft thead,table.ft colgroup{display:none}
+ table.ft tr{border:1px solid var(--line);margin:0 0 10px}
+ table.ft td{border:0;border-bottom:1px solid var(--soft);height:auto;padding:6px 8px}
+ table.ft td::before{content:attr(data-l);display:block;font:600 10px Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}
+ .wm span{font-size:64px}
+}
+@media print{
+ @page{size:Letter;margin:.45in .45in .55in}
+ body{background:#fff;font-size:11.5px}
+ .doc{box-shadow:none;margin:0;max-width:none}
+ .tools{display:none}
+ .top,.bar,.how,.grp h3,.ft th,h2 i,.pf input:checked+span,.yn input:checked+span{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ h1{font-size:24px;margin-top:10px}
+ .pad{padding:4px 0 0}.top{padding:12px 16px}.stamp{margin:10px 0 0}
+ .it .t,.it .r,.it .n{padding-top:4px;padding-bottom:4px}
+ .how{padding:6px 10px;margin-top:8px}.scope{margin-bottom:8px}
+ .grid label{min-height:40px}
+ .notes{break-inside:avoid}.notes-wrap{break-inside:avoid}
+ .foot{display:none}
+ .it .r{font-size:9.5px}.it .r em{font-size:8.5px}
+ .pf span{height:26px;min-width:44px}
+ h2{break-after:avoid}.grp h3{break-after:avoid}
+ .sec-find,.sec-close{break-inside:avoid}
+ .ft td{height:34px}
+}
+</style>
+</head>
+<body>
+<div class="doc">
+<div class="wm" aria-hidden="true"><span>DRAFT</span></div>
+<header class="top"><img src="../../assets/logo-480.webp" alt="Gulf Coast Safety Solutions"><div class="b"><b>Gulf Coast Safety Solutions</b><span>Excavation and Trenching</span></div>
+<div class="code"><b>GCS-EX-01</b>Rev. 0.1</div></header>
+<div class="bar"></div>
+<div class="stamp" role="note">DRAFT: PENDING OWNER SAFETY REVIEW<span>Not for field use until approved.</span></div>
+<main class="pad">
+<h1>Excavation and Trenching Inspection Checklist</h1>
+<p class="scope"><b>Scope:</b> For excavations and trenches in construction. Supports, and does not replace, the daily inspection the competent person must make before work starts and as conditions change.</p>
+<div class="tools"><button type="button" onclick="window.print()">Print or save as PDF</button><a href="excavation-es.html" hreflang="es">Versión en español</a></div>
+<div class="how"><b>How to use</b>Mark every item Pass, Fail or N/A. Write each Fail in Findings with a corrective action and a responsible person. If a condition could cause serious injury, stop the work and correct it first.</div>
+<h2><i>1</i>Inspection details</h2><div class="grid"><label class="w2"><span>Project or site name</span><input type="text" autocomplete="off"></label><label class="w2"><span>Site address</span><input type="text" autocomplete="off"></label><label class="w2"><span>Contractor</span><input type="text" autocomplete="off"></label><label class="w2"><span>Inspector</span><input type="text" autocomplete="off"></label><label class=""><span>Date</span><input type="text" autocomplete="off"></label><label class=""><span>Time</span><input type="text" autocomplete="off"></label><label class=""><span>Shift</span><input type="text" autocomplete="off"></label><label class=""><span>Weather and site conditions</span><input type="text" autocomplete="off"></label><label class="w2"><span>Excavation location or station</span><input type="text" autocomplete="off"></label><label class="w2"><span>Depth, length and width (ft)</span><input type="text" autocomplete="off"></label><label class="w2"><span>Soil type, if classified, and by whom</span><input type="text" autocomplete="off"></label><label class="w2"><span>Protective system in use</span><input type="text" autocomplete="off"></label><label class="w2"><span>Utility locate ticket number</span><input type="text" autocomplete="off"></label><label class="w2"><span>Competent person for excavation</span><input type="text" autocomplete="off"></label></div>
+<h2><i>2</i>Inspection items</h2>
+<div class="head"><span>#</span><span>Inspection item</span><span>Reference</span><span>Pass · Fail · N/A</span></div>
+<div class="grp"><h3>Before digging</h3><div class="it"><span class="n">01</span><span class="t">The estimated location of underground utilities was determined before the excavation was opened.</span><span class="r"><b>29 CFR 1926.651(b)(1)</b></span><span class="pf" role="radiogroup" aria-label="Inspection item 1"><label><input type="radio" name="i1" value="pass"><span class="p">Pass</span></label><label><input type="radio" name="i1" value="fail"><span class="f">Fail</span></label><label><input type="radio" name="i1" value="na"><span class="x">N/A</span></label></span></div><div class="it"><span class="n">02</span><span class="t">Utility companies or owners were contacted, told about the work and asked to mark their lines before digging.</span><span class="r"><b>29 CFR 1926.651(b)(2)</b></span><span class="pf" role="radiogroup" aria-label="Inspection item 2"><label><input type="radio" name="i2" value="pass"><span class="p">Pass</span></label><label><input type="radio" name="i2" value="fail"><span class="f">Fail</span></label><label><input type="radio" name="i2" value="na"><span class="x">N/A</span></label></span></div><div class="it"><span class="n">03</span><span class="t">Where digging endangers nearby buildings, walls or structures, shoring, bracing or underpinning is in place.</span><span class="r"><b>29 CFR 1926.651(i)(1)</b></span><span class="pf" role="radiogroup" aria-label="Inspection item 3"><label><input type="radio" name="i3" value="pass"><span class="p">Pass</span></label><label><input type="radio" name="i3" value="fail"><span class="f">Fail</span></label><label><input type="radio" name="i3" value="na"><span class="x">N/A</span></label></span></div></div><div class="grp"><h3>Competent person inspection</h3><div class="it"><span class="n">04</span><span class="t">The competent person inspected the excavation, the area around it and the protective system before work started today.</span><span class="r"><b>29 CFR 1926.651(k)(1)</b></span><span class="pf" role="radiogroup" aria-label="Inspection item 4"><label><input type="radio" name="i4" value="pass"><span class="p">Pass</span></label><label><input type="radio" name="i4" value="fail"><span class="f">Fail</span></label><label><input type="radio" name="i4" value="na"><span class="x">N/A</span></label></span></div><div class="it"><span class="n">05</span><span class="t">It was inspected again after any rainstorm or other event that increases the hazard.</span><span class="r"><b>29 CFR 1926.651(k)(1)</b></span><span class="pf" role="radiogroup" aria-label="Inspection item 5"><label><input type="radio" name="i5" value="pass"><span class="p">Pass</span></label><label><input type="radio" name="i5" value="fail"><span class="f">Fail</span></label><label><input type="radio" name="i5" value="na"><span class="x">N/A</span></label></span></div><div class="it"><span class="n">06</span><span class="t">Where there was any sign of a possible cave-in, protective system failure or hazardous atmosphere, workers were removed until it was made safe.</span><span class="r"><b>29 CFR 1926.651(k)(2)</b></span><span class="pf" role="radiogroup" aria-label="Inspection item 6"><label><input type="radio" name="i6" value="pass"><span class="p">Pass</span></label><label><input type="radio" name="i6" value="fail"><span class="f">Fail</span></label><label><input type="radio" name="i6" value="na"><span class="x">N/A</span></label></span></div></div><div class="grp"><h3>Cave-in protection</h3><div class="it"><span class="n">07</span><span class="t">Workers in the excavation are protected by sloping, benching, shoring or a shield, unless it is entirely in stable rock, or under 5 feet deep with no sign of cave-in found by the competent person.</span><span class="r"><b>29 CFR 1926.652(a)(1)</b></span><span class="pf" role="radiogroup" aria-label="Inspection item 7"><label><input type="radio" name="i7" value="pass"><span class="p">Pass</span></label><label><input type="radio" name="i7" value="fail"><span class="f">Fail</span></label><label><input type="radio" name="i7" value="na"><span class="x">N/A</span></label></span></div><div class="it"><span class="n">08</span><span class="t">The protective system matches its design option. Where manufacturer tabulated data is used, its specifications and limits are followed.</span><span class="r"><b>29 CFR 1926.652(b)</b>, <wbr><b>(c)(2)</b></span><span class="pf" role="radiogroup" aria-label="Inspection item 8"><label><input type="radio" name="i8" value="pass"><span class="p">Pass</span></label><label><input type="radio" name="i8" value="fail"><span class="f">Fail</span></label><label><input type="radio" name="i8" value="na"><span class="x">N/A</span></label></span></div><div class="it"><span class="n">09</span><span class="t">No one is inside a shield while it is being installed, removed or moved vertically.</span><span class="r"><b>29 CFR 1926.652(g)(1)(iv)</b></span><span class="pf" role="radiogroup" aria-label="Inspection item 9"><label><input type="radio" name="i9" value="pass"><span class="p">Pass</span></label><label><input type="radio" name="i9" value="fail"><span class="f">Fail</span></label><label><input type="radio" name="i9" value="na"><span class="x">N/A</span></label></span></div><div class="it"><span class="n">10</span><span class="t">Any digging below the shield is 2 feet or less, the shield is designed for the full trench depth, and there is no sign of soil loss behind or below it.</span><span class="r"><b>29 CFR 1926.652(g)(2)</b></span><span class="pf" role="radiogroup" aria-label="Inspection item 10"><label><input type="radio" name="i10" value="pass"><span class="p">Pass</span></label><label><input type="radio" name="i10" value="fail"><span class="f">Fail</span></label><label><input type="radio" name="i10" value="na"><span class="x">N/A</span></label></span></div></div><div class="grp"><h3>Access, edges and equipment</h3><div class="it"><span class="n">11</span><span class="t">In trenches 4 feet or deeper, a ladder, stairway, ramp or other safe exit is no more than 25 feet of lateral travel from each worker.</span><span class="r"><b>29 CFR 1926.651(c)(2)</b></span><span class="pf" role="radiogroup" aria-label="Inspection item 11"><label><input type="radio" name="i11" value="pass"><span class="p">Pass</span></label><label><input type="radio" name="i11" value="fail"><span class="f">Fail</span></label><label><input type="radio" name="i11" value="na"><span class="x">N/A</span></label></span></div><div class="it"><span class="n">12</span><span class="t">Spoil, materials and equipment are kept at least 2 feet from the edge, or held back by retaining devices.</span><span class="r"><b>29 CFR 1926.651(j)(2)</b></span><span class="pf" role="radiogroup" aria-label="Inspection item 12"><label><input type="radio" name="i12" value="pass"><span class="p">Pass</span></label><label><input type="radio" name="i12" value="fail"><span class="f">Fail</span></label><label><input type="radio" name="i12" value="na"><span class="x">N/A</span></label></span></div><div class="it"><span class="n">13</span><span class="t">Loose rock or soil that could fall or roll from the face has been scaled off or stopped with barricades.</span><span class="r"><b>29 CFR 1926.651(j)(1)</b></span><span class="pf" role="radiogroup" aria-label="Inspection item 13"><label><input type="radio" name="i13" value="pass"><span class="p">Pass</span></label><label><input type="radio" name="i13" value="fail"><span class="f">Fail</span></label><label><input type="radio" name="i13" value="na"><span class="x">N/A</span></label></span></div><div class="it"><span class="n">14</span><span class="t">No one is under loads handled by lifting or digging equipment, and workers stand clear of vehicles being loaded or unloaded.</span><span class="r"><b>29 CFR 1926.651(e)</b></span><span class="pf" role="radiogroup" aria-label="Inspection item 14"><label><input type="radio" name="i14" value="pass"><span class="p">Pass</span></label><label><input type="radio" name="i14" value="fail"><span class="f">Fail</span></label><label><input type="radio" name="i14" value="na"><span class="x">N/A</span></label></span></div><div class="it"><span class="n">15</span><span class="t">Where mobile equipment works near the edge and the operator cannot see it, a warning system such as barricades, signals or stop logs is used.</span><span class="r"><b>29 CFR 1926.651(f)</b></span><span class="pf" role="radiogroup" aria-label="Inspection item 15"><label><input type="radio" name="i15" value="pass"><span class="p">Pass</span></label><label><input type="radio" name="i15" value="fail"><span class="f">Fail</span></label><label><input type="radio" name="i15" value="na"><span class="x">N/A</span></label></span></div><div class="it"><span class="n">16</span><span class="t">Workers exposed to public vehicle traffic wear high-visibility or reflective vests or garments.</span><span class="r"><b>29 CFR 1926.651(d)</b></span><span class="pf" role="radiogroup" aria-label="Inspection item 16"><label><input type="radio" name="i16" value="pass"><span class="p">Pass</span></label><label><input type="radio" name="i16" value="fail"><span class="f">Fail</span></label><label><input type="radio" name="i16" value="na"><span class="x">N/A</span></label></span></div><div class="it"><span class="n">17</span><span class="t">Walkways are provided where people or equipment cross the excavation, with guardrails where the walkway is 6 feet or more above the lower level.</span><span class="r"><b>29 CFR 1926.651(l)</b></span><span class="pf" role="radiogroup" aria-label="Inspection item 17"><label><input type="radio" name="i17" value="pass"><span class="p">Pass</span></label><label><input type="radio" name="i17" value="fail"><span class="f">Fail</span></label><label><input type="radio" name="i17" value="na"><span class="x">N/A</span></label></span></div></div><div class="grp"><h3>Atmosphere and water</h3><div class="it"><span class="n">18</span><span class="t">Where low oxygen (under 19.5 percent) or a hazardous atmosphere could exist, the air is tested before anyone enters an excavation deeper than 4 feet.</span><span class="r"><b>29 CFR 1926.651(g)(1)(i)</b></span><span class="pf" role="radiogroup" aria-label="Inspection item 18"><label><input type="radio" name="i18" value="pass"><span class="p">Pass</span></label><label><input type="radio" name="i18" value="fail"><span class="f">Fail</span></label><label><input type="radio" name="i18" value="na"><span class="x">N/A</span></label></span></div><div class="it"><span class="n">19</span><span class="t">No one works where water has accumulated or is accumulating unless adequate precautions are in place.</span><span class="r"><b>29 CFR 1926.651(h)(1)</b></span><span class="pf" role="radiogroup" aria-label="Inspection item 19"><label><input type="radio" name="i19" value="pass"><span class="p">Pass</span></label><label><input type="radio" name="i19" value="fail"><span class="f">Fail</span></label><label><input type="radio" name="i19" value="na"><span class="x">N/A</span></label></span></div></div>
+<div class="sec-find"><h2><i>3</i>Findings and corrective actions</h2><table class="ft"><colgroup><col class="c1"><col><col><col><col style="width:84px"><col style="width:96px"></colgroup><thead><tr><th>Item no.</th><th>Finding</th><th>Corrective action</th><th>Responsible person</th><th>Due date</th><th>Closed (date, initials)</th></tr></thead><tbody><tr><td data-l="Item no."><input type="text" aria-label="Item no."></td><td data-l="Finding"><input type="text" aria-label="Finding"></td><td data-l="Corrective action"><input type="text" aria-label="Corrective action"></td><td data-l="Responsible person"><input type="text" aria-label="Responsible person"></td><td data-l="Due date"><input type="text" aria-label="Due date"></td><td data-l="Closed (date, initials)"><input type="text" aria-label="Closed (date, initials)"></td></tr><tr><td data-l="Item no."><input type="text" aria-label="Item no."></td><td data-l="Finding"><input type="text" aria-label="Finding"></td><td data-l="Corrective action"><input type="text" aria-label="Corrective action"></td><td data-l="Responsible person"><input type="text" aria-label="Responsible person"></td><td data-l="Due date"><input type="text" aria-label="Due date"></td><td data-l="Closed (date, initials)"><input type="text" aria-label="Closed (date, initials)"></td></tr><tr><td data-l="Item no."><input type="text" aria-label="Item no."></td><td data-l="Finding"><input type="text" aria-label="Finding"></td><td data-l="Corrective action"><input type="text" aria-label="Corrective action"></td><td data-l="Responsible person"><input type="text" aria-label="Responsible person"></td><td data-l="Due date"><input type="text" aria-label="Due date"></td><td data-l="Closed (date, initials)"><input type="text" aria-label="Closed (date, initials)"></td></tr><tr><td data-l="Item no."><input type="text" aria-label="Item no."></td><td data-l="Finding"><input type="text" aria-label="Finding"></td><td data-l="Corrective action"><input type="text" aria-label="Corrective action"></td><td data-l="Responsible person"><input type="text" aria-label="Responsible person"></td><td data-l="Due date"><input type="text" aria-label="Due date"></td><td data-l="Closed (date, initials)"><input type="text" aria-label="Closed (date, initials)"></td></tr><tr><td data-l="Item no."><input type="text" aria-label="Item no."></td><td data-l="Finding"><input type="text" aria-label="Finding"></td><td data-l="Corrective action"><input type="text" aria-label="Corrective action"></td><td data-l="Responsible person"><input type="text" aria-label="Responsible person"></td><td data-l="Due date"><input type="text" aria-label="Due date"></td><td data-l="Closed (date, initials)"><input type="text" aria-label="Closed (date, initials)"></td></tr><tr><td data-l="Item no."><input type="text" aria-label="Item no."></td><td data-l="Finding"><input type="text" aria-label="Finding"></td><td data-l="Corrective action"><input type="text" aria-label="Corrective action"></td><td data-l="Responsible person"><input type="text" aria-label="Responsible person"></td><td data-l="Due date"><input type="text" aria-label="Due date"></td><td data-l="Closed (date, initials)"><input type="text" aria-label="Closed (date, initials)"></td></tr></tbody></table></div>
+<div class="sec-close"><h2><i>4</i>Corrective action closeout</h2><div class="close"><div><span>Was work stopped for any finding?</span><div class="yn"><label><input type="radio" name="stop"><span>Yes</span></label><label><input type="radio" name="stop"><span>No</span></label></div></div><div><span>All findings corrected and verified?</span><div class="yn"><label><input type="radio" name="all"><span>Yes</span></label><label><input type="radio" name="all"><span>No</span></label></div></div><div><span>Corrections verified by</span><input type="text" aria-label="Corrections verified by"></div><div><span>Signature / Date</span><input type="text" aria-label="Signature / Date"></div><div><span>Inspector</span><input type="text" aria-label="Inspector"></div><div><span>Inspector signature / Date</span><input type="text" aria-label="Inspector signature / Date"></div></div></div>
+
+<div class="notes-wrap"><h2><i>5</i>References and limitations</h2><div class="notes"><p>Citations are to OSHA construction standards, 29 CFR 1926, and to 29 CFR 1910.134, which 1926.103 applies to construction. All were checked against the eCFR text current as of December 1, 2026. A citation shows where a requirement is found. Read the full standard for exceptions and details.</p><p>Good practice means no single OSHA standard requires the item in this form. Where a citation follows, the item supports that requirement.</p><ol><li>This checklist helps organize an inspection. It does not replace the competent person inspections, permits, hazard assessments, engineering designs or site-specific procedures that OSHA standards or your site require.</li><li>It covers selected federal OSHA construction requirements. It is not a complete list of every requirement that applies. State plans, owners, clients and manufacturers may require more.</li><li>Completing this checklist does not certify compliance and does not certify any worker.</li><li>Gulf Coast Safety Solutions is an independent company, not affiliated with or endorsed by OSHA.</li></ol></div></div>
+<div class="foot"><span>GCS-EX-01 · Rev. 0.1 · Draft document. Pending owner safety review.</span><span>Gulf Coast Safety Solutions</span></div>
+</main>
+</div>
+</body>
+</html>

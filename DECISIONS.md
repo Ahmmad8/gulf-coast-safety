@@ -800,3 +800,19 @@ Date: 2026-12-03. Owner, in chat: "Set up the daily talks. Set up the weekly OSH
 **Sources, so the run never waits on the owner:** first OSHA pages through Composio when the run has it, then sources the cloud reaches directly (CSB, the Federal Register API, ISHN, Occupational Health & Safety, EHS Today, Construction Dive, NSC). A trade press article can be the linked source when it names its own source, and the talk reports only what the article states. Unverified stories are skipped; a day with nothing verifiable posts nothing.
 
 **Network:** a personal cloud environment named "gulf-coast-safety" allows CSB, the Federal Register, DOL, CDC/NIOSH and trade press. osha.gov refuses requests from the cloud container, so the runs read OSHA pages through the Composio sandbox.
+
+## D20. Free checklist pack: first lead magnet (proposed, PR open)
+
+Date: 2026-12-03. Owner work order: "GCS Free Safety Checklist Lead Magnet". Full discovery and design: `docs/CHECKLIST-LEAD-MAGNET.md`.
+
+**Ask why first, short answers:**
+- The Incident Brief Jotform (`263351579250055`) exists to collect explicit newsletter consent with an on-screen confirmation. It replaced a mailto signup on 2026-12-02 (commit `2aa298a`) because mailto depends on the visitor tapping Send. It is **not reused** for checklist requests, because a download request is not marketing consent.
+- The production request Jotform (`263344703498060`, 3 submissions) is the sales pipeline. It is **not changed** (same reason as D10 and D12).
+
+**What the PR adds:** 3 checklist drafts in English and Spanish (`_checklist-drafts/`, not published by GitHub Pages because the folder starts with `_`), a `#checklists` request page linked from Explore and the footer, a Spanish glossary draft (`docs/GLOSSARY-ES.md`), editorial connection proposals (`docs/EDITORIAL-CONNECTIONS.md`) and a roadmap with pricing arithmetic (`docs/PRODUCT-ROADMAP.md`).
+
+**Known limitation, chosen on purpose for now:** the request form opens the visitor's email app, the same weakness that moved the newsletter to Jotform. A dedicated third Jotform is recommended and needs owner approval.
+
+**Not changed:** prices, plan labels, Stripe, `PLANS_LIVE`, `MARKET_LIVE`, Supabase, both existing Jotform forms, Coffee & Toolbox, the privacy policy text (a wording addition is proposed, not applied).
+
+**Open for the owner:** safety review of all 57 items; Spanish review; delivery option A, B or C; the privacy wording; whether the drafts may stay readable in the public repository.

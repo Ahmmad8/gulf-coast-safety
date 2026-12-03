@@ -26,7 +26,7 @@ Offers shown on the site today:
 | Catalog | `catalog.json` holds the 26 topics, 4 bundles and pricing. `index.html` also carries an inline copy as a fallback if the file fails to load | repo root |
 | Spanish | `i18n-es.js` swaps visible text to Spanish when the visitor picks ES. Loaded with a version query string (`?v=20261202c`) to bust caches | repo root |
 | Images | Logo, favicon and share image in `assets/` | repo root |
-| Lead capture | Jotform form `263344703498060` (production requests, embedded) and `263351579250055` (Incident Brief). Other request forms open the visitor's email app addressed to the business inbox (`LEAD_EMAIL` in `index.html`) | Jotform account |
+| Lead capture | Jotform form `263344703498060` (production requests, embedded) and `263351579250055` (Incident Brief). Other request forms, including the free checklist pack request on `#checklists` (proposed in D20), open the visitor's email app addressed to the business inbox (`LEAD_EMAIL` in `index.html`) | Jotform account |
 | Payments | Stripe live mode. See "Stripe payment links" below. Website checkout goes through the Supabase `create-checkout` function, hidden behind a test switch | Stripe account |
 | Accounts and library | Supabase magic link sign in and 3 deployed Edge Functions. Front end code is on `main`, hidden behind a test switch. Backend source is in `supabase/` (from the Phase 1 PR; before that only on the `platform-backend` branch | Supabase project `upxyzvdaarcdzmkjcklz` |
 | Video host | Bunny Stream is the planned host. Not connected. No video IDs exist in `catalog.json` | not set up |
