@@ -724,3 +724,22 @@ Date: 2026-12-03. Owner, in chat: the review is Claude's to do, "by the book," h
 | concept-solar | PASS | Hard hat, glasses, hi-vis. | 1910.132 |
 | concept-roofing | FAIL | Lanyard from a side D-ring to an anchor at her feet. | 1926.502(d)(17), 1910.140(d) |
 | concept-utility | FAIL | Spoil and rocks at the trench box edge, box top below the spoil. | 1926.651(j)(2), 1926.652(g) |
+
+## D16. Coffee & Toolbox: free talks for site safety managers
+
+Date: 2026-12-03. Owner, in chat: a free section for site safety managers who need a fresh talk every morning, built from real safety news with a "sipping coffee with other SSMs" feel. Two kinds: what happened in safety (incidents, citations, new rules) and the big picture (what big world topics like AI mean for safety, jobs and daily work). Free, to bring traffic.
+
+**What exists:** route `#toolbox` (nav "Toolbox", ES "Charlas"). Talks live in `toolbox.json`, English and Spanish. Each talk: what happened, why it matters to the crew, the standard when one applies, 3 crew questions, and a link to the original source. Tabs: "Today in safety" and "Big picture". If the file fails to load, the page says so.
+
+**Content rules:**
+- Every fact comes from the linked source, checked against the original page before publishing. No invented stories, quotes or numbers.
+- Our own words, never copied text.
+- Proposed OSHA penalties are labeled as contestable. Opinion is labeled as ours ("Our read, not a finding").
+- Companies are described, not named, in headlines.
+- When a publication date is unknown, show the year only.
+
+**Launch set (7 talks), each verified on 2026-12-03:**
+- 4 Today: OSHA releases of Oct. 1, Oct. 7 and July 15, 2026, and the CSB Deer Park report of Feb. 23, 2026.
+- 3 Big picture: the NIOSH humanoid robot notice (OH&S, Nov. 23, 2026), the NAHB analysis of AI exposure in construction (HousingWire, Oct. 1, 2026), and the NSC and Wolters Kluwer Enablon AI survey (ISHN, 2026).
+
+**Not built yet:** automatic daily updates. The owner still has to choose between approving each talk (A) or letting talks post to this page only (B).
