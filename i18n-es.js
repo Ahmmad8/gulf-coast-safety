@@ -102,6 +102,8 @@ const D={
 "Questions about a project, an invoice or a topic we do not list yet. We reply within 1 business day.":"Preguntas sobre un proyecto, una factura o un tema que aún no tenemos. Respondemos en 1 día hábil.",
 "Send an inquiry":"Enviar una consulta",
 "Gulf Coast Safety Solutions home":"Inicio de Gulf Coast Safety Solutions",
+"English and Spanish edition":"Edición en inglés y español",
+"By the Gulf Coast Safety Solutions desk":"Por la redacción de Gulf Coast Safety Solutions",
 "Ready to Build a Safer Workplace?":"¿Listo para construir un lugar de trabajo más seguro?",
 "Tell us your crew, your trade and the hazards you face. We reply within 1 business day.":"Cuéntenos de su cuadrilla, su oficio y los riesgos que enfrenta. Respondemos en 1 día hábil."
 };
