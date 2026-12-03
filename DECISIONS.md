@@ -562,3 +562,13 @@ Date: 2026-12-03. Owner approval: in chat ("put the 26 posters on the library ca
 **Safety review:** every scene was checked for correct practice. 2 were regenerated before merge (H2S now walks upwind; scaffold shows top rail, midrail and toeboard). Notes the owner accepted as is: trench uses a shoring frame rather than a full trench box; solar gloves look like leather protectors; light stubble on the respirator user; machinist's hands near a guarded chuck; wind tower climb-system connection not visible; driver's seatbelt not visible.
 
 **Not changed:** product page heroes, industry tiles and the homepage hero keep the drawn artwork. No price, switch, route or payment change.
+
+## D8. Industry artwork on industry tiles and banners
+
+Date: 2026-12-03. Owner request in chat: "put the play cards also on the industry libraries."
+
+**What changed:** 10 original AI images, one per industry, in `assets/industries/` (WebP 800x450 and 1600x900, 1.7 MB). They show on the 10 tiles at `#industries` (and wherever those tiles appear) and as the banner at the top of each `#ind-<industry>` page. Topic and pack cards on those pages already used the D7 posters. Same fallback as D7: if an image fails it removes itself and the drawn artwork shows.
+
+**Safety review:** every scene shows correct practice (harnesses tied off, guardrails, arc-rated PPE behind a barricade, pedestrian lane, seat belted forklift operator, FR clothing and gas monitors, roofers on lifelines to a ridge anchor). No issues found that needed a redo.
+
+**Not changed:** homepage hero, product page heroes, prices, switches, routes, payments. Sample labels stay.
