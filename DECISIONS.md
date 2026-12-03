@@ -797,4 +797,6 @@ Date: 2026-12-03. Owner, in chat: "Set up the daily talks. Set up the weekly OSH
 
 **Why a checker script:** the daily run merges without a person reading it first, so `tools/check_toolbox.py` blocks the mistakes a script can catch: missing Spanish, fewer than 3 crew questions, a source that is not a full https link, HTML, em dashes, certification claims, and any edit or removal of a published talk.
 
+**Sources, so the run never waits on the owner:** first OSHA pages through Composio when the run has it, then sources the cloud reaches directly (CSB, the Federal Register API, ISHN, Occupational Health & Safety, EHS Today, Construction Dive, NSC). A trade press article can be the linked source when it names its own source, and the talk reports only what the article states. Unverified stories are skipped; a day with nothing verifiable posts nothing.
+
 **Network:** a personal cloud environment named "gulf-coast-safety" allows CSB, the Federal Register, DOL, CDC/NIOSH and trade press. osha.gov refuses requests from the cloud container, so the runs read OSHA pages through the Composio sandbox.
