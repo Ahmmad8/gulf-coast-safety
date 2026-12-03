@@ -1,0 +1,195 @@
+{
+ "_note": "Coffee & Toolbox talks. Every fact comes from the linked source. Write in our own words, never copy an article. kind: today (incidents, citations, rules) or big (what big world topics mean for safety). tag_en/tag_es: Investigation, OSHA citation, Whistleblower, Backed by data, Open question, Idea. Newest first within each kind.",
+ "talks": [
+  {
+   "id": "lightning-stop",
+   "kind": "today",
+   "date": "2026-10-01",
+   "tag_en": "Whistleblower",
+   "tag_es": "Denunciante",
+   "title_en": "He stopped work for lightning and was fired. OSHA sided with him.",
+   "title_es": "Detuvo el trabajo por los rayos y lo despidieron. OSHA le dio la razón.",
+   "what_en": "A railroad yardman in North Little Rock, Arkansas, warned management about nearby lightning, pointed to OSHA and NOAA lightning guidelines, called a safety stand down and refused to work until the storm passed. Within minutes he was pulled from service, and he was later fired. In an order dated June 10, 2026, OSHA found the railroad broke the Federal Railroad Safety Act and ordered back wages and damages of at least $304,869. The railroad objected and asked for a hearing, so the case is not final.",
+   "what_es": "Un trabajador de patio ferroviario en North Little Rock, Arkansas, avisó a la gerencia de rayos cercanos, citó las guías de OSHA y NOAA sobre rayos, detuvo el trabajo por seguridad y se negó a seguir hasta que pasara la tormenta. Minutos después lo sacaron de servicio y más tarde lo despidieron. En una orden del 10 de junio de 2026, OSHA concluyó que el ferrocarril violó la Ley Federal de Seguridad Ferroviaria y ordenó pagar salarios atrasados y daños por al menos $304,869. El ferrocarril objetó y pidió una audiencia, así que el caso no es definitivo.",
+   "why_en": "Stop work authority only works if people believe they will not be punished for using it. The guidance is simple: when thunder roars, go indoors. Nobody should have to choose between that and a paycheck.",
+   "why_es": "La autoridad para detener el trabajo solo funciona si la gente cree que no la van a castigar por usarla. La guía es simple: cuando truena, a cubierto. Nadie debería tener que escoger entre eso y su sueldo.",
+   "std": "OSHA and NOAA lightning safety guidance",
+   "qs_en": [
+    "On our site, who can call a stop for weather? The answer should be anyone.",
+    "Where do we take shelter when thunder is heard, and how long do we wait after the last thunder?",
+    "Has anyone here ever been afraid to stop a job? What would have made it easier?"
+   ],
+   "qs_es": [
+    "En nuestra obra, ¿quién puede detener el trabajo por el clima? La respuesta debe ser cualquiera.",
+    "¿Dónde nos refugiamos cuando se oye un trueno, y cuánto esperamos después del último?",
+    "¿Alguien aquí ha tenido miedo de detener un trabajo? ¿Qué lo habría hecho más fácil?"
+   ],
+   "src": "OSHA news release, Oct. 1, 2026",
+   "url": "https://www.osha.gov/news/newsreleases/kansas-city/20261001",
+   "src_es": "Comunicado de prensa de OSHA, 1 de octubre de 2026",
+   "std_es": "Guías de seguridad contra rayos de OSHA y NOAA"
+  },
+  {
+   "id": "pa-trench",
+   "kind": "today",
+   "date": "2026-10-07",
+   "tag_en": "OSHA citation",
+   "tag_es": "Citación de OSHA",
+   "title_en": "A 12 foot trench with no protection, and a young worker killed",
+   "title_es": "Una zanja de 12 pies sin protección y un trabajador joven muerto",
+   "what_en": "OSHA says workers were installing a storm sewer 12 feet below ground in Chambersburg, Pennsylvania, in a trench that was not protected from collapse. Part of the wall failed and the soil buried a young worker, who died. OSHA issued a willful citation for not protecting workers from cave ins, plus repeat and serious citations: no competent person doing daily inspections, no safe way out, and materials kept closer than 2 feet from the edge. Proposed penalties are $254,884. The employer can contest them.",
+   "what_es": "Según OSHA, los trabajadores instalaban un drenaje pluvial a 12 pies bajo tierra en Chambersburg, Pensilvania, en una zanja sin protección contra derrumbes. Una parte de la pared cedió y la tierra sepultó a un trabajador joven, que murió. OSHA emitió una citación intencional por no proteger a los trabajadores de derrumbes, además de citaciones repetidas y graves: ninguna persona competente haciendo inspecciones diarias, ninguna salida segura y materiales a menos de 2 pies del borde. Las multas propuestas son de $254,884. El empleador puede impugnarlas.",
+   "why_en": "Every one of those citations is something a crew can see from the edge before anyone climbs in: no box or shoring, no ladder, spoil right at the lip.",
+   "why_es": "Cada una de esas citaciones es algo que la cuadrilla puede ver desde el borde antes de que alguien baje: sin caja ni apuntalamiento, sin escalera, tierra amontonada en la orilla.",
+   "std": "29 CFR 1926.652(a)(1), 1926.651(c)(2), 1926.651(j)(2)",
+   "qs_en": [
+    "At what depth do we need a protective system, and who decides?",
+    "Where is the ladder, and is it within 25 feet of every worker in the trench?",
+    "Who is our competent person today, and did they inspect this trench before work started?"
+   ],
+   "qs_es": [
+    "¿A qué profundidad necesitamos un sistema de protección, y quién lo decide?",
+    "¿Dónde está la escalera, y está a menos de 25 pies de cada trabajador en la zanja?",
+    "¿Quién es nuestra persona competente hoy, y revisó esta zanja antes de empezar?"
+   ],
+   "src": "OSHA news release, Oct. 7, 2026",
+   "url": "https://www.osha.gov/news/newsreleases/philadelphia/20261007",
+   "src_es": "Comunicado de prensa de OSHA, 7 de octubre de 2026"
+  },
+  {
+   "id": "alvin-excavation",
+   "kind": "today",
+   "date": "2026-07-15",
+   "tag_en": "OSHA citation",
+   "tag_es": "Citación de OSHA",
+   "title_en": "Close to home: an excavation collapse in Alvin, Texas",
+   "title_es": "Cerca de casa: un derrumbe de excavación en Alvin, Texas",
+   "what_en": "OSHA cited a Houston utility contractor after an excavation collapse put a worker in the hospital. Crews were installing sewer and water pipe for a housing development in Alvin, Texas. OSHA found the employer did not adequately protect the excavation, did not provide a safe way out, and did not report the hospitalization within 24 hours. The citations are 2 repeat violations and 1 other than serious, with $343,797 in proposed penalties. The company can contest them.",
+   "what_es": "OSHA citó a un contratista de servicios públicos de Houston después de que un derrumbe de excavación mandó a un trabajador al hospital. Las cuadrillas instalaban tubería de drenaje y agua para un fraccionamiento en Alvin, Texas. OSHA concluyó que el empleador no protegió bien la excavación, no dio una salida segura y no reportó la hospitalización dentro de 24 horas. Son 2 violaciones repetidas y 1 menos que grave, con $343,797 en multas propuestas. La empresa puede impugnarlas.",
+   "why_en": "Repeat means the same problems were cited before. And the reporting rule is easy to miss: any work related inpatient hospitalization has to be reported to OSHA within 24 hours.",
+   "why_es": "Repetida quiere decir que ya los habían citado por lo mismo. Y la regla de reporte se olvida fácil: toda hospitalización por el trabajo se reporta a OSHA dentro de 24 horas.",
+   "std": "29 CFR 1926.652, 1904.39",
+   "qs_en": [
+    "Who on this site calls OSHA if someone is hospitalized, and do they know about the 24 hour clock?",
+    "What changed after the last time we found a problem like this?",
+    "Would you climb into our excavation right now? Why or why not?"
+   ],
+   "qs_es": [
+    "¿Quién en esta obra llama a OSHA si hospitalizan a alguien, y sabe del plazo de 24 horas?",
+    "¿Qué cambió la última vez que encontramos un problema así?",
+    "¿Bajaría ahorita a nuestra excavación? ¿Por qué sí o por qué no?"
+   ],
+   "src": "OSHA news release, July 15, 2026",
+   "url": "https://www.osha.gov/news/newsreleases/dallas/20260715-0",
+   "src_es": "Comunicado de prensa de OSHA, 15 de julio de 2026"
+  },
+  {
+   "id": "deer-park-h2s",
+   "kind": "today",
+   "date": "2026-02-23",
+   "tag_en": "Investigation",
+   "tag_es": "Investigación",
+   "title_en": "Wrong flange, 2 deaths: the H2S release at a Deer Park refinery",
+   "title_es": "La brida equivocada, 2 muertos: la fuga de H2S en una refinería de Deer Park",
+   "what_en": "On Oct. 10, 2024, contract workers at a refinery in Deer Park, Texas, opened a flange on piping that still held pressurized hydrogen sulfide. The flange they were supposed to open was about 5 feet away. Two contract workers died, 13 people were taken to the hospital, more than 27,000 pounds of H2S were released, and 2 nearby cities sheltered in place. The Chemical Safety Board's final report, released Feb. 23, 2026, says the cause was a failure to positively identify the correct equipment before opening it.",
+   "what_es": "El 10 de octubre de 2024, trabajadores contratistas de una refinería en Deer Park, Texas, abrieron una brida en una tubería que todavía tenía sulfuro de hidrógeno a presión. La brida que debían abrir estaba a unos 5 pies. Murieron 2 trabajadores contratistas, 13 personas fueron al hospital, se liberaron más de 27,000 libras de H2S y 2 ciudades vecinas tuvieron que resguardarse. El informe final de la Junta de Seguridad Química, publicado el 23 de febrero de 2026, dice que la causa fue no identificar con certeza el equipo correcto antes de abrirlo.",
+   "why_en": "Two pipes 5 feet apart can look the same. Before anyone breaks a line, the right one has to be proven: tagged, traced and verified isolated, not picked from memory or by pointing.",
+   "why_es": "Dos tubos a 5 pies uno del otro se pueden ver iguales. Antes de abrir una línea hay que comprobar que es la correcta: etiquetada, rastreada y verificada como aislada, no escogida de memoria ni señalando.",
+   "std": "29 CFR 1910.147, 1910.119",
+   "qs_en": [
+    "How do we mark the exact line or flange to open before a job starts?",
+    "Who verifies isolation, and how do you know they did it?",
+    "If the permit says one flange and your gut says another, what do you do?"
+   ],
+   "qs_es": [
+    "¿Cómo marcamos la línea o brida exacta que se va a abrir antes de empezar?",
+    "¿Quién verifica el aislamiento, y cómo sabe usted que lo hizo?",
+    "Si el permiso dice una brida y su instinto le dice otra, ¿qué hace?"
+   ],
+   "src": "U.S. Chemical Safety Board, Feb. 23, 2026",
+   "url": "https://www.csb.gov/us-chemical-safety-board-releases-investigation-report-on-fatal-hydrogen-sulfide-release-at-the-pemex-deer-park-refinery-in-texas/",
+   "src_es": "Junta de Seguridad Química de EE. UU., 23 de febrero de 2026"
+  },
+  {
+   "id": "humanoid-robots",
+   "kind": "big",
+   "date": "2026-11-23",
+   "tag_en": "Open question",
+   "tag_es": "Pregunta abierta",
+   "title_en": "Robots shaped like people are coming to work. NIOSH wants input.",
+   "title_es": "Ya vienen robots con forma humana al trabajo. NIOSH pide opiniones.",
+   "what_en": "NIOSH, the federal research agency for worker safety, is asking the public which research on humanoid robots at work should come first and what prevention work is needed. The notice asks 8 questions, including which hazards to workers matter most. It proposes no new rules. Comments are open until Feb. 22, 2027.",
+   "what_es": "NIOSH, la agencia federal que investiga la seguridad de los trabajadores, le pregunta al público qué investigación sobre robots humanoides en el trabajo debe ir primero y qué prevención hace falta. El aviso hace 8 preguntas, entre ellas cuáles peligros para los trabajadores importan más. No propone reglas nuevas. Se reciben comentarios hasta el 22 de febrero de 2027.",
+   "why_en": "A robot that moves like a person can work in spaces built for people, right next to your crew. The rules for working safely beside them are still being written, and people who work in the field can help shape them.",
+   "why_es": "Un robot que se mueve como persona puede trabajar en espacios hechos para personas, justo al lado de su cuadrilla. Las reglas para trabajar seguros junto a ellos todavía se están escribiendo, y la gente de campo puede ayudar a darles forma.",
+   "std": "",
+   "qs_en": [
+    "What task on our site would you hand to a robot first?",
+    "What would worry you about working next to one?",
+    "How would you lock out a robot that walks?"
+   ],
+   "qs_es": [
+    "¿Qué tarea de nuestra obra le daría primero a un robot?",
+    "¿Qué le preocuparía de trabajar al lado de uno?",
+    "¿Cómo bloquearía la energía de un robot que camina?"
+   ],
+   "src": "Occupational Health & Safety, Nov. 23, 2026, reporting a NIOSH notice",
+   "url": "https://ohsonline.com/articles/2026/11/23/niosh-asks-for-input-on-keeping-workers-safe-around-humanoid-robots.aspx",
+   "src_es": "Occupational Health & Safety, 23 de noviembre de 2026, sobre un aviso de NIOSH"
+  },
+  {
+   "id": "ai-jobs",
+   "kind": "big",
+   "date": "2026-10-01",
+   "tag_en": "Backed by data",
+   "tag_es": "Con datos",
+   "title_en": "Will AI take construction jobs? What the numbers say",
+   "title_es": "¿La IA va a quitar trabajos en la construcción? Lo que dicen los números",
+   "what_en": "The National Association of Home Builders looked at federal Bureau of Labor Statistics data on AI exposure for 47 construction occupations. 45 of them, about 96%, have low or moderate exposure. Only 2 rate high: construction managers, and construction and building inspectors. Even there, high exposure did not mean fewer jobs: construction manager jobs are projected to grow about 9% from 2025 to 2035. NAHB's read is that AI is more likely to change how work is planned, documented and managed than to replace hands on trade work.",
+   "what_es": "La Asociación Nacional de Constructores de Viviendas revisó datos federales de la Oficina de Estadísticas Laborales sobre la exposición a la IA en 47 ocupaciones de la construcción. 45 de ellas, cerca del 96%, tienen exposición baja o moderada. Solo 2 salen altas: gerentes de construcción, e inspectores de construcción y edificios. Aun así, alta exposición no significó menos empleos: se proyecta que los puestos de gerente de construcción crezcan cerca de 9% entre 2025 y 2035. La conclusión de NAHB es que la IA probablemente cambie cómo se planea, documenta y administra el trabajo, más que reemplazar el trabajo de oficio con las manos.",
+   "why_en": "The most exposed jobs are the ones heavy on paperwork and inspection, and that is a big part of a safety manager's day. Our read, not a finding: AI takes over the paperwork, not the person who walks the site and stops the job.",
+   "why_es": "Los puestos más expuestos son los de mucho papeleo e inspección, y eso es buena parte del día de un gerente de seguridad. Nuestra opinión, no un hallazgo: la IA se queda con el papeleo, no con la persona que recorre la obra y detiene el trabajo.",
+   "std": "",
+   "qs_en": [
+    "What part of your job is paperwork a computer could draft?",
+    "What part of your job could no computer ever do?",
+    "If AI saved you 1 hour a day, where on site would you spend it?"
+   ],
+   "qs_es": [
+    "¿Qué parte de su trabajo es papeleo que una computadora podría redactar?",
+    "¿Qué parte de su trabajo ninguna computadora podría hacer?",
+    "Si la IA le ahorrara 1 hora al día, ¿en qué parte de la obra la usaría?"
+   ],
+   "src": "HousingWire, reporting NAHB analysis released Oct. 1, 2026",
+   "url": "https://www.housingwire.com/articles/ai-risk-low-for-most-construction-jobs/",
+   "src_es": "HousingWire, sobre el análisis de NAHB publicado el 1 de octubre de 2026"
+  },
+  {
+   "id": "ai-overreliance",
+   "kind": "big",
+   "date": "2026",
+   "tag_en": "Backed by data",
+   "tag_es": "Con datos",
+   "title_en": "9 in 10 safety pros worry about AI. The top worry is trusting it too much.",
+   "title_es": "9 de cada 10 profesionales de seguridad se preocupan por la IA. La mayor preocupación es confiar demasiado.",
+   "what_en": "A National Safety Council and Wolters Kluwer Enablon report surveyed 1,053 people in safety, operations and risk roles across U.S. industries in early 2026. 20% said AI is built deep into their safety programs, and 62% use it in a moderate or limited way. 90% said they have concerns about AI, and 65% named overreliance as a key risk. Respondents stressed keeping human judgment in safety decisions.",
+   "what_es": "Un informe del Consejo Nacional de Seguridad y Wolters Kluwer Enablon encuestó a 1,053 personas en puestos de seguridad, operaciones y riesgos en industrias de EE. UU. a principios de 2026. El 20% dijo que la IA está muy integrada en sus programas de seguridad, y el 62% la usa de forma moderada o limitada. El 90% dijo tener preocupaciones sobre la IA, y el 65% señaló la dependencia excesiva como un riesgo clave. Los encuestados insistieron en mantener el juicio humano en las decisiones de seguridad.",
+   "why_en": "A tool that is right most of the time is the hardest kind to keep checking. If a camera says everyone has their PPE on, someone still has to walk the floor.",
+   "why_es": "Una herramienta que acierta casi siempre es la más difícil de seguir revisando. Si una cámara dice que todos traen su equipo de protección, alguien todavía tiene que recorrer el área.",
+   "std": "",
+   "qs_en": [
+    "Where do we already trust a screen or an alarm more than our own eyes?",
+    "If an AI tool and your gut disagree about a hazard, who wins?",
+    "What would you need to see before you trusted an AI safety tool?"
+   ],
+   "qs_es": [
+    "¿Dónde ya confiamos más en una pantalla o una alarma que en nuestros propios ojos?",
+    "Si una herramienta de IA y su instinto no están de acuerdo sobre un peligro, ¿quién gana?",
+    "¿Qué tendría que ver antes de confiar en una herramienta de seguridad con IA?"
+   ],
+   "src": "ISHN, reporting the NSC and Wolters Kluwer Enablon report, 2026",
+   "url": "https://www.ishn.com/articles/115305-national-safety-council-and-wolters-kluwer-enablon-report-finds-adoption-of-ai-growing-rapidly-among-ehs-pros",
+   "src_es": "ISHN, sobre el informe de NSC y Wolters Kluwer Enablon, 2026"
+  }
+ ]
+}

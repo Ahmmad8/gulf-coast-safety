@@ -7,6 +7,7 @@ Instructions for Claude working in this repo. Read `PRODUCT_BRIEF.md` for what e
 The public website for Gulf Coast Safety Solutions at gcsafetygroup.com. A static site served by GitHub Pages from `main`. Every merge to `main` goes live within minutes.
 
 - `index.html`: the whole app. Inline CSS, inline JS, hash router (`render()` and the `V.<route>` view functions), data constants near the top of the script.
+- `toolbox.json`: Coffee & Toolbox talks (see D16). Every fact must link to its source.
 - `catalog.json`: library topics, bundles and prices. Edit this to add or change a topic; no code change needed. Keep the inline `DEMO` list in `index.html` in step as the fallback.
 - `i18n-es.js`: Spanish text. Exact phrases go in `D`, phrases with numbers in `P`. Bump the `?v=` query on its `<script>` tag in `index.html` whenever you change it.
 - `assets/`: logo, favicon, share image.
