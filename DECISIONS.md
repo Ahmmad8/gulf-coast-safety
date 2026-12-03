@@ -603,3 +603,21 @@ Date: 2026-12-03. Owner request in chat: the "Topics in production" list, the "#
 - 2 standards have no topic yet. Their cards reuse a related poster and say "In production queue": #8 Fall Protection Training uses the fall poster, and #9 Eye and Face Protection uses the power tools poster (the worker wears safety glasses). These 2 cards are not links.
 - Fix for a bug already live: on phones, the slide dots overlapped the "#1 most cited" label because a later CSS rule overrode the mobile rule. The mobile rule now targets `.hero .dots` and `.hero .hin`.
 - Spanish: "Lockout/Tagout" added. `i18n-es.js` bumped to `?v=20261203e`.
+
+## D12. Request form prefill fixed and verified on the live Jotform
+
+Date: 2026-12-03. The owner asked Claude to test the "Build your presenter" prefill on the live form.
+
+**How it was tested:** jotform.com is blocked from Claude's sandbox, so the form was loaded in a headless browser in a separate Composio sandbox that has internet access. The form was loaded only; nothing was submitted.
+
+**What the test found (both bugs were already live):**
+- Every prefilled value showed "+" in place of spaces, for example "Presenter:+Gender:+Woman". `URLSearchParams` writes spaces as "+", and Jotform does not decode them. This affected the topic box too.
+- The "What are you interested in" dropdown never filled. The site sent `whatAre`, but the field's real prefill name is `dropdown4`.
+- `safetyTopics` (q10) and `trainingRequirements` (q14) are correct names.
+
+**What changed:**
+- `requestFor()` now encodes values with `encodeURIComponent` and sends `dropdown4`.
+- The production package buttons now select the matching dropdown option, for example "Production Professional, $400 for 4 topics and 8 videos". The option text is built from `PKG`, so it matches today's form; if a price or the option wording changes, update both.
+- The presenter button keeps the last chosen interest.
+
+**Verified on the live form:** Production Professional with a presenter, and a single topic with its name, both fill the right boxes with normal spaces.

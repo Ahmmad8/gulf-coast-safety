@@ -526,7 +526,8 @@ function initPlayer(){const pl=$('#player');if(!pl)return;const p=P(pl.dataset.i
 
 /* ================= actions ================= */
 function addCart(k,id,lang){if(S.cart.some(c=>c.k===k&&c.id===id)){toast('Already in your cart');return}S.cart.push({k,id,lang:lang||S.lang});save();navLinks();toast('Added to cart')}
-function requestFor(n,interest,extra){PREFILL='?'+new URLSearchParams(Object.assign({whatAre:interest||'Single library topic'},n?{safetyTopics:n}:{},extra||{})).toString();const jf=$('#jf');if(jf)jf.src=JOTFORM+PREFILL;const go=()=>{const q=$('#quote');if(q)q.scrollIntoView({behavior:'smooth',block:'start'})};if(location.hash!=='#custom'){location.hash='#custom';setTimeout(go,120)}else go();if(n)toast('Put "'+n+'" in the topics box below')}
+let LAST_I='';
+function requestFor(n,interest,extra){const o={},i=interest||(n?'Single library topic':LAST_I);if(i){o.dropdown4=i;LAST_I=i}if(n)o.safetyTopics=n;Object.assign(o,extra||{});const q=Object.entries(o).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');PREFILL=q?'?'+q:'';const jf=$('#jf');if(jf)jf.src=JOTFORM+PREFILL;const go=()=>{const q=$('#quote');if(q)q.scrollIntoView({behavior:'smooth',block:'start'})};if(location.hash!=='#custom'){location.hash='#custom';setTimeout(go,120)}else go();if(n)toast('Put "'+n+'" in the topics box below')}
 function sendLead(kind,o,f){const subj={quote:'Production request',corporate:'Enterprise inquiry',partner:'Partner application',brief:'Incident Brief signup'}[kind]||'Website request';
  const labels={company:'Company',name:'Name',title:'Title',email:'Email',phone:'Phone',package:'Package',industry:'Industry',crew:'Crew size',topics:'Topics',colors:'Brand colors',msg:'Message',sites:'Locations',workers:'Workers',model:'Partner model',clients:'Active clients',industries:'Industries served',credentials:'Credentials'};
  const lines=Object.entries(o).filter(([k,v])=>v&&k!=='logo').map(([k,v])=>(labels[k]||k)+': '+v);
@@ -553,7 +554,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
  else if(a==='rm'){S.cart.splice(+d.i,1);save();render(true)}
  else if(a==='rail'){const r=document.getElementById(d.t);if(r)r.scrollBy({left:+d.d*r.clientWidth*.85,behavior:'smooth'})}
  else if(a==='hero')setHero(+d.v);
- else if(a==='pkg'){e.preventDefault();requestFor('')}
+ else if(a==='pkg'){e.preventDefault();const k=PKG.find(x=>x.id===d.v);requestFor('',k?k.n+', $'+k.price+' for '+k.topics+' topics and '+k.videos+' videos':'')}
  else if(a==='presenter'){e.preventDefault();const parts=[...document.querySelectorAll('[data-pb]')].map(x=>[x.dataset.pb,x.value.trim()]).filter(x=>x[1]).map(x=>x[0]+': '+x[1]);const s='Presenter: '+(parts.length?parts.join('; '):'No preference');const o=$('#pbout');if(o){o.style.display='block';o.innerHTML='<b>Added to your request:</b> '+esc(s)+' <span class="mut">If the form below does not show it, paste this into the last box.</span>'}try{navigator.clipboard&&navigator.clipboard.writeText(s).catch(()=>{})}catch(_){}requestFor('',undefined,{trainingRequirements:s});toast('Presenter added to your request')}
  else if(a==='pmodel'){requestFor('Partner application, '+((PM.find(x=>x[0]===d.v)||[])[1]||'Model '+d.v),'Consultant partner program');return;const sl=$('#pmsel');if(sl){sl.value=d.v;$('#papply').scrollIntoView({behavior:'smooth',block:'start'});sl.focus({preventScroll:true})}}
  else if(a==='cat'){Object.keys(F).forEach(k=>F[k]='');F.cat=d.v;if(location.hash==='#market')render(true);else location.hash='#market'}
