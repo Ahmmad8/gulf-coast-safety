@@ -37,7 +37,7 @@ Admin page > Add video under that category. Same QR, same Knowledge Check; nothi
 1. Supabase Pro active on project GcSafety (free plan pauses after 7 idle days).
 2. Google Workspace Admin console: add the alternate email `records@gcsafetygroup.com` to the business user (free). In that Gmail, Settings > Accounts > Send mail as > add records@.
 3. Google Account > Security: 2 Step Verification on, then create an App password named "GCSG portal".
-4. Supabase > Edge Functions > Secrets: `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_USER=stacy@gcsafetygroup.com`, `SMTP_PASS=<app password>`, `PORTAL_FROM=GCSG Records <records@gcsafetygroup.com>`, `PORTAL_GCSG_COPY=records@gcsafetygroup.com`.
+4. Supabase > Edge Functions > Secrets: `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_USER=<your Google Workspace login>`, `SMTP_PASS=<app password>`, `PORTAL_FROM=GCSG Records <records@gcsafetygroup.com>`, `PORTAL_GCSG_COPY=records@gcsafetygroup.com`.
 5. Supabase > Authentication > SMTP: the same Gmail SMTP settings (sender records@). Email template "Magic Link" must include `{{ .Token }}` so admins get a 6 digit code.
 6. Separate yes to apply the migration and deploy `portal` with verify_jwt = false. Then set the owner's `profiles.is_admin = true`.
 7. After an end to end test with two test companies, flip `PORTAL_LIVE` to true.
