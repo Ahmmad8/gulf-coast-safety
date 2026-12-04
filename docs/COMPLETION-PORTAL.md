@@ -10,7 +10,7 @@ It is a supplemental completion and acknowledgment record. It does not prove the
 not an OSHA certification and is not an LMS.
 
 ## Parts
-- `complete/index.html`: employee portal (EN/ES). `PORTAL_LIVE = false` shows the holding page; `?preview` shows the portal for testing.
+- `complete/index.html`: employee portal (EN/ES). `PORTAL_LIVE = true` (live since Dec 4, 2026). Set it to false to show the holding page again.
 - `complete/admin/index.html`: sign in with an emailed 6 digit code. Company safety admins see only their own company's records (search, CSV, print/PDF). GCSG admins (`profiles.is_admin`) also get Briefings and quizzes, and Companies.
 - `supabase/migrations/20261204000000_completion_portal.sql`: tables, row level security, quiz rules.
 - `supabase/functions/portal/`: verify code, load quiz, score on the server, save, email the company.
@@ -41,3 +41,10 @@ Admin page > Add video under that category. Same QR, same Knowledge Check; nothi
 5. Supabase > Authentication > SMTP: the same Gmail SMTP settings (sender records@). Email template "Magic Link" must include `{{ .Token }}` so admins get a 6 digit code.
 6. Separate yes to apply the migration and deploy `portal` with verify_jwt = false. Then set the owner's `profiles.is_admin = true`.
 7. After an end to end test with two test companies, flip `PORTAL_LIVE` to true.
+
+## Go live record (Dec 4, 2026)
+
+- Migrations applied: completion_portal, seed_fall001, portal_service_role_grants, portal_table_grants.
+- Function `portal` deployed from `supabase/dist/portal.ts` with JWT verification off.
+- Live tests with two test companies passed: wrong code refused (403), failed knowledge check saved as an attempt, the answer key never sent to the browser, employee ID enforced, both completions saved and emailed, Company A's admin saw only Company A's records, a user with no company saw nothing. Test companies and their records were then deleted.
+- Lesson: this Supabase project grants table and function access per object. The local test database grants everything (`supabase/tests/grants.sql`), so a missing grant only shows up in production. Add explicit grants with every new table or function.
