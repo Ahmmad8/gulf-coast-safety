@@ -8,6 +8,8 @@ This file records what the business sells and what the website actually does tod
 
 Gulf Coast Safety Solutions, a Texas business, sells bilingual (English and Spanish) safety training media for construction, energy and industrial crews. The owner is a working site safety manager and is the final decision maker on every change.
 
+**Business model (locked 2026-12-04, `DECISIONS.md` D22):** GCSG is a premium safety content provider. Each briefing is sold as a downloadable package (MP4, GCSG intro and outro with the one permanent QR code, knowledge check, completion acknowledgment, importable record format, documentation). Completion records go to the person who bought the package and GCSG keeps an independent audited copy. GCSG does not provide an LMS or run the customer's training program.
+
 Offers shown on the site today:
 
 1. **Custom branded production packages.** Production Starter at $250 (2 topics, 4 videos) and Production Professional at $400 (4 topics, 8 videos). Leads come in through a Jotform request form. Payment is arranged by quote, not on the site.
