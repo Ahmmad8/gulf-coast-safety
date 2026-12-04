@@ -120,7 +120,7 @@ function createCheckoutHandler(d) {
       error: "Method not allowed"
     }, 405);
     if (!d.sessions) return json({
-      error: "Checkout is not set up yet. Please email stacy@gcsafetygroup.com."
+      error: "Checkout is not set up yet. Please email records@gcsafetygroup.com."
     }, 503);
     const token = (req.headers.get("Authorization") ?? "").replace("Bearer ", "");
     let user;
