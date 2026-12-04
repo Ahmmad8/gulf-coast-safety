@@ -857,3 +857,56 @@ Date: 2026-12-04. Owner, in chat: the library topics ladder safety, scaffold ins
 **Result:** all 26 topic posters now pass. `art_review` is `pass` for the 14 in `catalog.json`, and they are added to the `ART_OK` fallback list in `index.html`. The old failed images were replaced at the same paths. The industry posters and banners that failed D15 are unchanged.
 
 **Not changed:** prices, `PLANS_LIVE`, `MARKET_LIVE`, labels ("In production" stays on every topic), Stripe, Supabase.
+
+## D22. Business model locked: content provider, not an LMS
+
+Date: 2026-12-04. Owner, in chat, titled "GCSG final business model correction," followed by "one more strategic point." This decision governs every website and backend work order from here on. Where an earlier roadmap item or site line conflicts with it, this decision wins and the item is rewritten before it is built.
+
+**Position.** Gulf Coast Safety Group sells finished safety content plus a supplemental knowledge check and completion record. It complements the customer's existing safety program. It does not replace the customer's LMS, safety department or official training recordkeeping system, and it does not administer the customer's training program.
+
+**What a customer buys (one downloadable package per briefing):**
+
+1. Finished MP4 safety video.
+2. Permanent GCSG cinematic intro.
+3. Permanent GCSG outro carrying the universal QR code.
+4. Employee knowledge check.
+5. Employee completion acknowledgment.
+6. Downloadable completion record format (for import into the customer's own system).
+7. Product documentation.
+
+The customer downloads the video and runs it inside its own training operation. It never has to manage employees through the GCSG website.
+
+**One permanent QR code.** Every GCSG video carries the same code. The employee scans it, enters company and employee details, takes the knowledge check, and the platform matches the submission to the right company and briefing and creates a completion record. No per-customer or per-video codes.
+
+**Where each record goes. Every completed submission is:**
+
+- Delivered to the buying company's designated safety administrator by an agreed method (email or secure download).
+- Available in a format the company can import into its own recordkeeping system.
+- Retained by GCSG as an independent submission record for verification, customer support and dispute resolution.
+
+**The balance the owner will not compromise on:**
+
+- Customer gets a finished safety product.
+- Customer controls its own training records.
+- GCSG keeps verifiable proof of submissions, so a claim that "I completed it" or "the QR system failed" can be checked against history.
+- GCSG is not responsible for administering the customer's training program.
+
+GCSG's retained records need security, a written retention policy, access controls and audit logs. Retention period, deletion rules and the privacy policy wording are open owner and legal decisions (see below). A completion record is a record of a submission, never a certification.
+
+**Website scope.** Needed: product catalog, purchase and checkout, customer purchase history, secure video downloads, invoices and receipts, product documentation, customer support, and a lightweight completion portal (the QR landing, knowledge check and acknowledgment). Not a requirement: a customer-facing LMS, employee rosters managed on GCSG's site, or a mandatory ongoing training dashboard. Do not overengineer.
+
+**What this changes in existing plans (rewrite before building, no code changed in this decision):**
+
+- `ROADMAP.md` 3.2 "Training records dashboard": replaced by the completion portal and record delivery above.
+- `docs/PRODUCT-ROADMAP.md` stage D: rewritten to the record model above. Stage G (subcontractor oversight across companies) conflicts with "do not administer the customer's program" and is parked.
+- Site copy that promises a dashboard: the Company plan list (`index.html` line 478, "Training records dashboard") and the corporate "Training records" item (line 629). Change only through a work order; plans stay closed (`PLANS_LIVE=false`).
+- Video access: the backend today plays videos through expiring player links (`video-access`). The package model needs secure downloads of the MP4. That is a backend work order.
+- Earlier delivery idea (memory of the owner's chat, Nov 2026): one Google Drive folder per client with a view-only results Sheet and a separate quiz form per client. Superseded by one permanent QR code, automatic record delivery to the administrator, and GCSG's own retained copy.
+
+**Open owner decisions before the completion portal is built:**
+
+1. Record delivery method: email per submission, a daily or weekly digest, or a secure download link, or a choice per customer.
+2. Import format: CSV is the default proposal; name any system a buyer has asked for.
+3. How an employee's company is matched: a company code printed in the package documentation, or the employee picks from a list. A free text company name will not match reliably.
+4. Retention period for GCSG's copy and what happens when a customer asks for deletion.
+5. Privacy policy and terms wording for worker names and scores (legal review, Roadmap 1.2).
