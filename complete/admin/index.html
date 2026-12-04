@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050608">
+<link rel="icon" type="image/png" href="/assets/favicon-192.png">
+<title>Completion Records | Gulf Coast Safety Group</title>
+<style>
+:root{color-scheme:dark;--bg:#050608;--line:#2a3542;--ink:#eef3f8;--mut:#9aa6b6;--blue:#2f8cff;--cyan:#22e1ff;--gold:#d9b25a;--ok:#3ee0a1;--bad:#ff6b78}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(80% 40% at 50% 0,#0f2f5c55,transparent 70%),var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:20px 14px}
+.wrap{max-width:1100px;margin:0 auto}
+.brand{font-weight:800;letter-spacing:.14em;font-size:16px;margin:0;background:linear-gradient(180deg,#fff,#b9c3cf 55%,#7d8896);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:20px;margin:2px 0 14px;font-weight:600}
+.panel{border:1px solid var(--line);border-radius:16px;background:#0b0e13;padding:16px;margin:12px 0}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 4px;color:var(--mut)}
+input,select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:#0a0d12;color:var(--ink);font:15px Inter,system-ui,sans-serif;padding:0 10px;width:100%}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #5aa8ff;background:linear-gradient(180deg,#4a9fff,#1d6ee6);color:#fff;font:700 15px Inter,system-ui,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end}
+.err{color:var(--bad)}.mut{color:var(--mut)}.ok{color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid #1b2330;vertical-align:top}th{color:var(--mut);font-weight:600;white-space:nowrap}
+.scroll{overflow-x:auto}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;border:1px solid var(--line)}.pill.c{border-color:#1f6b52;color:var(--ok)}.pill.a{color:var(--mut)}
+details summary{cursor:pointer;color:var(--cyan)}
+.fine{font-size:12.5px;color:var(--mut);margin-top:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mut);font:600 14px Inter,sans-serif;cursor:pointer}.tabs button.on{color:var(--ink);background:#181e27}
+textarea{width:100%;min-height:90px;border-radius:10px;border:1px solid var(--line);background:#0a0d12;color:var(--ink);font:14px Inter,system-ui,sans-serif;padding:8px}
+.qe{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}.qe input[type=text]{margin:4px 0}.qe .ch{display:flex;gap:8px;align-items:center}.qe .ch input[type=radio]{width:20px;height:20px;min-height:0}
+@media print{body{background:#fff;color:#000;padding:0}.panel{border:0;background:#fff;padding:0}.brand{color:#000;-webkit-text-fill-color:#000}.noprint,details summary,.tabs{display:none!important}details>*{display:block}th,td{border-bottom:1px solid #ccc;color:#000}.pill{border:0;color:#000!important}.fine,.mut{color:#333}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img src="/assets/gcsg-portal-logo.webp" alt="GCSG, Gulf Coast Safety Group" width="760" height="265" style="width:220px;height:auto;display:block;border-radius:10px">
+  <h1>Safety Briefing Completion Records</h1>
+  <div id="app"><p class="mut">Loading…</p></div>
+  <p class="fine">Records show submitted briefing completions and knowledge checks. They do not prove the full video was watched and are not OSHA certifications. You only see records for the companies your email is set up to manage.</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+const SBURL='https://upxyzvdaarcdzmkjcklz.supabase.co',SBKEY='sb_publishable_MCERXoynRViLKeLLpiTl0g_WvG_VKNT';
+const sb=window.supabase.createClient(SBURL,SBKEY,{auth:{persistSession:true}});
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const when=s=>new Date(s).toLocaleString('en-US',{timeZone:'America/Chicago'});
+let rows=[],companies=[],email='',isAdmin=false;
+
+async function start(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session) return signIn();
+  email=session.user.email;
+  const c=await sb.from('portal_companies').select('id,name').order('name');
+  if(c.error) return app.innerHTML=`<p class="err">${esc(c.error.message)}</p>`;
+  companies=c.data;
+  const p=await sb.from('profiles').select('is_admin').eq('id',session.user.id).maybeSingle();
+  isAdmin=!!(p.data&&p.data.is_admin);
+  if(isAdmin) return tabs('records');
+  if(!companies.length){
+    app.innerHTML=`<div class="panel"><p>Signed in as <b>${esc(email)}</b>, but this email is not set up as a safety admin for any company.</p><p class="mut">Ask Gulf Coast Safety Group to add it.</p><button class="btn ghost" id="out">Sign out</button></div>`;
+    return document.getElementById('out').onclick=()=>sb.auth.signOut().then(start);
+  }
+  filters();
+}
+
+function signIn(step='email',em=''){
+  app.innerHTML=step==='email'
+    ?`<div class="panel" style="max-width:420px"><p>Sign in with the email your company gave Gulf Coast Safety Group. We email you a 6 digit code.</p>
+       <label for="em">Email</label><input id="em" type="email" autocomplete="email"><p class="err" id="e"></p><button class="btn" id="go">Email me a code</button></div>`
+    :`<div class="panel" style="max-width:420px"><p>Enter the 6 digit code sent to <b>${esc(em)}</b>.</p>
+       <label for="cd">Code</label><input id="cd" inputmode="numeric" autocomplete="one-time-code"><p class="err" id="e"></p><button class="btn" id="go">Sign in</button></div>`;
+  const e=document.getElementById('e');
+  document.getElementById('go').onclick=async ev=>{
+    ev.target.disabled=true;e.textContent='';
+    if(step==='email'){
+      const v=document.getElementById('em').value.trim();
+      const {error}=await sb.auth.signInWithOtp({email:v,options:{shouldCreateUser:true}});
+      if(error){e.textContent=error.message;ev.target.disabled=false;return}
+      signIn('code',v);
+    }else{
+      const {error}=await sb.auth.verifyOtp({email:em,token:document.getElementById('cd').value.trim(),type:'email'});
+      if(error){e.textContent=error.message;ev.target.disabled=false;return}
+      start();
+    }
+  };
+}
+
+function tabs(which){
+  app.innerHTML=`<div class="tabs"><button data-v="records">Records</button><button data-v="quizzes">Categories and knowledge checks</button><button data-v="companies">Companies</button></div><div id="tab"></div>`;
+  app.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.v===which);b.onclick=()=>tabs(b.dataset.v)});
+  ({records:filters,quizzes:quizzes,companies:companyAdmin})[which](document.getElementById('tab'));
+}
+
+// ---------- GCSG admin: briefings and quiz versions (5 questions, 3 choices, one correct) ----------
+async function quizzes(el){
+  const [b,v,cv]=await Promise.all([sb.from('portal_briefings').select('*').order('id'),sb.from('portal_briefing_versions').select('*').order('version',{ascending:false}),sb.from('portal_category_videos').select('*').order('title')]);
+  if(b.error||v.error) return el.innerHTML=`<p class="err">${esc((b.error||v.error).message)}</p>`;
+  el.innerHTML=`<div class="panel"><h3 style="margin-top:0">Safety categories</h3><p class="mut">One QR and one Knowledge Check per category, shared by every video in it.</p><div class="scroll"><table><thead><tr><th>ID (QR)</th><th>Category</th><th>Videos</th><th>Knowledge Check versions</th><th></th></tr></thead><tbody>${b.data.map(x=>{
+      const vs=v.data.filter(y=>y.briefing_id===x.id);
+      return `<tr><td><b>${esc(x.id)}</b><br><span class="mut">/complete?briefing=${esc(x.id)}</span></td><td>${esc(x.title)}</td><td>${((cv.data||[]).filter(y=>y.briefing_id===x.id).map(y=>esc(y.title)).join('<br>'))||'<span class="mut">none</span>'}<br><button class="btn ghost" style="min-height:30px;padding:0 8px;margin-top:4px" data-vid="${esc(x.id)}">Add video</button></td><td>${vs.map(y=>`v${y.version} <span class="pill ${y.status==='published'?'c':'a'}">${y.status}</span>${y.status==='draft'?` <button class="btn ghost" style="min-height:30px;padding:0 8px" data-pub="${esc(x.id)}|${y.version}">Publish</button>`:''}`).join('<br>')||'<span class="mut">none</span>'}</td>
+        <td><button class="btn ghost" style="min-height:34px" data-new="${esc(x.id)}">New knowledge check version</button></td></tr>`}).join('')}</tbody></table></div></div>
+    <div class="panel"><h3 style="margin-top:0">Add a safety category</h3><div class="row"><div><label>Category ID</label><input id="nb_id" placeholder="FALL001"></div><div><label>Category name</label><input id="nb_t" placeholder="Fall Protection"></div><div><label>Spanish name</label><input id="nb_te"></div><div><label>Group (optional)</label><input id="nb_c"></div></div>
+      <p class="mut">ID format: category letters plus 3 digits, for example FALL001 or TRENCH001. IDs are permanent and printed in the video's QR.</p><p class="err" id="nb_e"></p><button class="btn" id="nb_go">Add category</button></div><div id="qform"></div>`;
+  el.querySelector('#nb_go').onclick=async()=>{
+    const id=el.querySelector('#nb_id').value.trim().toUpperCase(),e=el.querySelector('#nb_e');
+    if(!/^[A-Z]{2,10}[0-9]{3}$/.test(id)) return e.textContent='Use letters then 3 digits, like FALL001.';
+    const {error}=await sb.from('portal_briefings').insert({id,title:el.querySelector('#nb_t').value.trim(),title_es:el.querySelector('#nb_te').value.trim()||null,category:el.querySelector('#nb_c').value.trim()||el.querySelector('#nb_t').value.trim()});
+    if(error) return e.textContent=/duplicate/.test(error.message)?'That ID already exists.':error.message;
+    quizzes(el);
+  };
+  el.querySelectorAll('[data-pub]').forEach(btn=>btn.onclick=async()=>{
+    const [id,ver]=btn.dataset.pub.split('|');
+    if(!confirmBox(btn,`Publish ${id} v${ver}? Employees will get this knowledge check from now on.`)) return;
+    let r=await sb.from('portal_briefing_versions').update({status:'retired'}).eq('briefing_id',id).eq('status','published');
+    if(!r.error) r=await sb.from('portal_briefing_versions').update({status:'published',published_by:email}).eq('briefing_id',id).eq('version',+ver);
+    if(r.error) return btn.insertAdjacentHTML('afterend',`<span class="err"> ${esc(r.error.message)}</span>`);
+    quizzes(el);
+  });
+  el.querySelectorAll('[data-vid]').forEach(btn=>btn.onclick=()=>{
+    btn.outerHTML=`<span style="display:flex;gap:6px;margin-top:4px"><input id="nv_${esc(btn.dataset.vid)}" placeholder="Video title"><button class="btn" style="min-height:36px;padding:0 10px" id="nvb">Save</button></span>`;
+    const id=btn.dataset.vid; el.querySelector('#nvb').onclick=async()=>{const t=el.querySelector('#nv_'+id).value.trim();if(!t)return;
+      const {error}=await sb.from('portal_category_videos').insert({briefing_id:id,title:t});if(error){el.querySelector('#nvb').insertAdjacentHTML('afterend',`<span class="err"> ${esc(error.message)}</span>`);return}quizzes(el);};
+  });
+  el.querySelectorAll('[data-new]').forEach(btn=>btn.onclick=()=>quizForm(el,btn.dataset.new,v.data.filter(y=>y.briefing_id===btn.dataset.new)));
+}
+// Two step confirm on the button itself (no browser dialogs).
+function confirmBox(btn,msg){ if(btn.dataset.sure) return true; btn.dataset.sure=1; btn.textContent='Tap again to confirm'; btn.title=msg; return false; }
+
+function quizForm(el,id,versions){
+  const last=versions[0], next=(last?last.version:0)+1, src=last?last.questions:Array.from({length:5},()=>({q:'',q_es:'',choices:['','',''],choices_es:['','',''],answer:0}));
+  const f=el.querySelector('#qform');
+  f.innerHTML=`<div class="panel"><h3 style="margin-top:0">${esc(id)} knowledge check version ${next} (saved as a draft)</h3>
+    <label>Approved final script or transcript</label><textarea id="qs">${esc(last?last.script:'')}</textarea>
+    ${src.map((q,i)=>`<div class="qe"><label>Question ${i+1}</label><input type="text" id="q${i}" value="${esc(q.q)}"><input type="text" id="qes${i}" placeholder="Spanish (optional)" value="${esc(q.q_es||'')}">
+      ${[0,1,2].map(k=>`<div class="ch"><input type="radio" name="a${i}" value="${k}" ${q.answer===k?'checked':''} aria-label="Correct answer"><input type="text" id="c${i}_${k}" placeholder="Choice ${'ABC'[k]}" value="${esc(q.choices[k])}"><input type="text" id="ces${i}_${k}" placeholder="Spanish" value="${esc((q.choices_es||[])[k]||'')}"></div>`).join('')}
+      <p class="mut" style="margin:4px 0 0">Mark the correct answer with the round button.</p></div>`).join('')}
+    <p class="err" id="qe"></p><button class="btn" id="qsave">Save draft</button></div>`;
+  f.scrollIntoView();
+  f.querySelector('#qsave').onclick=async()=>{
+    const val=s=>f.querySelector(s).value.trim();
+    const qs=[0,1,2,3,4].map(i=>{const es=[0,1,2].map(k=>val(`#ces${i}_${k}`));const o={q:val(`#q${i}`),choices:[0,1,2].map(k=>val(`#c${i}_${k}`)),answer:+(f.querySelector(`input[name=a${i}]:checked`)||{value:0}).value};
+      if(val(`#qes${i}`))o.q_es=val(`#qes${i}`); if(es.every(Boolean))o.choices_es=es; return o;});
+    if(qs.some(q=>!q.q||q.choices.some(c=>!c))) return f.querySelector('#qe').textContent='Fill in all 5 questions and all 3 choices.';
+    const {error}=await sb.from('portal_briefing_versions').insert({briefing_id:id,version:next,script:val('#qs')||null,questions:qs});
+    if(error) return f.querySelector('#qe').textContent=error.message;
+    quizzes(el);
+  };
+}
+
+// ---------- GCSG admin: companies and access codes ----------
+async function companyAdmin(el){
+  const [c,b,cb]=await Promise.all([sb.from('portal_companies').select('*').order('name'),sb.from('portal_briefings').select('id,title').order('id'),sb.from('portal_company_briefings').select('*')]);
+  if(c.error||b.error||cb.error) return el.innerHTML=`<p class="err">${esc((c.error||b.error||cb.error).message)}</p>`;
+  el.innerHTML=`<div class="panel"><h3 style="margin-top:0">Companies</h3><div class="scroll"><table><thead><tr><th>Company</th><th>Record emails</th><th>Employee ID</th><th>Briefings</th></tr></thead><tbody>${c.data.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.admin_emails.map(esc).join('<br>')}</td><td>${x.require_employee_id?'Required':'Optional'}</td><td>${cb.data.filter(y=>y.company_id===x.id).map(y=>esc(y.briefing_id)).join(', ')}</td></tr>`).join('')}</tbody></table></div>
+    <p class="mut">Access codes are shown only once, when the company is added. If one is lost, add the company again with a new code and deactivate the old one.</p></div>
+    <div class="panel"><h3 style="margin-top:0">Add a company</h3><div class="row"><div><label>Company name</label><input id="nc_n"></div><div><label>Safety admin emails (comma separated)</label><input id="nc_e"></div><div><label>Employee ID</label><select id="nc_r"><option value="0">Optional</option><option value="1">Required</option></select></div></div>
+      <label style="margin-top:10px">Briefings they bought</label>${b.data.map(x=>`<label style="display:flex;gap:8px;align-items:center;font-weight:500;color:var(--ink)"><input type="checkbox" value="${esc(x.id)}" class="nc_b" style="width:20px;min-height:0"> ${esc(x.id)} ${esc(x.title)}</label>`).join('')}
+      <p class="err" id="nc_err"></p><button class="btn" id="nc_go">Add company and create code</button><div id="nc_out"></div></div>`;
+  el.querySelector('#nc_go').onclick=async ev=>{
+    const n=el.querySelector('#nc_n').value.trim(),em=el.querySelector('#nc_e').value.split(',').map(s=>s.trim()).filter(Boolean),bs=[...el.querySelectorAll('.nc_b:checked')].map(x=>x.value),e=el.querySelector('#nc_err');
+    if(!n||!em.length||!bs.length) return e.textContent='Enter the name, at least one email and at least one briefing.';
+    ev.target.disabled=true;
+    const {data,error}=await sb.rpc('portal_create_company',{p_name:n,p_admin_emails:em,p_require_employee_id:el.querySelector('#nc_r').value==='1',p_briefings:bs});
+    if(error){e.textContent=error.message;ev.target.disabled=false;return}
+    el.querySelector('#nc_out').innerHTML=`<div class="panel" style="border-color:#1f6b52"><p>Access code for <b>${esc(n)}</b>:</p><p style="font:700 26px monospace;letter-spacing:.08em">${esc(data)}</p><p class="mut">Copy it now and send it with their video delivery. It is not stored and cannot be shown again.</p></div>`;
+  };
+}
+
+function filters(el){
+  el=el||app;
+  const multi=companies.length>1;
+  el.innerHTML=`<div class="panel noprint"><div class="row">
+      ${multi?`<div><label for="fc">Company</label><select id="fc"><option value="">All companies</option>${companies.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div>`:`<div><label>Company</label><b>${esc(companies[0]?companies[0].name:'None yet')}</b></div>`}
+      <div><label for="fn">Employee name or ID</label><input id="fn"></div>
+      <div><label for="fb">Safety category</label><input id="fb"></div>
+      <div><label for="f1">From</label><input id="f1" type="date"></div>
+      <div><label for="f2">To</label><input id="f2" type="date"></div>
+      <div><label for="fk">Show</label><select id="fk"><option value="completion">Completions</option><option value="">Completions and failed tries</option></select></div>
+    </div><p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="go">Search</button><button class="btn ghost" id="csv">Download CSV</button><button class="btn ghost" id="pdf">Print or save PDF</button><button class="btn ghost" id="out">Sign out</button></p>
+    <p class="mut" style="margin:8px 0 0">Signed in as ${esc(email)}</p></div><div class="panel"><div id="res" class="scroll"></div></div>`;
+  document.getElementById('go').onclick=load;
+  document.getElementById('csv').onclick=csv;
+  document.getElementById('pdf').onclick=()=>{document.querySelectorAll('#res details').forEach(d=>d.open=true);window.print();};
+  document.getElementById('out').onclick=()=>sb.auth.signOut().then(start);
+  load();
+}
+
+async function load(){
+  const v=id=>(document.getElementById(id)||{}).value||'';
+  const res=document.getElementById('res');res.innerHTML='<p class="mut">Loading…</p>';
+  let q=sb.from('portal_records').select('ref,kind,videos,company_name,employee_name,employee_id,briefing_id,briefing_title,briefing_version,score,total,passed,acknowledged,ack_text,answers,submitted_at,lang').order('submitted_at',{ascending:false}).limit(2000);
+  if(v('fc'))q=q.eq('company_id',v('fc'));
+  if(v('fk'))q=q.eq('kind',v('fk'));
+  const n=v('fn').replace(/[%,()]/g,'').trim();if(n)q=q.or(`employee_name.ilike.%${n}%,employee_id.ilike.%${n}%`);
+  const b=v('fb').replace(/[%,()]/g,'').trim();if(b)q=q.ilike('briefing_title',`%${b}%`);
+  if(v('f1'))q=q.gte('submitted_at',new Date(v('f1')+'T00:00:00-06:00').toISOString());
+  if(v('f2'))q=q.lte('submitted_at',new Date(v('f2')+'T23:59:59-06:00').toISOString());
+  const {data,error}=await q;
+  if(error) return res.innerHTML=`<p class="err">${esc(error.message)}</p>`;
+  rows=data;
+  if(!rows.length) return res.innerHTML='<p class="mut">No records match.</p>';
+  res.innerHTML=`<p class="mut">${rows.length} record${rows.length>1?'s':''}${rows.length===2000?' (first 2,000; narrow the dates for more)':''}</p><table><thead><tr><th>Submitted (Central)</th>${companies.length>1?'<th>Company</th>':''}<th>Employee</th><th>ID</th><th>Category</th><th>Score</th><th>Status</th><th>Ref</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(when(r.submitted_at))}</td>${companies.length>1?`<td>${esc(r.company_name)}</td>`:''}<td>${esc(r.employee_name)}</td><td>${esc(r.employee_id||'')}</td>
+    <td>${esc(r.briefing_title)}${r.videos&&r.videos.length?`<br><span class="mut">Video (employee said): ${esc(r.videos.join('; '))}</span>`:''}<details><summary>Answers</summary>${r.answers.map(a=>`<div>${a.n}. ${esc(a.question)}<br><span class="${a.correct?'ok':'err'}">${esc(a.answer_given??'no answer')}</span></div>`).join('')}${r.ack_text?`<p class="mut">Acknowledged: ${esc(r.ack_text)}</p>`:''}</details></td>
+    <td>${r.score}/${r.total}</td><td>${r.kind==='completion'?'<span class="pill c">Completed</span>':'<span class="pill a">Failed try</span>'}</td><td>${esc(r.ref)}</td></tr>`).join('')}</tbody></table>`;
+}
+
+function csv(){
+  if(!rows.length) return;
+  const head=['submitted_at_central','company','employee_name','employee_id','category','category_id','knowledge_check_version','videos_reported_by_employee','record_type','score','total','acknowledged','acknowledgment_text','reference','answers'];
+  const cell=s=>{s=String(s??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+  const lines=[head.join(',')].concat(rows.map(r=>[when(r.submitted_at),r.company_name,r.employee_name,r.employee_id,r.briefing_title,r.briefing_id,r.briefing_version,(r.videos||[]).join('; '),r.kind,r.score,r.total,r.acknowledged?'yes':'no',r.ack_text,r.ref,r.answers.map(a=>`${a.n}. ${a.question} = ${a.answer_given??''}`).join(' | ')].map(cell).join(',')));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'}));
+  a.download=`gcsg-completions-${new Date().toISOString().slice(0,10)}.csv`;a.click();
+}
+start();
+</script>
+</body>
+</html>
