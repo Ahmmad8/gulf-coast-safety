@@ -88,7 +88,7 @@
    "subscription_eligible": true,
    "thumbnail": "assets/posters/ladder",
 
-   "art_review": "reject",
+   "art_review": "pass",
    "video": {
     "en": null,
     "es": null
@@ -131,7 +131,7 @@
    "subscription_eligible": true,
    "thumbnail": "assets/posters/scaffold",
 
-   "art_review": "reject",
+   "art_review": "pass",
    "video": {
     "en": null,
     "es": null
@@ -217,7 +217,7 @@
    "subscription_eligible": true,
    "thumbnail": "assets/posters/trench",
 
-   "art_review": "reject",
+   "art_review": "pass",
    "video": {
     "en": null,
     "es": null
@@ -350,7 +350,7 @@
    "subscription_eligible": true,
    "thumbnail": "assets/posters/overhead",
 
-   "art_review": "reject",
+   "art_review": "pass",
    "video": {
     "en": null,
     "es": null
@@ -392,7 +392,7 @@
    "subscription_eligible": true,
    "thumbnail": "assets/posters/dcsolar",
 
-   "art_review": "reject",
+   "art_review": "pass",
    "video": {
     "en": null,
     "es": null
@@ -525,7 +525,7 @@
    "subscription_eligible": true,
    "thumbnail": "assets/posters/hazcom",
 
-   "art_review": "reject",
+   "art_review": "pass",
    "video": {
     "en": null,
     "es": null
@@ -610,7 +610,7 @@
    "subscription_eligible": true,
    "thumbnail": "assets/posters/confined",
 
-   "art_review": "reject",
+   "art_review": "pass",
    "video": {
     "en": null,
     "es": null
@@ -653,7 +653,7 @@
    "subscription_eligible": true,
    "thumbnail": "assets/posters/respirator",
 
-   "art_review": "reject",
+   "art_review": "pass",
    "video": {
     "en": null,
     "es": null
@@ -696,7 +696,7 @@
    "subscription_eligible": true,
    "thumbnail": "assets/posters/hearing",
 
-   "art_review": "reject",
+   "art_review": "pass",
    "video": {
     "en": null,
     "es": null
@@ -827,7 +827,7 @@
    "subscription_eligible": true,
    "thumbnail": "assets/posters/crane",
 
-   "art_review": "reject",
+   "art_review": "pass",
    "video": {
     "en": null,
     "es": null
@@ -869,7 +869,7 @@
    "subscription_eligible": true,
    "thumbnail": "assets/posters/guarding",
 
-   "art_review": "reject",
+   "art_review": "pass",
    "video": {
     "en": null,
     "es": null
@@ -913,7 +913,7 @@
    "subscription_eligible": true,
    "thumbnail": "assets/posters/tools",
 
-   "art_review": "reject",
+   "art_review": "pass",
    "video": {
     "en": null,
     "es": null
@@ -954,7 +954,7 @@
    "subscription_eligible": true,
    "thumbnail": "assets/posters/tower",
 
-   "art_review": "reject",
+   "art_review": "pass",
    "video": {
     "en": null,
     "es": null
@@ -1043,7 +1043,7 @@
    "subscription_eligible": true,
    "thumbnail": "assets/posters/driving",
 
-   "art_review": "reject",
+   "art_review": "pass",
    "video": {
     "en": null,
     "es": null
