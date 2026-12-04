@@ -1,0 +1,44 @@
+{
+  "code": "GCS-PT-01",
+  "slug": "ppe-pretask",
+  "title": {"en": "PPE and Daily Pre-Task Safety Checklist", "es": "Lista diaria de EPP y seguridad previa a la tarea"},
+  "short": {"en": "PPE and Pre-Task", "es": "EPP y previa a la tarea"},
+  "scope": {
+    "en": "For the crew's start-of-shift briefing and PPE check in construction. Use it with the site's own hazard assessment, permits and procedures.",
+    "es": "Para la plática de inicio de turno y la revisión del EPP de la cuadrilla en construcción. Úsela junto con la evaluación de riesgos, los permisos y los procedimientos propios de la obra."
+  },
+  "fields": [
+    {"en": "Crew or trade", "es": "Cuadrilla u oficio"},
+    {"en": "Task for today", "es": "Tarea de hoy"},
+    {"en": "Foreman or crew lead", "es": "Mayordomo o líder de cuadrilla"},
+    {"en": "Emergency contact and nearest medical care", "es": "Contacto de emergencia y atención médica más cercana"}
+  ],
+  "groups": [
+    {"t": {"en": "Pre-task briefing", "es": "Plática previa a la tarea"}, "items": [
+      {"en": "Today's task steps, hazards and controls were reviewed with the crew before work started.", "es": "Se revisaron con la cuadrilla los pasos, riesgos y controles de la tarea de hoy antes de empezar.", "ref": "1926.21(b)(2)", "gp": true},
+      {"en": "Competent persons for today's work are named and on site.", "es": "Las personas competentes para el trabajo de hoy están nombradas y en la obra.", "ref": "1926.20(b)(2)", "gp": true},
+      {"en": "Every worker knows the site address, who to call and where to go in an emergency.", "es": "Cada trabajador sabe la dirección de la obra, a quién llamar y a dónde ir en una emergencia.", "ref": "", "gp": true},
+      {"en": "Tools and equipment were checked. Anything out of compliance is tagged, locked out or removed.", "es": "Se revisaron herramientas y equipo. Lo que no cumple está etiquetado, bloqueado o retirado.", "ref": "1926.20(b)(3)"},
+      {"en": "Only workers qualified by training or experience operate equipment and machinery.", "es": "Solo los trabajadores calificados por capacitación o experiencia operan equipo y maquinaria.", "ref": "1926.20(b)(4)"},
+      {"en": "Permits needed today (hot work, confined space, excavation, lifts) are in place and posted.", "es": "Los permisos necesarios hoy (trabajo en caliente, espacio confinado, excavación, izajes) están vigentes y a la vista.", "ref": "", "gp": true}
+    ]},
+    {"t": {"en": "PPE selection and condition", "es": "Selección y estado del EPP"}, "items": [
+      {"en": "The PPE required for today's hazards is identified and the crew is told to wear it.", "es": "Se identificó el EPP que requieren los riesgos de hoy y se le indicó a la cuadrilla que lo use.", "ref": "1926.28(a)"},
+      {"en": "PPE is in sanitary and reliable condition.", "es": "El EPP está limpio y en buen estado.", "ref": "1926.95(a)"},
+      {"en": "PPE properly fits each worker.", "es": "El EPP le queda bien a cada trabajador.", "ref": "1926.95(c)(2)"},
+      {"en": "Worker-owned PPE was checked for adequacy, maintenance and sanitation.", "es": "Se revisó que el EPP propio de los trabajadores sea adecuado, tenga mantenimiento y esté limpio.", "ref": "1926.95(b)"}
+    ]},
+    {"t": {"en": "PPE by body area", "es": "EPP por parte del cuerpo"}, "items": [
+      {"en": "Hard hats are worn where there is a possible danger of head injury, and meet ANSI Z89.1 (2009, 2003 or 1997).", "es": "Se usa casco donde existe posible riesgo de lesión en la cabeza, y cumple con ANSI Z89.1 (2009, 2003 o 1997).", "ref": "1926.100(a), (b)(1)"},
+      {"en": "Workers exposed to high-voltage shock and burns wear head protection that meets the electrical insulation section of that standard.", "es": "Los trabajadores expuestos a descargas y quemaduras de alto voltaje usan casco que cumple con la sección de aislamiento eléctrico de esa norma.", "ref": "1926.100(b)(2)"},
+      {"en": "Eye or face protection is worn for flying particles, chemicals, molten metal or harmful light, with side protection for flying objects.", "es": "Se usa protección de ojos o cara contra partículas, químicos, metal fundido o luz dañina, con protección lateral contra objetos que vuelan.", "ref": "1926.102(a)(1), (a)(2)"},
+      {"en": "Workers with prescription glasses wear prescription safety lenses or protection that fits over them.", "es": "Los trabajadores con lentes graduados usan lentes de seguridad graduados o protección que se pone encima.", "ref": "1926.102(a)(3)"},
+      {"en": "Hearing protection is provided and used where noise cannot be kept within the permissible exposure table. Earplugs are fitted individually.", "es": "Se da y se usa protección auditiva donde el ruido no se puede mantener dentro de la tabla de exposición permitida. Los tapones se ajustan a cada persona.", "ref": "1926.101(a), (b)"},
+      {"en": "Safety-toe footwear, where required, meets the consensus standard in the rule.", "es": "El calzado con casquillo, donde se requiere, cumple con la norma de consenso indicada en el reglamento.", "ref": "1926.96"},
+      {"en": "Hand and arm protection is chosen for the task (cuts, burns, chemicals, vibration).", "es": "La protección de manos y brazos se escoge según la tarea (cortes, quemaduras, químicos, vibración).", "ref": "1926.95(a)"},
+      {"en": "Flaggers wear warning garments that meet Part 6 of the MUTCD.", "es": "Los banderilleros usan ropa de advertencia que cumple con la Parte 6 del MUTCD.", "ref": "1926.201(a)"},
+      {"en": "If respirators are needed, the respiratory protection program rules apply (medical evaluation, fit testing for tight-fitting respirators, training).", "es": "Si se necesitan respiradores, aplican las reglas del programa de protección respiratoria (evaluación médica, prueba de ajuste para respiradores ajustados a la cara, capacitación).", "ref": "1926.103, 1910.134"}
+    ]}
+  ],
+  "crew_signin": true
+}

@@ -1,0 +1,49 @@
+{
+  "code": "GCS-EX-01",
+  "slug": "excavation",
+  "title": {"en": "Excavation and Trenching Inspection Checklist", "es": "Lista de inspección de excavaciones y zanjas"},
+  "short": {"en": "Excavation and Trenching", "es": "Excavaciones y zanjas"},
+  "scope": {
+    "en": "For excavations and trenches in construction. Supports, and does not replace, the daily inspection the competent person must make before work starts and as conditions change.",
+    "es": "Para excavaciones y zanjas en construcción. Apoya, y no reemplaza, la inspección diaria que la persona competente debe hacer antes de empezar y cuando cambian las condiciones."
+  },
+  "fields": [
+    {"en": "Excavation location or station", "es": "Ubicación o estación de la excavación"},
+    {"en": "Depth, length and width (ft)", "es": "Profundidad, largo y ancho (pies)"},
+    {"en": "Soil type, if classified, and by whom", "es": "Tipo de suelo, si se clasificó, y quién lo clasificó"},
+    {"en": "Protective system in use", "es": "Sistema de protección en uso"},
+    {"en": "Utility locate ticket number", "es": "Número de boleto de localización de servicios"},
+    {"en": "Competent person for excavation", "es": "Persona competente para excavaciones"}
+  ],
+  "groups": [
+    {"t": {"en": "Before digging", "es": "Antes de excavar"}, "items": [
+      {"en": "The estimated location of underground utilities was determined before the excavation was opened.", "es": "Se determinó la ubicación estimada de los servicios subterráneos antes de abrir la excavación.", "ref": "1926.651(b)(1)"},
+      {"en": "Utility companies or owners were contacted, told about the work and asked to mark their lines before digging.", "es": "Se contactó a las compañías o dueños de servicios, se les informó del trabajo y se les pidió marcar sus líneas antes de excavar.", "ref": "1926.651(b)(2)"},
+      {"en": "Where digging endangers nearby buildings, walls or structures, shoring, bracing or underpinning is in place.", "es": "Donde la excavación pone en riesgo edificios, muros o estructuras cercanas, hay apuntalamiento, arriostramiento o recalce.", "ref": "1926.651(i)(1)"}
+    ]},
+    {"t": {"en": "Competent person inspection", "es": "Inspección de la persona competente"}, "items": [
+      {"en": "The competent person inspected the excavation, the area around it and the protective system before work started today.", "es": "La persona competente inspeccionó la excavación, el área alrededor y el sistema de protección antes de empezar hoy.", "ref": "1926.651(k)(1)"},
+      {"en": "It was inspected again after any rainstorm or other event that increases the hazard.", "es": "Se volvió a inspeccionar después de cualquier tormenta u otro evento que aumente el riesgo.", "ref": "1926.651(k)(1)"},
+      {"en": "Where there was any sign of a possible cave-in, protective system failure or hazardous atmosphere, workers were removed until it was made safe.", "es": "Donde hubo señales de un posible derrumbe, falla del sistema de protección o atmósfera peligrosa, se sacó a los trabajadores hasta que fue seguro.", "ref": "1926.651(k)(2)"}
+    ]},
+    {"t": {"en": "Cave-in protection", "es": "Protección contra derrumbes"}, "items": [
+      {"en": "Workers in the excavation are protected by sloping, benching, shoring or a shield, unless it is entirely in stable rock, or under 5 feet deep with no sign of cave-in found by the competent person.", "es": "Los trabajadores en la excavación están protegidos con taludes, escalonamiento, apuntalamiento o escudo, a menos que esté toda en roca estable, o tenga menos de 5 pies y la persona competente no encontró señales de derrumbe.", "ref": "1926.652(a)(1)"},
+      {"en": "The protective system matches its design option. Where manufacturer tabulated data is used, its specifications and limits are followed.", "es": "El sistema de protección corresponde a su opción de diseño. Donde se usan los datos tabulados del fabricante, se siguen sus especificaciones y límites.", "ref": "1926.652(b), (c)(2)"},
+      {"en": "No one is inside a shield while it is being installed, removed or moved vertically.", "es": "Nadie está dentro del escudo mientras se instala, se retira o se mueve verticalmente.", "ref": "1926.652(g)(1)(iv)"},
+      {"en": "Any digging below the shield is 2 feet or less, the shield is designed for the full trench depth, and there is no sign of soil loss behind or below it.", "es": "Cualquier excavación debajo del escudo es de 2 pies o menos, el escudo está diseñado para la profundidad total de la zanja y no hay señales de pérdida de suelo detrás o debajo.", "ref": "1926.652(g)(2)"}
+    ]},
+    {"t": {"en": "Access, edges and equipment", "es": "Acceso, bordes y equipo"}, "items": [
+      {"en": "In trenches 4 feet or deeper, a ladder, stairway, ramp or other safe exit is no more than 25 feet of lateral travel from each worker.", "es": "En zanjas de 4 pies o más, hay una escalera, escalera fija, rampa u otra salida segura a no más de 25 pies de recorrido lateral de cada trabajador.", "ref": "1926.651(c)(2)"},
+      {"en": "Spoil, materials and equipment are kept at least 2 feet from the edge, or held back by retaining devices.", "es": "El material excavado, los materiales y el equipo están a por lo menos 2 pies del borde, o detenidos con dispositivos de retención.", "ref": "1926.651(j)(2)"},
+      {"en": "Loose rock or soil that could fall or roll from the face has been scaled off or stopped with barricades.", "es": "La roca o tierra suelta que pueda caer o rodar de la pared se retiró o se detuvo con barricadas.", "ref": "1926.651(j)(1)"},
+      {"en": "No one is under loads handled by lifting or digging equipment, and workers stand clear of vehicles being loaded or unloaded.", "es": "Nadie está debajo de cargas que mueve el equipo de izaje o de excavación, y los trabajadores se mantienen lejos de vehículos que se cargan o descargan.", "ref": "1926.651(e)"},
+      {"en": "Where mobile equipment works near the edge and the operator cannot see it, a warning system such as barricades, signals or stop logs is used.", "es": "Donde el equipo móvil trabaja cerca del borde y el operador no lo ve, se usa un sistema de aviso como barricadas, señales o topes.", "ref": "1926.651(f)"},
+      {"en": "Workers exposed to public vehicle traffic wear high-visibility or reflective vests or garments.", "es": "Los trabajadores expuestos al tráfico público usan chalecos o ropa de alta visibilidad o reflejante.", "ref": "1926.651(d)"},
+      {"en": "Walkways are provided where people or equipment cross the excavation, with guardrails where the walkway is 6 feet or more above the lower level.", "es": "Hay pasarelas donde personas o equipo cruzan la excavación, con barandales donde la pasarela está a 6 pies o más sobre el nivel inferior.", "ref": "1926.651(l)"}
+    ]},
+    {"t": {"en": "Atmosphere and water", "es": "Atmósfera y agua"}, "items": [
+      {"en": "Where low oxygen (under 19.5 percent) or a hazardous atmosphere could exist, the air is tested before anyone enters an excavation deeper than 4 feet.", "es": "Donde pueda haber poco oxígeno (menos de 19.5 por ciento) o una atmósfera peligrosa, se prueba el aire antes de que alguien entre a una excavación de más de 4 pies.", "ref": "1926.651(g)(1)(i)"},
+      {"en": "No one works where water has accumulated or is accumulating unless adequate precautions are in place.", "es": "Nadie trabaja donde se acumuló o se está acumulando agua, a menos que haya precauciones adecuadas.", "ref": "1926.651(h)(1)"}
+    ]}
+  ]
+}

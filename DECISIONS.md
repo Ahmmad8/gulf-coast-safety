@@ -800,3 +800,25 @@ Date: 2026-12-03. Owner, in chat: "Set up the daily talks. Set up the weekly OSH
 **Sources, so the run never waits on the owner:** first OSHA pages through Composio when the run has it, then sources the cloud reaches directly (CSB, the Federal Register API, ISHN, Occupational Health & Safety, EHS Today, Construction Dive, NSC). A trade press article can be the linked source when it names its own source, and the talk reports only what the article states. Unverified stories are skipped; a day with nothing verifiable posts nothing.
 
 **Network:** a personal cloud environment named "gulf-coast-safety" allows CSB, the Federal Register, DOL, CDC/NIOSH and trade press. osha.gov refuses requests from the cloud container, so the runs read OSHA pages through the Composio sandbox.
+
+## D20. Free checklist pack: first lead magnet (approved by the owner 2026-12-03)
+
+Date: 2026-12-03. Owner work order: "GCS Free Safety Checklist Lead Magnet". Full discovery and design: `docs/CHECKLIST-LEAD-MAGNET.md`.
+
+**Ask why first, short answers:**
+- The Incident Brief Jotform (`263351579250055`) exists to collect explicit newsletter consent with an on-screen confirmation. It replaced a mailto signup on 2026-12-02 (commit `2aa298a`) because mailto depends on the visitor tapping Send. It is **not reused** for checklist requests, because a download request is not marketing consent.
+- The production request Jotform (`263344703498060`, 3 submissions) is the sales pipeline. It is **not changed** (same reason as D10 and D12).
+
+**What the PR adds:** 3 checklist drafts in English and Spanish (source in `_checklists/`, which GitHub Pages does not publish), a `#checklists` request page linked from Explore and the footer, a Spanish glossary draft (`docs/GLOSSARY-ES.md`), editorial connection proposals (`docs/EDITORIAL-CONNECTIONS.md`) and a roadmap with pricing arithmetic (`docs/PRODUCT-ROADMAP.md`).
+
+**Owner approval, 2026-12-03:** "I approve it all", then "Release now" when asked whether the 57 items had been reviewed and should be released. That approval covered:
+- **Release.** DRAFT marks removed, Rev. 1.0, published as HTML and PDF in `assets/checklists/` (English and Spanish).
+- **Delivery option A.** A dedicated Jotform, "Free Safety Checklist Pack" (`263363471034049`), with bilingual labels, the 3 checklists preselected, an unchecked Incident Brief box, a thank-you page with the 6 PDF links. An autoresponder email could not be set up through the Jotform connector, so the owner adds it in Jotform (Settings, Emails, Autoresponder) if wanted. It is embedded on `#checklists` in place of the email-app form. The Incident Brief opt-ins on this form are a second source for the newsletter list; export them together with the Incident Brief form.
+- **Privacy wording** added to "What we collect".
+- **Spanish.** Glossary terms marked "Approved by owner". No term is claimed as field validated.
+
+**Known trade-off:** the PDFs are public files. Anyone with the link can download them without the form. The form is the easy path, not a lock.
+
+**Not changed:** prices, plan labels, Stripe, `PLANS_LIVE`, `MARKET_LIVE`, Supabase, both older Jotform forms, Coffee & Toolbox.
+
+**Still proposals:** the editorial connections (`docs/EDITORIAL-CONNECTIONS.md`) and the roadmap stages A to G with their pricing (`docs/PRODUCT-ROADMAP.md`). Building any of them, or any price change, is its own work order.

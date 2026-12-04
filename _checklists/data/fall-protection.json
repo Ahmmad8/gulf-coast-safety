@@ -1,0 +1,46 @@
+{
+  "code": "GCS-FP-01",
+  "slug": "fall-protection",
+  "title": {"en": "Fall Protection Inspection Checklist", "es": "Lista de inspección de protección contra caídas"},
+  "short": {"en": "Fall Protection", "es": "Protección contra caídas"},
+  "scope": {
+    "en": "For walking and working surfaces 6 feet or more above a lower level in construction: unprotected sides and edges, holes, guardrails, covers, personal fall arrest systems and portable ladders.",
+    "es": "Para superficies de paso y de trabajo a 6 pies o más sobre un nivel inferior en construcción: bordes y lados sin protección, huecos, barandales, cubiertas, sistemas personales de detención de caídas y escaleras portátiles."
+  },
+  "fields": [
+    {"en": "Work area, level or elevation", "es": "Área de trabajo, nivel o elevación"},
+    {"en": "Fall protection method in use", "es": "Método de protección contra caídas en uso"},
+    {"en": "Competent person for fall protection", "es": "Persona competente en protección contra caídas"}
+  ],
+  "groups": [
+    {"t": {"en": "Planning and training", "es": "Planificación y capacitación"}, "items": [
+      {"en": "Every unprotected side or edge 6 feet or more above a lower level is protected by guardrails, a safety net or a personal fall arrest system.", "es": "Cada lado o borde sin protección a 6 pies o más sobre un nivel inferior está protegido con barandales, red de seguridad o sistema personal de detención de caídas.", "ref": "1926.501(b)(1)"},
+      {"en": "Holes and skylights more than 6 feet above a lower level are protected by covers, guardrails or personal fall arrest systems.", "es": "Los huecos y tragaluces a más de 6 pies sobre un nivel inferior están protegidos con cubiertas, barandales o sistemas personales de detención de caídas.", "ref": "1926.501(b)(4)(i)"},
+      {"en": "Each worker exposed to fall hazards has been trained to recognize them and in the procedures that reduce them.", "es": "Cada trabajador expuesto a riesgos de caída fue capacitado para reconocerlos y en los procedimientos que los reducen.", "ref": "1926.503(a)(1)"},
+      {"en": "Prompt rescue of a worker who falls is planned, and the people and equipment for it are on site.", "es": "El rescate inmediato de un trabajador que cae está planificado, y el personal y el equipo para hacerlo están en la obra.", "ref": "1926.502(d)(20)"}
+    ]},
+    {"t": {"en": "Guardrail systems", "es": "Sistemas de barandales"}, "items": [
+      {"en": "Top rail is 42 inches, plus or minus 3 inches, above the walking or working level.", "es": "El riel superior está a 42 pulgadas, más o menos 3 pulgadas, sobre el nivel de paso o de trabajo.", "ref": "1926.502(b)(1)"},
+      {"en": "Midrails, screens or mesh are installed where there is no wall or parapet at least 21 inches high.", "es": "Hay riel intermedio, malla o pantalla donde no existe muro o pretil de por lo menos 21 pulgadas de alto.", "ref": "1926.502(b)(2)"},
+      {"en": "Guardrails are secure and undamaged, and built to withstand at least 200 pounds applied outward or downward at the top edge.", "es": "Los barandales están firmes y sin daños, y construidos para resistir por lo menos 200 libras aplicadas hacia afuera o hacia abajo en el borde superior.", "ref": "1926.502(b)(3)"}
+    ]},
+    {"t": {"en": "Holes and covers", "es": "Huecos y cubiertas"}, "items": [
+      {"en": "Covers in roadways and vehicle aisles hold at least twice the maximum axle load of the largest vehicle expected to cross.", "es": "Las cubiertas en caminos y pasillos vehiculares soportan por lo menos el doble de la carga máxima por eje del vehículo más grande que se espera que pase.", "ref": "1926.502(i)(1)"},
+      {"en": "All other covers hold at least twice the weight of workers, equipment and materials that may be on them at one time.", "es": "Todas las demás cubiertas soportan por lo menos el doble del peso de los trabajadores, equipo y materiales que puedan estar encima al mismo tiempo.", "ref": "1926.502(i)(2)"},
+      {"en": "Covers are secured so wind, equipment or workers cannot move them.", "es": "Las cubiertas están aseguradas para que el viento, el equipo o los trabajadores no las muevan.", "ref": "1926.502(i)(3)"},
+      {"en": "Covers are color coded or marked with the word HOLE or COVER.", "es": "Las cubiertas tienen código de color o están marcadas con la palabra HOLE (hueco) o COVER (cubierta).", "ref": "1926.502(i)(4)"}
+    ]},
+    {"t": {"en": "Personal fall arrest systems", "es": "Sistemas personales de detención de caídas"}, "items": [
+      {"en": "Harness, lanyard and connectors were inspected before use for wear, damage and deterioration. Defective parts are out of service.", "es": "El arnés, la eslinga y los conectores se inspeccionaron antes de usarse por desgaste, daño y deterioro. Las piezas defectuosas están fuera de servicio.", "ref": "1926.502(d)(21)"},
+      {"en": "Anchorage is independent of any anchorage supporting a platform and holds at least 5,000 pounds per worker attached, or is designed and supervised as the standard allows.", "es": "El anclaje es independiente de cualquier anclaje que sostenga una plataforma y soporta por lo menos 5,000 libras por trabajador conectado, o está diseñado y supervisado como lo permite la norma.", "ref": "1926.502(d)(15)"},
+      {"en": "System is rigged so the worker can neither free fall more than 6 feet nor contact any lower level.", "es": "El sistema está armado para que el trabajador no caiga libremente más de 6 pies ni golpee ningún nivel inferior.", "ref": "1926.502(d)(16)(iii)"},
+      {"en": "Harness attachment point is in the center of the back near shoulder level, or above the head.", "es": "El punto de conexión del arnés está en el centro de la espalda a la altura de los hombros, o arriba de la cabeza.", "ref": "1926.502(d)(17)"},
+      {"en": "Snaphooks are the locking type or compatible with what they connect to, and none are clipped to webbing, rope, each other or a horizontal lifeline unless designed for it.", "es": "Los ganchos son de seguro de cierre o compatibles con lo que conectan, y ninguno está enganchado a cinta, cuerda, a otro gancho o a una línea de vida horizontal sin estar diseñado para eso.", "ref": "1926.502(d)(5), (d)(6)"},
+      {"en": "No personal fall arrest system is tied off to a guardrail system.", "es": "Ningún sistema personal de detención de caídas está anclado a un sistema de barandales.", "ref": "1926.502(d)(23)"}
+    ]},
+    {"t": {"en": "Ladders and falling objects", "es": "Escaleras y objetos que caen"}, "items": [
+      {"en": "Portable ladders used to reach an upper landing extend at least 3 feet above it, or are secured at the top with a grab device.", "es": "Las escaleras portátiles usadas para subir a un nivel superior sobresalen por lo menos 3 pies arriba de él, o están aseguradas arriba con un agarradero.", "ref": "1926.1053(b)(1)"},
+      {"en": "Workers exposed to falling objects wear hard hats, and toeboards, screens, guardrails, a canopy or barricades are in place.", "es": "Los trabajadores expuestos a objetos que caen usan casco, y hay rodapiés, pantallas, barandales, una marquesina o barricadas.", "ref": "1926.501(c)"}
+    ]}
+  ]
+}
