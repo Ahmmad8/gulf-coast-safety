@@ -827,7 +827,7 @@ Date: 2026-12-03. Owner work order: "GCS Free Safety Checklist Lead Magnet". Ful
 
 Date: 2026-12-04. Owner, in chat: the library topics ladder safety, scaffold inspection, trench collapse, overhead power lines, solar DC hazards, HazCom and SDS, confined space entry, hearing conservation, respiratory fit and use, crane rigging, machine guarding, wind tower climbing and rescue, hand and power tools, and defensive driving "none of them got play cards", and "Please make it cinematic." These are the 14 topics whose posters failed D15. This replaces the D18 note that the `trench` poster would not be replaced, because the owner has now asked for it.
 
-**How they were made:** Grok image generation (`grok-imagine-image-2.0`) on the owner's connected account, because vidIQ had 6 credits left (not enough for 1 image) and Canva and Gemini were still unavailable. Each prompt names the control the D15 review found missing. Style: film still, anamorphic lens, golden hour rim light, teal shadows, dark upper third for the card title. 20 confirmed generations at $0.04 and 1 edit at $0.07, so $0.87 confirmed. A first batch call timed out and a background batch hung; those requests may also have been billed, at most about $0.84 more.
+**How they were made:** Grok image generation (`grok-imagine-image-2.0`) on the owner's connected account, because vidIQ had 6 credits left (not enough for 1 image) and Canva and Gemini were still unavailable. Each prompt names the control the D15 review found missing. Style: film still, anamorphic lens, golden hour rim light, teal shadows, dark upper third for the card title. 21 confirmed generations at $0.04 and 1 edit at $0.07, so $0.91 confirmed. A first batch call timed out and a background batch hung; those requests may also have been billed, at most about $0.84 more.
 
 **Review (same D15 rule: open at full size, check the control against the CFR section, note what no picture can prove):**
 
@@ -851,7 +851,8 @@ Date: 2026-12-04. Owner, in chat: the library topics ladder safety, scaffold ins
 | tower | Pass | Climber on a fixed ladder connected to a ladder safety system on a front harness attachment, hard hat. Rail versus cable type is not clear. | 1910.28(b)(9), 1910.29(i) |
 | tools, first to third tries | Fail | Blade cutting over the sawhorse, board not clamped, lower guard hidden. | 1926.304(d), 1910.243(a)(1) |
 | tools, fourth | Pass | Pre-use inspection of an unplugged drill and its cord, circular saw at rest with the guard closed, GFCI box on the bench. Cord condition cannot be verified. | 1926.300(a), 1926.404(b)(1) |
-| driving | Pass | Shoulder belt across the driver, both hands on the wheel, no phone. | 49 CFR 392.16 |
+| driving, first try | Fail (found by the owner) | Truck in the left lane of a 2 lane road, the wrong side for U.S. traffic. | Image defect |
+| driving, second | Pass | Truck in the right hand lane (yellow center line on its left, white edge line on its right), driver on the left, shoulder belt on, both hands on the wheel, no phone. | 49 CFR 392.16 |
 
 **Result:** all 26 topic posters now pass. `art_review` is `pass` for the 14 in `catalog.json`, and they are added to the `ART_OK` fallback list in `index.html`. The old failed images were replaced at the same paths. The industry posters and banners that failed D15 are unchanged.
 
