@@ -1,5 +1,5 @@
 -- Employee Safety Briefing Completion Portal (gcsafetygroup.com/complete).
--- One universal QR code for every video. The company access code decides which company a record
+-- One QR per safety category (/complete?briefing=FALL001). The company access code decides which company a record
 -- belongs to. Records are written only by the portal server function (service role). GCSG admins
 -- (profiles.is_admin) see every record; a company's safety admins see only their own company's.
 -- A record shows a submitted completion and knowledge check. It does not prove the full video was
@@ -78,7 +78,7 @@ end $$;
 create trigger portal_versions_guard before update on public.portal_briefing_versions
   for each row execute function public.portal_versions_guard();
 
--- Which videos each company bought. An employee can only submit for a briefing their company has.
+
 -- Videos in each category. Employees may say which they watched; that is self reported, never proof.
 create table public.portal_category_videos (
   id uuid primary key default gen_random_uuid(),
@@ -89,6 +89,7 @@ create table public.portal_category_videos (
   unique (briefing_id, title)
 );
 
+-- Which categories each company bought. An employee can only submit for a category their company has.
 create table public.portal_company_briefings (
   company_id uuid not null references public.portal_companies(id) on delete cascade,
   briefing_id text not null references public.portal_briefings(id),
