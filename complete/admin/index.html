@@ -88,7 +88,7 @@ function signIn(step='email',em=''){
 }
 
 function tabs(which){
-  app.innerHTML=`<div class="tabs"><button data-v="records">Records</button><button data-v="quizzes">Briefings and quizzes</button><button data-v="companies">Companies</button></div><div id="tab"></div>`;
+  app.innerHTML=`<div class="tabs"><button data-v="records">Records</button><button data-v="quizzes">Briefings and knowledge checks</button><button data-v="companies">Companies</button></div><div id="tab"></div>`;
   app.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.v===which);b.onclick=()=>tabs(b.dataset.v)});
   ({records:filters,quizzes:quizzes,companies:companyAdmin})[which](document.getElementById('tab'));
 }
@@ -100,7 +100,7 @@ async function quizzes(el){
   el.innerHTML=`<div class="panel"><h3 style="margin-top:0">Briefings</h3><div class="scroll"><table><thead><tr><th>ID (QR)</th><th>Title</th><th>Category</th><th>Versions</th><th></th></tr></thead><tbody>${b.data.map(x=>{
       const vs=v.data.filter(y=>y.briefing_id===x.id);
       return `<tr><td><b>${esc(x.id)}</b><br><span class="mut">/complete?briefing=${esc(x.id)}</span></td><td>${esc(x.title)}</td><td>${esc(x.category)}</td><td>${vs.map(y=>`v${y.version} <span class="pill ${y.status==='published'?'c':'a'}">${y.status}</span>${y.status==='draft'?` <button class="btn ghost" style="min-height:30px;padding:0 8px" data-pub="${esc(x.id)}|${y.version}">Publish</button>`:''}`).join('<br>')||'<span class="mut">none</span>'}</td>
-        <td><button class="btn ghost" style="min-height:34px" data-new="${esc(x.id)}">New quiz version</button></td></tr>`}).join('')}</tbody></table></div></div>
+        <td><button class="btn ghost" style="min-height:34px" data-new="${esc(x.id)}">New knowledge check version</button></td></tr>`}).join('')}</tbody></table></div></div>
     <div class="panel"><h3 style="margin-top:0">Add a briefing</h3><div class="row"><div><label>Briefing ID</label><input id="nb_id" placeholder="FALL001"></div><div><label>Video title</label><input id="nb_t"></div><div><label>Spanish title</label><input id="nb_te"></div><div><label>Safety category</label><input id="nb_c"></div></div>
       <p class="mut">ID format: category letters plus 3 digits, for example FALL001 or TRENCH001. IDs are permanent and printed in the video's QR.</p><p class="err" id="nb_e"></p><button class="btn" id="nb_go">Add briefing</button></div><div id="qform"></div>`;
   el.querySelector('#nb_go').onclick=async()=>{
@@ -112,7 +112,7 @@ async function quizzes(el){
   };
   el.querySelectorAll('[data-pub]').forEach(btn=>btn.onclick=async()=>{
     const [id,ver]=btn.dataset.pub.split('|');
-    if(!confirmBox(btn,`Publish ${id} v${ver}? Employees will get this quiz from now on.`)) return;
+    if(!confirmBox(btn,`Publish ${id} v${ver}? Employees will get this knowledge check from now on.`)) return;
     let r=await sb.from('portal_briefing_versions').update({status:'retired'}).eq('briefing_id',id).eq('status','published');
     if(!r.error) r=await sb.from('portal_briefing_versions').update({status:'published',published_by:email}).eq('briefing_id',id).eq('version',+ver);
     if(r.error) return btn.insertAdjacentHTML('afterend',`<span class="err"> ${esc(r.error.message)}</span>`);
@@ -126,7 +126,7 @@ function confirmBox(btn,msg){ if(btn.dataset.sure) return true; btn.dataset.sure
 function quizForm(el,id,versions){
   const last=versions[0], next=(last?last.version:0)+1, src=last?last.questions:Array.from({length:5},()=>({q:'',q_es:'',choices:['','',''],choices_es:['','',''],answer:0}));
   const f=el.querySelector('#qform');
-  f.innerHTML=`<div class="panel"><h3 style="margin-top:0">${esc(id)} quiz version ${next} (saved as a draft)</h3>
+  f.innerHTML=`<div class="panel"><h3 style="margin-top:0">${esc(id)} knowledge check version ${next} (saved as a draft)</h3>
     <label>Approved final script or transcript</label><textarea id="qs">${esc(last?last.script:'')}</textarea>
     ${src.map((q,i)=>`<div class="qe"><label>Question ${i+1}</label><input type="text" id="q${i}" value="${esc(q.q)}"><input type="text" id="qes${i}" placeholder="Spanish (optional)" value="${esc(q.q_es||'')}">
       ${[0,1,2].map(k=>`<div class="ch"><input type="radio" name="a${i}" value="${k}" ${q.answer===k?'checked':''} aria-label="Correct answer"><input type="text" id="c${i}_${k}" placeholder="Choice ${'ABC'[k]}" value="${esc(q.choices[k])}"><input type="text" id="ces${i}_${k}" placeholder="Spanish" value="${esc((q.choices_es||[])[k]||'')}"></div>`).join('')}

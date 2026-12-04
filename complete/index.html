@@ -25,10 +25,23 @@ input[type=text],select{width:100%;min-height:48px;border-radius:12px;border:1px
 input:focus,select:focus{outline:2px solid var(--cyan);outline-offset:1px}
 .btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:50px;margin-top:18px;border-radius:12px;border:1px solid #5aa8ff;background:linear-gradient(180deg,#4a9fff,#1d6ee6);color:#fff;font:700 16px Inter,system-ui,sans-serif;cursor:pointer}
 .btn[disabled]{opacity:.6;cursor:wait}.btn.ghost{background:transparent;border-color:var(--line);color:var(--mut);font-weight:600}
-.q{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.q.wrong{border-color:var(--bad)}.q.right{border-color:#1f6b52}
-.q p{margin:0 0 8px;font-weight:600}.q .flag{color:var(--bad);font-size:13px;font-weight:600;margin:6px 0 0}
-.opt{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 8px;border-radius:10px;cursor:pointer}.opt:hover{background:#ffffff08}
-.opt input{width:20px;height:20px;accent-color:var(--cyan)}
+.q{border:1px solid var(--line);border-radius:16px;padding:14px 12px 10px;margin:12px 0;background:linear-gradient(180deg,#0d1118,#0a0d12)}.q.wrong{border-color:var(--bad)}.q.right{border-color:#1f6b52}
+.q p{margin:0 0 10px;font-weight:600;line-height:1.4}.q p .n{color:var(--gold);font-weight:800;margin-right:6px}.q .flag{color:var(--bad);font-size:13px;font-weight:600;margin:6px 0 0}
+.opt{display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 10px;margin:6px 0;border-radius:12px;border:1px solid #1f2731;background:#0b0f15;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#3b4a5c}.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .l{flex:0 0 32px;height:32px;border-radius:99px;display:grid;place-items:center;font-weight:800;font-size:14px;color:#cfd8e3;background:linear-gradient(180deg,#2a3340,#151a22);border:1px solid #3a4656}
+.opt:has(input:checked){border-color:var(--cyan);background:#07161d;box-shadow:0 0 0 1px #22e1ff55 inset}
+.opt:has(input:checked) .l{background:linear-gradient(180deg,#4a9fff,#1d6ee6);border-color:#5aa8ff;color:#fff}
+.opt:has(input:focus-visible){outline:2px solid var(--cyan);outline-offset:2px}
+.done{text-align:center;padding:6px 0 2px}
+.check{width:96px;height:96px;margin:6px auto 12px;display:block}
+.check circle{fill:none;stroke:url(#cg);stroke-width:4;stroke-dasharray:283;stroke-dashoffset:283;animation:dash .7s ease-out forwards}
+.check path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:dash .4s .6s ease-out forwards}
+.check .glow{fill:#22e1ff;opacity:0;animation:glow .9s .5s ease-out forwards}
+@keyframes dash{to{stroke-dashoffset:0}}@keyframes glow{0%{opacity:0;transform:scale(.6)}40%{opacity:.25}100%{opacity:.08;transform:scale(1)}}
+.check .glow{transform-origin:50px 50px}
+.done h2{margin:0 0 6px;font-size:22px}.done .sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+@media (prefers-reduced-motion:reduce){.check circle,.check path{animation:none;stroke-dashoffset:0}.check .glow{animation:none;opacity:.08}}
 .ack{display:flex;gap:10px;align-items:flex-start;border:1px solid #1d4b5c;background:#07161dcc;border-radius:14px;padding:12px;font-size:15px}.ack input{width:22px;height:22px;margin-top:2px;accent-color:var(--cyan)}
 .err{color:var(--bad);font-size:14px;margin:10px 0 0}
 .info{border:1px solid #1d4b5c;background:#07161dcc;border-radius:14px;padding:12px;margin:12px 0}
@@ -68,17 +81,17 @@ const T = {
     hold1:'The online completion form is being set up.',hold2:"Please follow your company's sign in process for this briefing and tell your supervisor or safety administrator that you finished it.",help:'Questions about this portal? Email',
     s1:'Step 1: Your company',company:'Company name',code:'Company access code',codeHelp:'Your supervisor or safety administrator has this code.',next:'Continue',
     s2:'Step 2: Your information',confirmCo:'You are submitting for',notMe:'Not your company? Go back',name:'Your full name',empId:'Employee ID',empIdOpt:'Employee ID (if you have one)',briefing:'Safety briefing you watched',pick:'Choose the briefing',
-    s3:'Step 3: Knowledge check',check:'Check my answers',wrongN:n=>`${n} answer${n>1?'s are':' is'} not right yet. Review the ones marked in red and try again.`,tryAgain:'Not correct. Try again.',allRight:'All answers correct.',
+    s3:'Step 3: Knowledge Check',check:'Check my answers',wrongN:n=>`${n} answer${n>1?'s are':' is'} not right yet. Review the ones marked in red and try again.`,tryAgain:'Not correct. Try again.',allRight:'All answers correct.',
     s4:'Step 4: Acknowledgment',ackText:'I confirm that I completed this safety briefing and answered the knowledge check myself. I understand this is a record of completion and acknowledgment, not an OSHA certification.',submit:'Submit my completion',
-    s5:'Submitted',done:'Your safety briefing completion has been successfully submitted.',ref:'Reference',emp:'Employee',co:'Company',br:'Briefing',score:'Knowledge check',time:'Submitted',another:'Submit another briefing',
+    s5:'Thank you.',thanks:'We received your safety training submission.',done:'Your safety briefing completion has been successfully submitted.',ref:'Reference',emp:'Employee',co:'Company',br:'Briefing',score:'Knowledge Check',time:'Submitted',another:'Submit another briefing',
     req:'Fill in every field.',answerAll:'Answer every question.',ackReq:'Check the box to confirm.',net:'Could not reach the portal. Check your signal and try again.',of:'of'},
   ES: {title:'Portal de Finalización de Charlas de Seguridad',fine:'Este portal registra la finalización y el reconocimiento de una charla de seguridad. No prueba que se vio todo el video, no es una certificación de OSHA y no reemplaza la capacitación formal requerida.',
     hold1:'El formulario en línea se está preparando.',hold2:'Siga el proceso de registro de su compañía para esta charla y avise a su supervisor o administrador de seguridad que la terminó.',help:'¿Preguntas sobre este portal? Escriba a',
     s1:'Paso 1: Su compañía',company:'Nombre de la compañía',code:'Código de acceso de la compañía',codeHelp:'Su supervisor o administrador de seguridad tiene este código.',next:'Continuar',
     s2:'Paso 2: Sus datos',confirmCo:'Está enviando para',notMe:'¿No es su compañía? Regresar',name:'Su nombre completo',empId:'Número de empleado',empIdOpt:'Número de empleado (si tiene uno)',briefing:'Charla de seguridad que vio',pick:'Elija la charla',
-    s3:'Paso 3: Evaluación',check:'Revisar mis respuestas',wrongN:n=>`${n} respuesta${n>1?'s no están':' no está'} correcta${n>1?'s':''} todavía. Revise las marcadas en rojo e intente de nuevo.`,tryAgain:'Incorrecto. Intente de nuevo.',allRight:'Todas las respuestas son correctas.',
+    s3:'Paso 3: Verificación de Conocimientos',check:'Revisar mis respuestas',wrongN:n=>`${n} respuesta${n>1?'s no están':' no está'} correcta${n>1?'s':''} todavía. Revise las marcadas en rojo e intente de nuevo.`,tryAgain:'Incorrecto. Intente de nuevo.',allRight:'Todas las respuestas son correctas.',
     s4:'Paso 4: Reconocimiento',ackText:'Confirmo que completé esta charla de seguridad y respondí la evaluación yo mismo. Entiendo que esto es un registro de finalización y reconocimiento, no una certificación de OSHA.',submit:'Enviar mi finalización',
-    s5:'Enviado',done:'Su finalización de la charla de seguridad se envió correctamente.',ref:'Referencia',emp:'Empleado',co:'Compañía',br:'Charla',score:'Evaluación',time:'Enviado',another:'Enviar otra charla',
+    s5:'Gracias.',thanks:'Recibimos su registro de capacitación de seguridad.',done:'Su finalización de la charla de seguridad se envió correctamente.',ref:'Referencia',emp:'Empleado',co:'Compañía',br:'Charla',score:'Verificación',time:'Enviado',another:'Enviar otra charla',
     req:'Complete todos los campos.',answerAll:'Responda todas las preguntas.',ackReq:'Marque la casilla para confirmar.',net:'No se pudo conectar con el portal. Revise su señal e intente de nuevo.',of:'de'}
 };
 let lang = (navigator.language||'').toLowerCase().startsWith('es') ? 'ES' : 'EN';
@@ -142,7 +155,7 @@ function render(){
     v.innerHTML=`<h2>${t('s3')}</h2><p class="mut">${esc(bt(S.briefing))}</p>`+qs.map((q,i)=>{
       const cls=S.checked?(S.wrong.includes(i+1)?'wrong':'right'):'';
       const ch=(lang==='ES'&&q.choices_es)?q.choices_es:q.choices;
-      return `<fieldset class="q ${cls}" style="margin-inline:0"><p>${i+1}. ${esc(lang==='ES'&&q.q_es?q.q_es:q.q)}</p>${ch.map((c,k)=>`<label class="opt"><input type="radio" name="q${i}" value="${k}" ${S.answers[i]===k?'checked':''}> ${esc(c)}</label>`).join('')}
+      return `<fieldset class="q ${cls}" style="margin-inline:0"><p><span class="n">${i+1}</span>${esc(lang==='ES'&&q.q_es?q.q_es:q.q)}</p>${ch.map((c,k)=>`<label class="opt"><input type="radio" name="q${i}" value="${k}" ${S.answers[i]===k?'checked':''}><span class="l">${'ABC'[k]}</span><span>${esc(c)}</span></label>`).join('')}
         ${cls==='wrong'?`<p class="flag">${t('tryAgain')}</p>`:''}</fieldset>`;
     }).join('')+`<p class="err" id="err"></p><button class="btn" id="go">${t('check')}</button>`;
     if(S.checked&&S.wrong.length) err(t('wrongN')(S.wrong.length));
@@ -167,7 +180,8 @@ function render(){
     };
   } else {
     const r=S.result, n=S.briefing.questions.length;
-    v.innerHTML=`<h2 class="ok">✓ ${t('s5')}</h2><div class="info"><b>${t('done')}</b></div>
+    v.innerHTML=`<div class="done" role="status"><svg class="check" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22e1ff"/><stop offset=".6" stop-color="#2f8cff"/><stop offset="1" stop-color="#d9b25a"/></linearGradient></defs><circle class="glow" cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="45"/><path d="M30 52 L45 66 L71 37"/></svg>
+      <h2>${t('s5')}</h2><p style="margin:0 0 6px;font-weight:600">${t('thanks')}</p><p class="sub">${t('done')}</p></div>
       <div class="sum"><div><span>${t('ref')}</span><b>${esc(r.ref)}</b></div><div><span>${t('emp')}</span><b>${esc(S.name)}</b></div><div><span>${t('co')}</span><b>${esc(r.company)}</b></div>
       <div><span>${t('br')}</span><b>${esc(bt(S.briefing))}</b></div><div><span>${t('score')}</span><b>${n} ${t('of')} ${n}</b></div><div><span>${t('time')}</span><b>${esc(new Date(r.submittedAt).toLocaleString(lang==='ES'?'es-US':'en-US'))}</b></div></div>
       <button class="btn ghost" id="again">${t('another')}</button>`;
