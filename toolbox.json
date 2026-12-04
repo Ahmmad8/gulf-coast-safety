@@ -1,6 +1,34 @@
 {
  "_note": "Coffee & Toolbox talks. Every fact comes from the linked source. Write in our own words, never copy an article. kind: today (incidents, citations, rules) or big (what big world topics mean for safety). tag_en/tag_es: Investigation, OSHA citation, Whistleblower, Backed by data, Open question, Idea. Newest first within each kind.",
  "talks": [
+ {
+  "id": "ohio-glass-plant-settlement",
+  "kind": "today",
+  "date": "2026-12-02",
+  "tag_en": "OSHA citation",
+  "tag_es": "Citación de OSHA",
+  "title_en": "Ohio auto glass plant settles for $399,999 after a finger amputation while changing a furnace heating element",
+  "title_es": "Planta de vidrio automotriz en Ohio paga $399,999 en un acuerdo después de la amputación de un dedo mientras cambiaban una resistencia de horno",
+  "what_en": "An employee at an automotive glass plant in Moraine, Ohio, suffered a left finger amputation while changing a heating element in a furnace. Safety violations were found at the plant in January 2026, and OSHA's investigation found hazards in machine guarding, electrical, permit-required confined spaces, lockout/tagout and respiratory protection. On Dec. 2 the Department of Labor announced a settlement: the employer pays $399,999 for 7 serious, 4 repeat and 2 other-than-serious citation items. It also agreed to an audit by an outside expert approved by OSHA within 4 months and every year after, semi-annual progress meetings with OSHA for 2 years, a full-time EHS manager plus 12 full-time EHS professionals, safety staff on site every shift with authority to stop work, an executive safety committee, and lockout/tagout training for employees.",
+  "what_es": "Un trabajador de una planta de vidrio automotriz en Moraine, Ohio, sufrió la amputación de un dedo de la mano izquierda mientras cambiaba una resistencia de un horno. Se encontraron violaciones en la planta en enero de 2026, y la investigación de OSHA encontró peligros de protección de máquinas, peligros eléctricos, espacios confinados que requieren permiso, bloqueo y etiquetado, y protección respiratoria. El 2 de diciembre el Departamento de Trabajo anunció un acuerdo: la empresa paga $399,999 por 7 citaciones graves, 4 repetidas y 2 que no son graves. También aceptó una auditoría de un experto externo aprobado por OSHA dentro de 4 meses y luego cada año, juntas de avance con OSHA cada seis meses por 2 años, un gerente de EHS de tiempo completo y 12 profesionales de EHS de tiempo completo, personal de seguridad en la planta en todos los turnos con autoridad para parar el trabajo, un comité ejecutivo de seguridad, y entrenamiento de bloqueo y etiquetado para los empleados.",
+  "why_en": "Changing a part inside a furnace is maintenance, and maintenance is where lockout/tagout matters most: the energy has to be off and locked before hands go in. Notice what the settlement asks for beyond the fine: safety people on every shift who can stop the job. Our read, not a finding: if a crew needs a settlement to get stop-work authority, it should have had it already.",
+  "why_es": "Cambiar una pieza dentro de un horno es mantenimiento, y en el mantenimiento es donde más importa el bloqueo y etiquetado: la energía tiene que estar apagada y bloqueada antes de meter las manos. Fíjense en lo que pide el acuerdo además de la multa: gente de seguridad en cada turno que pueda parar el trabajo. Nuestra opinión, no un hallazgo: si una cuadrilla necesita un acuerdo con OSHA para tener autoridad de parar el trabajo, ya debió tenerla desde antes.",
+  "std": "General industry standards for the hazard areas named: lockout/tagout 29 CFR 1910.147, machine guarding 1910.212, electrical 1910 Subpart S, permit-required confined spaces 1910.146, respiratory protection 1910.134",
+  "std_es": "Normas de industria general para las áreas de peligro mencionadas: bloqueo y etiquetado 29 CFR 1910.147, protección de máquinas 1910.212, electricidad 1910 Subparte S, espacios confinados que requieren permiso 1910.146, protección respiratoria 1910.134",
+  "qs_en": [
+   "Before anyone swaps a part on a heater, motor or machine today, who verifies every energy source is locked out and tested dead?",
+   "Does everyone on this crew know they can stop a job, and who they tell when they do?",
+   "Which equipment here has its own lockout procedure, and when did we last walk through it?"
+  ],
+  "qs_es": [
+   "Antes de que alguien cambie una pieza de un calentador, motor o máquina hoy, ¿quién verifica que cada fuente de energía esté bloqueada y probada sin energía?",
+   "¿Todos en esta cuadrilla saben que pueden parar un trabajo, y a quién le avisan cuando lo hacen?",
+   "¿Qué equipo de aquí tiene su propio procedimiento de bloqueo, y cuándo fue la última vez que lo repasamos?"
+  ],
+  "src": "OSHA news release, Dec. 2, 2026",
+  "src_es": "Comunicado de prensa de OSHA, 2 de diciembre de 2026",
+  "url": "https://www.osha.gov/news/newsreleases/chicago/20261202"
+ },
   {
    "id": "brooklyn-collapse-sweep",
    "kind": "today",
