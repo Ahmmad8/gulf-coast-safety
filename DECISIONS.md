@@ -880,8 +880,8 @@ The customer downloads the video and runs it inside its own training operation. 
 
 **Where each record goes. Every completed submission is:**
 
-- Delivered to the buying company's designated safety administrator by an agreed method (email or secure download).
-- Available in a format the company can import into its own recordkeeping system.
+- Delivered to the purchaser: the person at the company who bought the video or package. Everything goes to that person, by email or secure download. GCSG does not deal with or track the company's safety administrator; the purchaser forwards records to whoever they choose (owner correction, 2026-12-04).
+- In a format the purchaser can import into the company's own recordkeeping system.
 - Retained by GCSG as an independent submission record for verification, customer support and dispute resolution.
 
 **The balance the owner will not compromise on:**
@@ -905,7 +905,7 @@ GCSG's retained records need security, a written retention policy, access contro
 
 **Open owner decisions before the completion portal is built:**
 
-1. Record delivery method: email per submission, a daily or weekly digest, or a secure download link, or a choice per customer.
+1. How records reach the purchaser: email per submission, a daily or weekly digest, or a secure download link.
 2. Import format: CSV is the default proposal; name any system a buyer has asked for.
 3. How an employee's company is matched: a company code printed in the package documentation, or the employee picks from a list. A free text company name will not match reliably.
 4. Retention period for GCSG's copy and what happens when a customer asks for deletion.

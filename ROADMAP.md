@@ -56,7 +56,7 @@ Monthly plans stay closed until the library and customer experience are ready an
 | # | Item | Status | Owner approval |
 |---|---|---|---|
 | 3.1 | Deactivate the 3 live Stripe plan links ($299, $499, $799) | Done 2026-12-02: deactivated by Claude on the owner's instruction, verified through the Stripe API | n/a |
-| 3.2 | ~~Training records dashboard~~ replaced by D22: lightweight completion portal behind the one permanent QR code, records delivered to the customer's safety administrator in an importable format, GCSG keeps its own audited copy. No customer LMS or dashboard | Not started. Needs the 5 open decisions in D22 | Yes |
+| 3.2 | ~~Training records dashboard~~ replaced by D22: lightweight completion portal behind the one permanent QR code, records delivered to the purchaser in an importable format, GCSG keeps its own audited copy. No customer LMS or dashboard | Not started. Needs the 5 open decisions in D22 | Yes |
 | 3.3 | Decide how plans will be sold when they reopen: reactivate the Payment Links, or sell through `create-checkout` (which checks the server secret `PLANS_LIVE`) so no payment URL sits in the page source | Not started | Yes, payment |
 | 3.4 | Reopen plans: flip `PLANS_LIVE` and reactivate or replace the Stripe plans, only once a subscriber can watch the library | Off | Yes, payment |
 
