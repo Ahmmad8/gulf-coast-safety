@@ -41,7 +41,7 @@ export function createCheckoutHandler(d: CheckoutDeps) {
   return async (req: Request): Promise<Response> => {
     if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
     if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
-    if (!d.sessions) return json({ error: "Checkout is not set up yet. Please email stacy@gcsafetygroup.com." }, 503);
+    if (!d.sessions) return json({ error: "Checkout is not set up yet. Please email records@gcsafetygroup.com." }, 503);
 
     const token = (req.headers.get("Authorization") ?? "").replace("Bearer ", "");
     let user;
