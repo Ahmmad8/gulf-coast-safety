@@ -822,3 +822,37 @@ Date: 2026-12-03. Owner work order: "GCS Free Safety Checklist Lead Magnet". Ful
 **Not changed:** prices, plan labels, Stripe, `PLANS_LIVE`, `MARKET_LIVE`, Supabase, both older Jotform forms, Coffee & Toolbox.
 
 **Still proposals:** the editorial connections (`docs/EDITORIAL-CONNECTIONS.md`) and the roadmap stages A to G with their pricing (`docs/PRODUCT-ROADMAP.md`). Building any of them, or any price change, is its own work order.
+
+## D21. Cinematic posters for the 14 library topics that had none
+
+Date: 2026-12-04. Owner, in chat: the library topics ladder safety, scaffold inspection, trench collapse, overhead power lines, solar DC hazards, HazCom and SDS, confined space entry, hearing conservation, respiratory fit and use, crane rigging, machine guarding, wind tower climbing and rescue, hand and power tools, and defensive driving "none of them got play cards", and "Please make it cinematic." These are the 14 topics whose posters failed D15. This replaces the D18 note that the `trench` poster would not be replaced, because the owner has now asked for it.
+
+**How they were made:** Grok image generation (`grok-imagine-image-2.0`) on the owner's connected account, because vidIQ had 6 credits left (not enough for 1 image) and Canva and Gemini were still unavailable. Each prompt names the control the D15 review found missing. Style: film still, anamorphic lens, golden hour rim light, teal shadows, dark upper third for the card title. 20 confirmed generations at $0.04 and 1 edit at $0.07, so $0.87 confirmed. A first batch call timed out and a background batch hung; those requests may also have been billed, at most about $0.84 more.
+
+**Review (same D15 rule: open at full size, check the control against the CFR section, note what no picture can prove):**
+
+| Image | Result | Checked | Standard |
+|---|---|---|---|
+| ladder | Pass | Steep pitch near 4 to 1, rails past the eave, climber faces the ladder with 3 points of contact, hands free. Tie off at the top not visible. | 1926.1053(b)(1), (b)(5)(i) |
+| scaffold, first try | Fail | Legs stood on stacked blocks. | 1926.451(c)(2)(ii) |
+| scaffold, edit | Pass | Base plates on a continuous mud sill, full planking, top rails and midrails, internal stair access, inspector at the base before the shift. Toeboards not clearly visible at every level. | 1926.451(b), (c)(2), (e), (f)(3) |
+| trench | Pass | Worker inside a trench box, ladder extends about 3 feet above the top, spoil piled well back, dry floor, supervisor back from the edge. | 1926.652(a)(1), 1926.651(c)(2), (j)(2) |
+| overhead, first try | Fail | Foreground wires appeared to pass over the boom truck. | 1926.1408 |
+| overhead, second | Pass | Boom stowed in its cradle, lines and towers far off to one side, spotters, flagged boundary. Distance cannot be measured from a picture. | 1926.1408(a), (b) |
+| dcsolar | Pass | Sleeves down, long cuff insulating style gloves with protectors, lock on the box, kneeling at a ground mount, nobody on panels. Glove class and arc rating cannot be verified. | 1910.335(a)(1), 1910.137 |
+| hazcom | Pass | Closed containers with GHS pictograms, goggles, nitrile gloves, dry floor, wall cabinet. Label text is not legible at poster size. | 1910.1200(f), (g)(8) |
+| confined | Pass | Entrant in hard hat and harness on a tripod retrieval line, attendant with a gas meter, blower and duct into the opening, barricades. Permit not shown. | 1910.146(d)(5), (k)(3), 1910.135 |
+| hearing | Pass | Earmuffs, glasses and hard hat beside a fully enclosed compressor, ear protection sign. No grinding or exposed moving parts. | 1910.95(i) |
+| respirator | Pass | Clean shaven, half mask with P100 cartridges, user seal check with palms over the cartridges. | 1910.134(g)(1)(i)(A), App. B-1 |
+| crane, first try | Fail | Workers appeared to stand under the suspended beam. | 1926.1425(b) |
+| crane, second | Fail | A rope ran from the sling to the signal person. | 1926.1425, 1926.1419 |
+| crane, third | Pass | Level beam on a balanced 2 leg sling, a tag line from each end to a worker off to the side, ground under the load empty, signal person holds no rope. | 1926.1425(b), 1926.1419 |
+| guarding | Pass | Clear chuck shield closed, hands on the carriage handwheel, glasses, no gloves near rotating parts, gears enclosed. | 1910.212(a)(1) |
+| tower | Pass | Climber on a fixed ladder connected to a ladder safety system on a front harness attachment, hard hat. Rail versus cable type is not clear. | 1910.28(b)(9), 1910.29(i) |
+| tools, first to third tries | Fail | Blade cutting over the sawhorse, board not clamped, lower guard hidden. | 1926.304(d), 1910.243(a)(1) |
+| tools, fourth | Pass | Pre-use inspection of an unplugged drill and its cord, circular saw at rest with the guard closed, GFCI box on the bench. Cord condition cannot be verified. | 1926.300(a), 1926.404(b)(1) |
+| driving | Pass | Shoulder belt across the driver, both hands on the wheel, no phone. | 49 CFR 392.16 |
+
+**Result:** all 26 topic posters now pass. `art_review` is `pass` for the 14 in `catalog.json`, and they are added to the `ART_OK` fallback list in `index.html`. The old failed images were replaced at the same paths. The industry posters and banners that failed D15 are unchanged.
+
+**Not changed:** prices, `PLANS_LIVE`, `MARKET_LIVE`, labels ("In production" stays on every topic), Stripe, Supabase.
