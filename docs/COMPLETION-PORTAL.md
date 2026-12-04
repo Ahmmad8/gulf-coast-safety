@@ -1,7 +1,11 @@
 # Employee Safety Briefing Completion Portal
 
-One portal at https://gcsafetygroup.com/complete. Each finalized video has its own permanent QR that opens
-`/complete?briefing=<ID>` (for example FALL001). Plain `/complete` still works and lets the employee pick.
+One portal at https://gcsafetygroup.com/complete. The system is CATEGORY based: each safety category (Fall
+Protection, Electrical, Confined Space...) has one permanent QR, `/complete?briefing=<ID>` (for example FALL001),
+and one 5 question Knowledge Check, shared by every video in that category. The Knowledge Check is versioned when
+the category's training changes. Employees may tick which of the category's videos they watched; that is self
+reported and never treated as proof. Plain `/complete` still works and lets the employee pick a category.
+(Database tables keep the name `portal_briefings` for categories.)
 It is a supplemental completion and acknowledgment record. It does not prove the full video was watched, is
 not an OSHA certification and is not an LMS.
 
@@ -19,12 +23,15 @@ not an OSHA certification and is not an LMS.
 - Only the server writes records. Company A's admins cannot read Company B's rows. Access code hashes are not readable by any browser role.
 - Every completion is saved in GCSG's database (master record) before the company email is sent. A failed email is flagged on the record (`notify_error`).
 
-## Adding a new video (no code change)
-1. Admin page > Briefings and quizzes > Add a briefing (ID, title, category).
-2. New quiz version: paste the approved script, enter 5 questions with 3 choices, mark the answers. Saved as draft.
+## Adding a new category (no code change)
+1. Admin page > Categories and knowledge checks > Add a safety category (ID, name).
+2. New knowledge check version: paste the approved script(s), enter 5 questions with 3 choices, mark the answers. Saved as draft.
 3. Owner reviews, then Publish.
-4. Generate the QR for `https://gcsafetygroup.com/complete?briefing=<ID>`, test it, put it in the outro template.
-5. Companies > add the briefing for each buyer (or add the company, which shows its access code once).
+4. Generate the category QR for `https://gcsafetygroup.com/complete?briefing=<ID>` once, test it, use it in every outro for that category.
+5. Companies > add the category for each buyer (or add the company, which shows its access code once).
+
+## Adding another video to an existing category
+Admin page > Add video under that category. Same QR, same Knowledge Check; nothing else changes.
 
 ## Owner steps before go live (no cost beyond the approved Supabase Pro plan)
 1. Supabase Pro active on project GcSafety (free plan pauses after 7 idle days).

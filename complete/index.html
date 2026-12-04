@@ -31,7 +31,7 @@ input:focus,select:focus{outline:2px solid var(--cyan);outline-offset:1px}
 .opt:hover{border-color:#3b4a5c}.opt input{position:absolute;opacity:0;pointer-events:none}
 .opt .l{flex:0 0 32px;height:32px;border-radius:99px;display:grid;place-items:center;font-weight:800;font-size:14px;color:#cfd8e3;background:linear-gradient(180deg,#2a3340,#151a22);border:1px solid #3a4656}
 .opt:has(input:checked){border-color:var(--cyan);background:#07161d;box-shadow:0 0 0 1px #22e1ff55 inset}
-.opt:has(input:checked) .l{background:linear-gradient(180deg,#4a9fff,#1d6ee6);border-color:#5aa8ff;color:#fff}
+.opt .vid~.l{color:transparent}.opt:has(input:checked) .l{color:#fff;background:linear-gradient(180deg,#4a9fff,#1d6ee6);border-color:#5aa8ff;color:#fff}
 .opt:has(input:focus-visible){outline:2px solid var(--cyan);outline-offset:2px}
 .done{text-align:center;padding:6px 0 2px}
 .check{width:96px;height:96px;margin:6px auto 12px;display:block}
@@ -79,18 +79,18 @@ const T = {
   EN: {title:'Employee Safety Briefing Completion Portal',fine:'This portal records completion and acknowledgment of a safety briefing. It does not prove the full video was watched, is not an OSHA certification and does not replace required formal training.',
     hold1:'The online completion form is being set up.',hold2:"Please follow your company's sign in process for this briefing and tell your supervisor or safety administrator that you finished it.",help:'Questions about this portal? Email',
     s1:'Step 1: Your company',company:'Company name',code:'Company access code',codeHelp:'Your supervisor or safety administrator has this code.',next:'Continue',
-    s2:'Step 2: Your information',confirmCo:'You are submitting for',notMe:'Not your company? Go back',name:'Your full name',empId:'Employee ID',empIdOpt:'Employee ID (if you have one)',briefing:'Safety briefing you watched',pick:'Choose the briefing',
+    s2:'Step 2: Your information',confirmCo:'You are submitting for',notMe:'Not your company? Go back',name:'Your full name',empId:'Employee ID',empIdOpt:'Employee ID (if you have one)',briefing:'Safety category',pick:'Choose the safety category',vids:'Which video did you watch? (optional)',
     s3:'Step 3: Knowledge Check',check:'Check my answers',wrongN:n=>`${n} answer${n>1?'s are':' is'} not right yet. Review the ones marked in red and try again.`,tryAgain:'Not correct. Try again.',allRight:'All answers correct.',
     s4:'Step 4: Acknowledgment',ackText:'I confirm that I completed this safety briefing and answered the knowledge check myself. I understand this is a record of completion and acknowledgment, not an OSHA certification.',submit:'Submit my completion',
-    s5:'Thank you.',thanks:'We received your safety training submission.',done:'Your safety briefing completion has been successfully submitted.',ref:'Reference',emp:'Employee',co:'Company',br:'Briefing',score:'Knowledge Check',time:'Submitted',another:'Submit another briefing',
+    s5:'Thank you.',thanks:'We received your safety training submission.',done:'Your safety briefing completion has been successfully submitted.',ref:'Reference',emp:'Employee',co:'Company',br:'Category',score:'Knowledge Check',time:'Submitted',another:'Submit another briefing',
     req:'Fill in every field.',answerAll:'Answer every question.',ackReq:'Check the box to confirm.',net:'Could not reach the portal. Check your signal and try again.',of:'of'},
   ES: {title:'Portal de Finalización de Charlas de Seguridad',fine:'Este portal registra la finalización y el reconocimiento de una charla de seguridad. No prueba que se vio todo el video, no es una certificación de OSHA y no reemplaza la capacitación formal requerida.',
     hold1:'El formulario en línea se está preparando.',hold2:'Siga el proceso de registro de su compañía para esta charla y avise a su supervisor o administrador de seguridad que la terminó.',help:'¿Preguntas sobre este portal? Escriba a',
     s1:'Paso 1: Su compañía',company:'Nombre de la compañía',code:'Código de acceso de la compañía',codeHelp:'Su supervisor o administrador de seguridad tiene este código.',next:'Continuar',
-    s2:'Paso 2: Sus datos',confirmCo:'Está enviando para',notMe:'¿No es su compañía? Regresar',name:'Su nombre completo',empId:'Número de empleado',empIdOpt:'Número de empleado (si tiene uno)',briefing:'Charla de seguridad que vio',pick:'Elija la charla',
+    s2:'Paso 2: Sus datos',confirmCo:'Está enviando para',notMe:'¿No es su compañía? Regresar',name:'Su nombre completo',empId:'Número de empleado',empIdOpt:'Número de empleado (si tiene uno)',briefing:'Categoría de seguridad',pick:'Elija la categoría',vids:'¿Qué video vio? (opcional)',
     s3:'Paso 3: Verificación de Conocimientos',check:'Revisar mis respuestas',wrongN:n=>`${n} respuesta${n>1?'s no están':' no está'} correcta${n>1?'s':''} todavía. Revise las marcadas en rojo e intente de nuevo.`,tryAgain:'Incorrecto. Intente de nuevo.',allRight:'Todas las respuestas son correctas.',
     s4:'Paso 4: Reconocimiento',ackText:'Confirmo que completé esta charla de seguridad y respondí la evaluación yo mismo. Entiendo que esto es un registro de finalización y reconocimiento, no una certificación de OSHA.',submit:'Enviar mi finalización',
-    s5:'Gracias.',thanks:'Recibimos su registro de capacitación de seguridad.',done:'Su finalización de la charla de seguridad se envió correctamente.',ref:'Referencia',emp:'Empleado',co:'Compañía',br:'Charla',score:'Verificación',time:'Enviado',another:'Enviar otra charla',
+    s5:'Gracias.',thanks:'Recibimos su registro de capacitación de seguridad.',done:'Su finalización de la charla de seguridad se envió correctamente.',ref:'Referencia',emp:'Empleado',co:'Compañía',br:'Categoría',score:'Verificación',time:'Enviado',another:'Enviar otra charla',
     req:'Complete todos los campos.',answerAll:'Responda todas las preguntas.',ackReq:'Marque la casilla para confirmar.',net:'No se pudo conectar con el portal. Revise su señal e intente de nuevo.',of:'de'}
 };
 let lang = (navigator.language||'').toLowerCase().startsWith('es') ? 'ES' : 'EN';
@@ -141,10 +141,13 @@ function render(){
       <label for="nm">${t('name')}</label><input type="text" id="nm" autocomplete="name" value="${esc(S.name)}">
       <label for="eid">${S.company.requireEmployeeId?t('empId'):t('empIdOpt')}</label><input type="text" id="eid" value="${esc(S.empId)}">
       <label for="br">${t('briefing')}</label><select id="br" ${S.qrTitle?'disabled':''}><option value="">${t('pick')}</option>${S.briefings.map(b=>`<option value="${esc(b.id)}" ${S.briefing&&S.briefing.id===b.id?'selected':''}>${esc(bt(b))}</option>`).join('')}</select>
-      <p class="err" id="err"></p><button class="btn" id="go">${t('next')}</button>`;
+      <div id="vids"></div><p class="err" id="err"></p><button class="btn" id="go">${t('next')}</button>`;
+    const drawVids=()=>{const b=S.briefings.find(x=>x.id===$('#br').value);const vs=(b&&b.videos)||[];
+      $('#vids').innerHTML=vs.length?`<label>${t('vids')}</label>`+vs.map(x=>`<label class="opt"><input type="checkbox" class="vid" value="${esc(x.id)}" ${(S.videos||[]).includes(x.id)?'checked':''}><span class="l">✓</span><span>${esc(x.title)}</span></label>`).join(''):'';};
+    drawVids(); $('#br').onchange=drawVids;
     $('#back').onclick=e=>{e.preventDefault();Object.assign(S,{step:0,company:null,briefings:[],briefing:null});render();};
     $('#go').onclick=()=>{
-      S.name=$('#nm').value.trim(); S.empId=$('#eid').value.trim(); const id=$('#br').value;
+      S.name=$('#nm').value.trim(); S.empId=$('#eid').value.trim(); const id=$('#br').value; S.videos=[...document.querySelectorAll('.vid:checked')].map(x=>x.value);
       if(S.name.length<2||!id||(S.company.requireEmployeeId&&!S.empId)) return err(t('req'));
       if(!S.briefing||S.briefing.id!==id){S.briefing=S.briefings.find(b=>b.id===id);S.answers=[];S.wrong=[];S.checked=false;}
       S.step=2; render();
@@ -162,7 +165,7 @@ function render(){
       const a=qs.map((_,i)=>{const r=document.querySelector(`input[name=q${i}]:checked`);return r?Number(r.value):null});
       S.answers=a; if(a.some(x=>x===null)) return err(t('answerAll'));
       busy(e.target,true); err('');
-      try{ const j=await api({action:'check',code:S.code,briefing:S.briefing.id,name:S.name,employeeId:S.empId,answers:a,lang,companyTyped:S.companyTyped});
+      try{ const j=await api({action:'check',code:S.code,briefing:S.briefing.id,name:S.name,employeeId:S.empId,answers:a,lang,companyTyped:S.companyTyped,videos:S.videos||[]});
         S.checked=true; S.wrong=j.wrong; if(j.passed){S.step=3;} render(); window.scrollTo(0,0); }
       catch(x){ err(x.message); busy(e.target,false); }
     };
@@ -174,7 +177,7 @@ function render(){
     $('#go').onclick=async e=>{
       if(!$('#ack').checked) return err(t('ackReq'));
       busy(e.target,true); err('');
-      try{ S.result=await api({action:'submit',acknowledged:true,code:S.code,briefing:S.briefing.id,name:S.name,employeeId:S.empId,answers:S.answers,lang,companyTyped:S.companyTyped}); S.step=4; render(); window.scrollTo(0,0); }
+      try{ S.result=await api({action:'submit',acknowledged:true,code:S.code,briefing:S.briefing.id,name:S.name,employeeId:S.empId,answers:S.answers,lang,companyTyped:S.companyTyped,videos:S.videos||[]}); S.step=4; render(); window.scrollTo(0,0); }
       catch(x){ err(x.message); busy(e.target,false); }
     };
   } else {

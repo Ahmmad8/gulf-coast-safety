@@ -12,11 +12,14 @@
 
 export type Question = { q: string; q_es?: string; choices: string[]; choices_es?: string[]; answer: number };
 export type Company = { id: string; name: string; admin_emails: string[]; require_employee_id: boolean };
-export type Briefing = { id: string; title: string; title_es: string | null; category: string; version: number; questions: Question[] };
+export type Video = { id: string; title: string };
+export type Briefing = {
+  id: string; title: string; title_es: string | null; category: string; version: number; questions: Question[]; videos?: Video[];
+};
 export type PortalRecord = {
   ref: string; kind: "attempt" | "completion"; company_id: string; company_name: string; company_name_typed: string | null;
   briefing_id: string; briefing_title: string; briefing_version: number; employee_name: string; employee_id: string | null;
-  lang: "EN" | "ES"; answers: unknown; score: number; total: number; passed: boolean; acknowledged: boolean;
+  lang: "EN" | "ES"; videos: string[]; answers: unknown; score: number; total: number; passed: boolean; acknowledged: boolean;
   ack_text: string | null; submitted_at: string;
 };
 
@@ -141,7 +144,7 @@ export function createPortalHandler(d: PortalDeps) {
       return json({
         company: { name: company.name, requireEmployeeId: company.require_employee_id },
         briefings: briefings.map((b) => ({
-          id: b.id, title: b.title, title_es: b.title_es, category: b.category, version: b.version,
+          id: b.id, title: b.title, title_es: b.title_es, category: b.category, version: b.version, videos: b.videos ?? [],
           questions: b.questions.map((q) => ({ q: q.q, q_es: q.q_es ?? null, choices: q.choices, choices_es: q.choices_es ?? null })),
         })),
       });
@@ -155,6 +158,9 @@ export function createPortalHandler(d: PortalDeps) {
     const employeeId = clean(body.employeeId, 60);
     if (company.require_employee_id && !employeeId) return json({ error: "Your company requires your employee ID." }, 400);
     const lang = body.lang === "ES" ? "ES" : "EN";
+    // Optional, self reported: which of this category's videos the employee says they watched.
+    const picked = Array.isArray(body.videos) ? body.videos.filter((x): x is string => typeof x === "string") : [];
+    const videos = (briefing.videos ?? []).filter((v) => picked.includes(v.id)).map((v) => v.title);
     const answers = body.answers;
     if (!Array.isArray(answers) || answers.length !== briefing.questions.length) {
       return json({ error: "Answer every question." }, 400);
@@ -173,7 +179,7 @@ export function createPortalHandler(d: PortalDeps) {
     const base = {
       company_id: company.id, company_name: company.name, company_name_typed: clean(body.companyTyped, 160),
       briefing_id: briefing.id, briefing_title: briefing.title, briefing_version: briefing.version,
-      employee_name: name, employee_id: employeeId, lang: lang as "EN" | "ES", answers: detail, score, total,
+      employee_name: name, employee_id: employeeId, lang: lang as "EN" | "ES", videos, answers: detail, score, total,
       submitted_at: at.toISOString(),
     };
 
@@ -213,7 +219,8 @@ export function emailText(r: PortalRecord) {
     `Company: ${r.company_name}`,
     `Employee: ${r.employee_name}`,
     `Employee ID: ${r.employee_id ?? "not given"}`,
-    `Briefing: ${r.briefing_title} (${r.briefing_id}, version ${r.briefing_version})`,
+    `Safety category: ${r.briefing_title} (${r.briefing_id}, knowledge check version ${r.briefing_version})`,
+    `Video(s) the employee reported watching: ${r.videos.length ? r.videos.join("; ") : "not given"}`,
     `Knowledge check: ${r.score} of ${r.total} correct`,
     `Submitted: ${new Date(r.submitted_at).toLocaleString("en-US", { timeZone: "America/Chicago" })} Central`,
     `Reference: ${r.ref}`,

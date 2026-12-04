@@ -24,11 +24,13 @@ async function reset() {
   await sql`delete from portal_company_briefings`;
   await sql`delete from portal_company_codes`;
   await sql`delete from portal_companies`;
+  await sql`delete from portal_category_videos`;
   await sql`delete from portal_briefing_versions`;
   await sql`delete from portal_briefings`;
   await sql`insert into portal_briefings (id, title, category) values ('TRENCH001', 'Trench Collapse', 'Trenching'), ('FORK001', 'Forklift Tip Over', 'Forklifts'), ('FALL001', 'Fall Protection', 'Fall Protection')`;
   await sql`insert into portal_briefing_versions (briefing_id, version, questions, status) values
     ('TRENCH001', 1, ${sql.json(TRENCH)}, 'published'), ('FORK001', 1, ${sql.json(FORK)}, 'published'), ('FALL001', 1, ${sql.json(FORK)}, 'draft')`;
+  await sql`insert into portal_category_videos (briefing_id, title) values ('TRENCH001', 'Trench Video One'), ('TRENCH001', 'Trench Video Two'), ('FORK001', 'Forklift Video')`;
   [{ c: codeA }] = await sql`select portal_create_company('Alpha Builders LLC', array['Owner@Alpha.test','safety@alpha.test'], true, array['TRENCH001','FALL001']) as c`;
   [{ c: codeB }] = await sql`select portal_create_company('Bravo Roofing', array['boss@bravo.test'], false, array['TRENCH001','FORK001']) as c`;
 }
@@ -48,7 +50,7 @@ const store: PortalStore = {
     return n;
   },
   async addFailure(ip) { await sql`insert into portal_code_failures (ip_hash) values (${ip})`; },
-  async insertRecord(r) { await sql`insert into portal_records ${sql({ ...r, answers: sql.json(r.answers as never) } as never)}`; },
+  async insertRecord(r) { await sql`insert into portal_records ${sql({ ...r, answers: sql.json(r.answers as never), videos: sql.json(r.videos as never) } as never)}`; },
   async markNotified(ref, err) {
     await sql`update portal_records set notified_at = case when ${err}::text is null then now() end, notify_error = ${err} where ref = ${ref}`;
   },
@@ -226,4 +228,22 @@ Deno.test({ name: "P10 quiz engine rules: ids, 5 questions x 3 choices, one publ
   assertEquals(rows.map((r) => [r.employee_name, r.briefing_version]), [["Juan Perez", 1], ["Second Person", 2]]);
   const [v] = await sql`select published_at from portal_briefing_versions where briefing_id = 'TRENCH001' and version = 2`;
   assert(v.published_at);
+}});
+
+Deno.test({ name: "P11 category model: shared QR and Knowledge Check, optional self reported videos", ...opts, fn: async () => {
+  await reset();
+  const { call, sent } = make();
+  const v = await call({ action: "verify", code: codeB, briefing: "TRENCH001" });
+  const trench = v.body.briefings.find((b: { id: string }) => b.id === "TRENCH001");
+  assertEquals(trench.videos.map((x: { title: string }) => x.title), ["Trench Video One", "Trench Video Two"]);
+  const ids = trench.videos.map((x: { id: string }) => x.id);
+  const fork = v.body.briefings.find((b: { id: string }) => b.id === "FORK001").videos[0].id;
+  // two different videos, same category QR and same Knowledge Check; a video from another category is ignored
+  const a = await call(full(codeB, { name: "Ann", employeeId: "", videos: [ids[0], fork, "junk"] }));
+  const b = await call(full(codeB, { name: "Ben", employeeId: "", videos: [] }));
+  const rows = await sql`select employee_name, briefing_id, briefing_version, videos from portal_records where kind = 'completion' order by employee_name`;
+  assertEquals(rows.map((r) => [r.employee_name, r.briefing_id, r.briefing_version, r.videos]),
+    [["Ann", "TRENCH001", 1, ["Trench Video One"]], ["Ben", "TRENCH001", 1, []]]);
+  assert(a.status === 200 && b.status === 200);
+  assert(sent[0].text.includes("reported watching: Trench Video One") && sent[1].text.includes("reported watching: not given"));
 }});

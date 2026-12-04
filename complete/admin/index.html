@@ -88,25 +88,25 @@ function signIn(step='email',em=''){
 }
 
 function tabs(which){
-  app.innerHTML=`<div class="tabs"><button data-v="records">Records</button><button data-v="quizzes">Briefings and knowledge checks</button><button data-v="companies">Companies</button></div><div id="tab"></div>`;
+  app.innerHTML=`<div class="tabs"><button data-v="records">Records</button><button data-v="quizzes">Categories and knowledge checks</button><button data-v="companies">Companies</button></div><div id="tab"></div>`;
   app.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.v===which);b.onclick=()=>tabs(b.dataset.v)});
   ({records:filters,quizzes:quizzes,companies:companyAdmin})[which](document.getElementById('tab'));
 }
 
 // ---------- GCSG admin: briefings and quiz versions (5 questions, 3 choices, one correct) ----------
 async function quizzes(el){
-  const [b,v]=await Promise.all([sb.from('portal_briefings').select('*').order('id'),sb.from('portal_briefing_versions').select('*').order('version',{ascending:false})]);
+  const [b,v,cv]=await Promise.all([sb.from('portal_briefings').select('*').order('id'),sb.from('portal_briefing_versions').select('*').order('version',{ascending:false}),sb.from('portal_category_videos').select('*').order('title')]);
   if(b.error||v.error) return el.innerHTML=`<p class="err">${esc((b.error||v.error).message)}</p>`;
-  el.innerHTML=`<div class="panel"><h3 style="margin-top:0">Briefings</h3><div class="scroll"><table><thead><tr><th>ID (QR)</th><th>Title</th><th>Category</th><th>Versions</th><th></th></tr></thead><tbody>${b.data.map(x=>{
+  el.innerHTML=`<div class="panel"><h3 style="margin-top:0">Safety categories</h3><p class="mut">One QR and one Knowledge Check per category, shared by every video in it.</p><div class="scroll"><table><thead><tr><th>ID (QR)</th><th>Category</th><th>Videos</th><th>Knowledge Check versions</th><th></th></tr></thead><tbody>${b.data.map(x=>{
       const vs=v.data.filter(y=>y.briefing_id===x.id);
-      return `<tr><td><b>${esc(x.id)}</b><br><span class="mut">/complete?briefing=${esc(x.id)}</span></td><td>${esc(x.title)}</td><td>${esc(x.category)}</td><td>${vs.map(y=>`v${y.version} <span class="pill ${y.status==='published'?'c':'a'}">${y.status}</span>${y.status==='draft'?` <button class="btn ghost" style="min-height:30px;padding:0 8px" data-pub="${esc(x.id)}|${y.version}">Publish</button>`:''}`).join('<br>')||'<span class="mut">none</span>'}</td>
+      return `<tr><td><b>${esc(x.id)}</b><br><span class="mut">/complete?briefing=${esc(x.id)}</span></td><td>${esc(x.title)}</td><td>${((cv.data||[]).filter(y=>y.briefing_id===x.id).map(y=>esc(y.title)).join('<br>'))||'<span class="mut">none</span>'}<br><button class="btn ghost" style="min-height:30px;padding:0 8px;margin-top:4px" data-vid="${esc(x.id)}">Add video</button></td><td>${vs.map(y=>`v${y.version} <span class="pill ${y.status==='published'?'c':'a'}">${y.status}</span>${y.status==='draft'?` <button class="btn ghost" style="min-height:30px;padding:0 8px" data-pub="${esc(x.id)}|${y.version}">Publish</button>`:''}`).join('<br>')||'<span class="mut">none</span>'}</td>
         <td><button class="btn ghost" style="min-height:34px" data-new="${esc(x.id)}">New knowledge check version</button></td></tr>`}).join('')}</tbody></table></div></div>
-    <div class="panel"><h3 style="margin-top:0">Add a briefing</h3><div class="row"><div><label>Briefing ID</label><input id="nb_id" placeholder="FALL001"></div><div><label>Video title</label><input id="nb_t"></div><div><label>Spanish title</label><input id="nb_te"></div><div><label>Safety category</label><input id="nb_c"></div></div>
-      <p class="mut">ID format: category letters plus 3 digits, for example FALL001 or TRENCH001. IDs are permanent and printed in the video's QR.</p><p class="err" id="nb_e"></p><button class="btn" id="nb_go">Add briefing</button></div><div id="qform"></div>`;
+    <div class="panel"><h3 style="margin-top:0">Add a safety category</h3><div class="row"><div><label>Category ID</label><input id="nb_id" placeholder="FALL001"></div><div><label>Category name</label><input id="nb_t" placeholder="Fall Protection"></div><div><label>Spanish name</label><input id="nb_te"></div><div><label>Group (optional)</label><input id="nb_c"></div></div>
+      <p class="mut">ID format: category letters plus 3 digits, for example FALL001 or TRENCH001. IDs are permanent and printed in the video's QR.</p><p class="err" id="nb_e"></p><button class="btn" id="nb_go">Add category</button></div><div id="qform"></div>`;
   el.querySelector('#nb_go').onclick=async()=>{
     const id=el.querySelector('#nb_id').value.trim().toUpperCase(),e=el.querySelector('#nb_e');
     if(!/^[A-Z]{2,10}[0-9]{3}$/.test(id)) return e.textContent='Use letters then 3 digits, like FALL001.';
-    const {error}=await sb.from('portal_briefings').insert({id,title:el.querySelector('#nb_t').value.trim(),title_es:el.querySelector('#nb_te').value.trim()||null,category:el.querySelector('#nb_c').value.trim()});
+    const {error}=await sb.from('portal_briefings').insert({id,title:el.querySelector('#nb_t').value.trim(),title_es:el.querySelector('#nb_te').value.trim()||null,category:el.querySelector('#nb_c').value.trim()||el.querySelector('#nb_t').value.trim()});
     if(error) return e.textContent=/duplicate/.test(error.message)?'That ID already exists.':error.message;
     quizzes(el);
   };
@@ -117,6 +117,11 @@ async function quizzes(el){
     if(!r.error) r=await sb.from('portal_briefing_versions').update({status:'published',published_by:email}).eq('briefing_id',id).eq('version',+ver);
     if(r.error) return btn.insertAdjacentHTML('afterend',`<span class="err"> ${esc(r.error.message)}</span>`);
     quizzes(el);
+  });
+  el.querySelectorAll('[data-vid]').forEach(btn=>btn.onclick=()=>{
+    btn.outerHTML=`<span style="display:flex;gap:6px;margin-top:4px"><input id="nv_${esc(btn.dataset.vid)}" placeholder="Video title"><button class="btn" style="min-height:36px;padding:0 10px" id="nvb">Save</button></span>`;
+    const id=btn.dataset.vid; el.querySelector('#nvb').onclick=async()=>{const t=el.querySelector('#nv_'+id).value.trim();if(!t)return;
+      const {error}=await sb.from('portal_category_videos').insert({briefing_id:id,title:t});if(error){el.querySelector('#nvb').insertAdjacentHTML('afterend',`<span class="err"> ${esc(error.message)}</span>`);return}quizzes(el);};
   });
   el.querySelectorAll('[data-new]').forEach(btn=>btn.onclick=()=>quizForm(el,btn.dataset.new,v.data.filter(y=>y.briefing_id===btn.dataset.new)));
 }
@@ -169,7 +174,7 @@ function filters(el){
   el.innerHTML=`<div class="panel noprint"><div class="row">
       ${multi?`<div><label for="fc">Company</label><select id="fc"><option value="">All companies</option>${companies.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div>`:`<div><label>Company</label><b>${esc(companies[0]?companies[0].name:'None yet')}</b></div>`}
       <div><label for="fn">Employee name or ID</label><input id="fn"></div>
-      <div><label for="fb">Briefing</label><input id="fb"></div>
+      <div><label for="fb">Safety category</label><input id="fb"></div>
       <div><label for="f1">From</label><input id="f1" type="date"></div>
       <div><label for="f2">To</label><input id="f2" type="date"></div>
       <div><label for="fk">Show</label><select id="fk"><option value="completion">Completions</option><option value="">Completions and failed tries</option></select></div>
@@ -185,7 +190,7 @@ function filters(el){
 async function load(){
   const v=id=>(document.getElementById(id)||{}).value||'';
   const res=document.getElementById('res');res.innerHTML='<p class="mut">Loading…</p>';
-  let q=sb.from('portal_records').select('ref,kind,company_name,employee_name,employee_id,briefing_id,briefing_title,briefing_version,score,total,passed,acknowledged,ack_text,answers,submitted_at,lang').order('submitted_at',{ascending:false}).limit(2000);
+  let q=sb.from('portal_records').select('ref,kind,videos,company_name,employee_name,employee_id,briefing_id,briefing_title,briefing_version,score,total,passed,acknowledged,ack_text,answers,submitted_at,lang').order('submitted_at',{ascending:false}).limit(2000);
   if(v('fc'))q=q.eq('company_id',v('fc'));
   if(v('fk'))q=q.eq('kind',v('fk'));
   const n=v('fn').replace(/[%,()]/g,'').trim();if(n)q=q.or(`employee_name.ilike.%${n}%,employee_id.ilike.%${n}%`);
@@ -196,16 +201,16 @@ async function load(){
   if(error) return res.innerHTML=`<p class="err">${esc(error.message)}</p>`;
   rows=data;
   if(!rows.length) return res.innerHTML='<p class="mut">No records match.</p>';
-  res.innerHTML=`<p class="mut">${rows.length} record${rows.length>1?'s':''}${rows.length===2000?' (first 2,000; narrow the dates for more)':''}</p><table><thead><tr><th>Submitted (Central)</th>${companies.length>1?'<th>Company</th>':''}<th>Employee</th><th>ID</th><th>Briefing</th><th>Score</th><th>Status</th><th>Ref</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(when(r.submitted_at))}</td>${companies.length>1?`<td>${esc(r.company_name)}</td>`:''}<td>${esc(r.employee_name)}</td><td>${esc(r.employee_id||'')}</td>
-    <td>${esc(r.briefing_title)}<details><summary>Answers</summary>${r.answers.map(a=>`<div>${a.n}. ${esc(a.question)}<br><span class="${a.correct?'ok':'err'}">${esc(a.answer_given??'no answer')}</span></div>`).join('')}${r.ack_text?`<p class="mut">Acknowledged: ${esc(r.ack_text)}</p>`:''}</details></td>
+  res.innerHTML=`<p class="mut">${rows.length} record${rows.length>1?'s':''}${rows.length===2000?' (first 2,000; narrow the dates for more)':''}</p><table><thead><tr><th>Submitted (Central)</th>${companies.length>1?'<th>Company</th>':''}<th>Employee</th><th>ID</th><th>Category</th><th>Score</th><th>Status</th><th>Ref</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(when(r.submitted_at))}</td>${companies.length>1?`<td>${esc(r.company_name)}</td>`:''}<td>${esc(r.employee_name)}</td><td>${esc(r.employee_id||'')}</td>
+    <td>${esc(r.briefing_title)}${r.videos&&r.videos.length?`<br><span class="mut">Video (employee said): ${esc(r.videos.join('; '))}</span>`:''}<details><summary>Answers</summary>${r.answers.map(a=>`<div>${a.n}. ${esc(a.question)}<br><span class="${a.correct?'ok':'err'}">${esc(a.answer_given??'no answer')}</span></div>`).join('')}${r.ack_text?`<p class="mut">Acknowledged: ${esc(r.ack_text)}</p>`:''}</details></td>
     <td>${r.score}/${r.total}</td><td>${r.kind==='completion'?'<span class="pill c">Completed</span>':'<span class="pill a">Failed try</span>'}</td><td>${esc(r.ref)}</td></tr>`).join('')}</tbody></table>`;
 }
 
 function csv(){
   if(!rows.length) return;
-  const head=['submitted_at_central','company','employee_name','employee_id','briefing_title','briefing_id','briefing_version','record_type','score','total','acknowledged','acknowledgment_text','reference','answers'];
+  const head=['submitted_at_central','company','employee_name','employee_id','category','category_id','knowledge_check_version','videos_reported_by_employee','record_type','score','total','acknowledged','acknowledgment_text','reference','answers'];
   const cell=s=>{s=String(s??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
-  const lines=[head.join(',')].concat(rows.map(r=>[when(r.submitted_at),r.company_name,r.employee_name,r.employee_id,r.briefing_title,r.briefing_id,r.briefing_version,r.kind,r.score,r.total,r.acknowledged?'yes':'no',r.ack_text,r.ref,r.answers.map(a=>`${a.n}. ${a.question} = ${a.answer_given??''}`).join(' | ')].map(cell).join(',')));
+  const lines=[head.join(',')].concat(rows.map(r=>[when(r.submitted_at),r.company_name,r.employee_name,r.employee_id,r.briefing_title,r.briefing_id,r.briefing_version,(r.videos||[]).join('; '),r.kind,r.score,r.total,r.acknowledged?'yes':'no',r.ack_text,r.ref,r.answers.map(a=>`${a.n}. ${a.question} = ${a.answer_given??''}`).join(' | ')].map(cell).join(',')));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'}));
   a.download=`gcsg-completions-${new Date().toISOString().slice(0,10)}.csv`;a.click();
 }

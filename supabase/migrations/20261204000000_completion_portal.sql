@@ -20,8 +20,9 @@ create table public.portal_company_codes (
   code_hash text not null unique  -- sha256 hex of the normalized access code; the code itself is never stored
 );
 
--- One row per GCSG video. The id is printed in that video's QR: /complete?briefing=FALL001.
--- Format: category letters plus 3 digits (FALL001, CONF001, TRENCH001). Ids are permanent.
+-- One row per SAFETY CATEGORY (Fall Protection, Electrical, Confined Space...). Every video in a
+-- category shares the category's one QR (/complete?briefing=FALL001) and its one Knowledge Check.
+-- Id format: category letters plus 3 digits (FALL001, CONF001, TRENCH001). Ids are permanent.
 create table public.portal_briefings (
   id text primary key check (id ~ '^[A-Z]{2,10}[0-9]{3}$'),
   title text not null check (length(trim(title)) > 0),
@@ -78,6 +79,16 @@ create trigger portal_versions_guard before update on public.portal_briefing_ver
   for each row execute function public.portal_versions_guard();
 
 -- Which videos each company bought. An employee can only submit for a briefing their company has.
+-- Videos in each category. Employees may say which they watched; that is self reported, never proof.
+create table public.portal_category_videos (
+  id uuid primary key default gen_random_uuid(),
+  briefing_id text not null references public.portal_briefings(id),
+  title text not null check (length(trim(title)) > 0),
+  active boolean not null default true,
+  created_at timestamptz not null default now(),
+  unique (briefing_id, title)
+);
+
 create table public.portal_company_briefings (
   company_id uuid not null references public.portal_companies(id) on delete cascade,
   briefing_id text not null references public.portal_briefings(id),
@@ -86,9 +97,11 @@ create table public.portal_company_briefings (
 
 -- Server only: a company's briefings with their published quiz (answer key included; the server strips it).
 create function public.portal_company_quizzes(p_company uuid)
-  returns table (id text, title text, title_es text, category text, version int, questions jsonb)
+  returns table (id text, title text, title_es text, category text, version int, questions jsonb, videos jsonb)
   language sql stable security definer set search_path = public as $$
-  select b.id, b.title, b.title_es, b.category, v.version, v.questions
+  select b.id, b.title, b.title_es, b.category, v.version, v.questions,
+    coalesce((select jsonb_agg(jsonb_build_object('id', cv.id, 'title', cv.title) order by cv.title)
+              from portal_category_videos cv where cv.briefing_id = b.id and cv.active), '[]'::jsonb)
   from portal_company_briefings cb
   join portal_briefings b on b.id = cb.briefing_id
   join portal_briefing_versions v on v.briefing_id = b.id and v.status = 'published'
@@ -122,6 +135,7 @@ create table public.portal_records (
   employee_name text not null check (length(trim(employee_name)) between 2 and 120),
   employee_id text check (employee_id is null or length(employee_id) <= 60),
   lang text not null default 'EN' check (lang in ('EN','ES')),
+  videos jsonb not null default '[]'::jsonb,  -- video titles the employee SAID they watched (self reported)
   answers jsonb not null,
   score int not null,
   total int not null,
@@ -159,6 +173,7 @@ alter table public.portal_company_codes enable row level security;
 alter table public.portal_briefings enable row level security;
 alter table public.portal_briefing_versions enable row level security;
 alter table public.portal_company_briefings enable row level security;
+alter table public.portal_category_videos enable row level security;
 alter table public.portal_records enable row level security;
 alter table public.portal_code_failures enable row level security;
 
@@ -166,6 +181,7 @@ create policy portal_companies_admin on public.portal_companies for all using (p
 create policy portal_companies_own on public.portal_companies for select using (id in (select public.portal_my_company_ids()));
 create policy portal_briefings_admin on public.portal_briefings for all using (public.is_admin()) with check (public.is_admin());
 create policy portal_versions_admin on public.portal_briefing_versions for all using (public.is_admin()) with check (public.is_admin());
+create policy portal_videos_admin on public.portal_category_videos for all using (public.is_admin()) with check (public.is_admin());
 create policy portal_cb_admin on public.portal_company_briefings for all using (public.is_admin()) with check (public.is_admin());
 create policy portal_records_admin on public.portal_records for select using (public.is_admin());
 create policy portal_records_own on public.portal_records for select using (company_id in (select public.portal_my_company_ids()));
