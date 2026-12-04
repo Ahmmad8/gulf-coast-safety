@@ -64,7 +64,7 @@ If a chargeback is opened, access to the videos in that purchase is paused while
 
 ## 8. How to ask for a refund
 
-Email **stacy@gcsafetygroup.com** with:
+Email **records@gcsafetygroup.com** with:
 
 - Your company name
 - The email used for the purchase
