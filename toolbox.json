@@ -2,6 +2,34 @@
  "_note": "Coffee & Toolbox talks. Every fact comes from the linked source. Write in our own words, never copy an article. kind: today (incidents, citations, rules) or big (what big world topics mean for safety). tag_en/tag_es: Investigation, OSHA citation, Whistleblower, Backed by data, Open question, Idea. Newest first within each kind.",
  "talks": [
  {
+  "id": "nebraska-wood-dust-explosion-csb",
+  "kind": "today",
+  "date": "2026-12-09",
+  "tag_en": "Investigation",
+  "tag_es": "Investigación",
+  "title_en": "CSB: years of poor dust control left a Nebraska pellet plant vulnerable to the blast that killed a worker and his two daughters",
+  "title_es": "CSB: años de mal control del polvo dejaron a una planta de pellets en Nebraska expuesta a la explosión que mató a un trabajador y a sus dos hijas",
+  "what_en": "On Dec. 9 the U.S. Chemical Safety Board released its final report on the July 29, 2025, wood dust explosion at a wood pellet and mulch plant in Fremont, Nebraska. A plant operator was trapped when the production tower collapsed, and his daughters, ages 8 and 12, who had come to work with him, were killed in the break room built right next to the tower. CSB found dust piled up around machines and inside equipment partly because worn, rusted gear was run until it failed. Workers told investigators that overheated bearings left burnt or smoldering dust near the bucket elevator. The basement and upper floors were cleaned only once every one to two months, mostly with leaf blowers and compressed air instead of proper vacuums. The plant had 3 full-time employees, and the 2 operators handled both production and cleaning. CSB said OSHA has never set a comprehensive combustible dust standard and again asked OSHA to write one based on NFPA 660.",
+  "what_es": "El 9 de diciembre la Junta de Seguridad Química de EE. UU. (CSB) publicó su informe final sobre la explosión de polvo de madera del 29 de julio de 2025 en una planta de pellets y mantillo de madera en Fremont, Nebraska. Un operador quedó atrapado cuando se cayó la torre de producción, y sus hijas de 8 y 12 años, que habían ido al trabajo con él, murieron en el cuarto de descanso construido pegado a la torre. La CSB encontró polvo acumulado alrededor de las máquinas y dentro del equipo en parte porque el equipo gastado y oxidado se trabajaba hasta que fallaba. Los trabajadores les dijeron a los investigadores que los baleros sobrecalentados dejaban polvo quemado o humeando cerca del elevador de cangilones. El sótano y los pisos de arriba se limpiaban solo una vez cada uno o dos meses, casi siempre con sopladoras de hojas y aire comprimido en vez de aspiradoras adecuadas. La planta tenía 3 empleados de tiempo completo, y los 2 operadores hacían la producción y también la limpieza. La CSB dijo que OSHA nunca ha creado una norma completa para polvo combustible y otra vez le pidió a OSHA que escriba una basada en NFPA 660.",
+  "why_en": "Dust that looks like just a cleaning chore is fuel. Blowing it around with compressed air or a leaf blower puts it in the air. CSB found the probable cause was a dust explosion: a disturbance inside the plant threw settled dust into the air, where it mixed with air and found an ignition source. Investigators could not pin down what started it. The break room sat right against the tower, so the two girls were not even in the work area. Our read, not a finding: where people eat and rest is part of the hazard review, not an afterthought.",
+  "why_es": "El polvo que parece nomás cosa de limpieza es combustible. Soplarlo con aire comprimido o con sopladora lo levanta al aire. La CSB encontró que la causa probable fue una explosión de polvo: algo dentro de la planta levantó el polvo acumulado, se mezcló con el aire y encontró algo que lo prendió. Los investigadores no pudieron saber qué lo empezó. El cuarto de descanso estaba pegado a la torre, así que las dos niñas ni siquiera estaban en el área de trabajo. Nuestra opinión, no un hallazgo: dónde come y descansa la gente también es parte de la revisión de peligros, no algo para después.",
+  "std": "No comprehensive OSHA combustible dust standard exists; CSB points to NFPA 660. Housekeeping: 29 CFR 1910.22(a)",
+  "std_es": "OSHA no tiene una norma completa para polvo combustible; la CSB recomienda NFPA 660. Orden y limpieza: 29 CFR 1910.22(a)",
+  "qs_en": [
+   "Where does dust build up on this job, including up high and inside equipment, and when was it last cleaned the right way?",
+   "Are we using compressed air or blowers on dust anywhere, and what should we use instead?",
+   "Which bearings, conveyors or elevators run hot here, and who checks them before they start smoking?"
+  ],
+  "qs_es": [
+   "¿Dónde se junta el polvo en este trabajo, incluyendo arriba y dentro del equipo, y cuándo fue la última vez que se limpió bien?",
+   "¿Estamos usando aire comprimido o sopladoras para quitar polvo en algún lugar, y qué deberíamos usar en vez de eso?",
+   "¿Qué baleros, bandas o elevadores se calientan aquí, y quién los revisa antes de que empiecen a echar humo?"
+  ],
+  "src": "U.S. Chemical Safety Board news release, Dec. 9, 2026",
+  "src_es": "Comunicado de la Junta de Seguridad Química de EE. UU., 9 de diciembre de 2026",
+  "url": "https://www.csb.gov/-final-report-on-fatal-2025-combustible-dust-explosion-and-fires-at-horizon-biofuels-facility-in-fremont-nebraska/"
+ },
+ {
   "id": "nsc-energy-control-tech-pilots",
   "kind": "big",
   "date": "2026-12-08",
