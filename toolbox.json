@@ -2,6 +2,34 @@
  "_note": "Coffee & Toolbox talks. Every fact comes from the linked source. Write in our own words, never copy an article. kind: today (incidents, citations, rules) or big (what big world topics mean for safety). tag_en/tag_es: Investigation, OSHA citation, Whistleblower, Backed by data, Open question, Idea. Newest first within each kind.",
  "talks": [
  {
+  "id": "missouri-unmarked-gas-main-ntsb",
+  "kind": "today",
+  "date": "2026-12-10",
+  "tag_en": "Investigation",
+  "tag_es": "Investigación",
+  "title_en": "NTSB: a wrong utility map left a gas main unmarked before a directional drill hit it and a Missouri home exploded",
+  "title_es": "NTSB: un mapa de servicios equivocado dejó sin marcar una línea de gas antes de que una perforadora direccional la pegara y explotara una casa en Missouri",
+  "what_en": "On April 9, 2025, in Lexington, Missouri, a drilling subcontractor installing fiber-optic line hit a capped branch of a 4-inch plastic gas main with a horizontal directional drill at about 4:10 p.m. Gas flowed for more than three hours. At about 7:43 p.m. a home exploded, and the blast and fires destroyed it and two others. One of two minors inside was killed and two people were seriously injured. Two days before the strike, the gas utility's technician had marked the site after a Missouri 811 request, but his company map put the main on the wrong side of the street and left out two capped branches, including the one that was hit. He could not find the main, did not mark it, and did not report the map problem to a supervisor as company procedures said. After the strike, responders evacuated a funeral home where gas was found, but did not do the required bar hole tests and did not check inside more than a dozen nearby buildings. The NTSB found the probable cause was the unmarked main from bad mapping and not following damage prevention procedures, plus a weak leak investigation.",
+  "what_es": "El 9 de abril de 2025, en Lexington, Missouri, un subcontratista de perforación que instalaba fibra óptica pegó con una perforadora direccional horizontal a un ramal tapado de una línea de gas de plástico de 4 pulgadas como a las 4:10 de la tarde. El gas siguió saliendo por más de tres horas. Como a las 7:43 de la tarde explotó una casa, y la explosión y los incendios destruyeron esa casa y otras dos. Uno de los dos menores que estaban adentro murió y dos personas quedaron gravemente heridas. Dos días antes, el técnico de la compañía de gas había marcado el lugar después de una solicitud a Missouri 811, pero el mapa de su compañía ponía la línea del lado equivocado de la calle y no mostraba dos ramales tapados, incluyendo el que pegaron. No pudo encontrar la línea, no la marcó y no le reportó el problema del mapa a un supervisor como decían los procedimientos de la compañía. Después del golpe, evacuaron una funeraria donde encontraron gas, pero no hicieron las pruebas de barra que se requerían y no revisaron adentro de más de una docena de edificios cercanos. La NTSB encontró que la causa probable fue la línea sin marcar por mapas malos y por no seguir los procedimientos de prevención de daños, más una investigación de la fuga que no fue suficiente.",
+  "why_en": "Locate marks are only as good as the map behind them. A line that cannot be found is not a line that is not there. Our read, not a finding: if the marks do not match what you see on the ground, or a utility is missing, stop and get it sorted out before the drill or the bucket goes in.",
+  "why_es": "Las marcas de servicios nomás valen lo que vale el mapa que usaron. Que no encuentren una línea no quiere decir que no esté ahí. Nuestra opinión, no un hallazgo: si las marcas no cuadran con lo que ven en el terreno, o falta un servicio, paren y que lo aclaren antes de meter la perforadora o el bote.",
+  "std": "For open excavations, OSHA requires locating underground utilities first: 29 CFR 1926.651(b)",
+  "std_es": "Para excavaciones abiertas, OSHA exige localizar los servicios subterráneos primero: 29 CFR 1926.651(b)",
+  "qs_en": [
+   "Do the locate marks on this job match the drawings and what we can see, like meters, risers and valve boxes, and who checked?",
+   "If a utility we expect is not marked, who do we call, and do we keep digging or boring while we wait?",
+   "If we hit a gas line today, who shuts down, who calls 911 and the utility, and how far back do we clear people?"
+  ],
+  "qs_es": [
+   "¿Las marcas de servicios en este trabajo cuadran con los planos y con lo que se ve, como medidores, tubos y cajas de válvulas, y quién lo revisó?",
+   "Si un servicio que esperamos no está marcado, ¿a quién le hablamos, y seguimos excavando o perforando mientras esperamos?",
+   "Si hoy pegamos una línea de gas, ¿quién apaga el equipo, quién le habla al 911 y a la compañía, y qué tan lejos sacamos a la gente?"
+  ],
+  "src": "Occupational Health & Safety, Dec. 10, 2026, on an NTSB report",
+  "src_es": "Occupational Health & Safety, 10 de diciembre de 2026, sobre un informe de la NTSB",
+  "url": "https://ohsonline.com/articles/2026/12/10/mapping-errors-and-procedural-lapses-left-gas-main-unmarked-before-fatal-missouri-home-explosion.aspx"
+ },
+ {
   "id": "nebraska-wood-dust-explosion-csb",
   "kind": "today",
   "date": "2026-12-09",
