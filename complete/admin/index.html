@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#050608">
 <link rel="icon" type="image/png" href="/assets/favicon-192.png?v=2">
-<title>Completion Records | Gulf Coast Safety Group</title>
+<title>Completion Records | Gulf Coast Safety Solutions</title>
 <style>
 :root{color-scheme:dark;--bg:#050608;--line:#2a3542;--ink:#eef3f8;--mut:#9aa6b6;--blue:#2f8cff;--cyan:#22e1ff;--gold:#d9b25a;--ok:#3ee0a1;--bad:#ff6b78}
 *{box-sizing:border-box}
@@ -34,7 +34,7 @@ textarea{width:100%;min-height:90px;border-radius:10px;border:1px solid var(--li
 </head>
 <body>
 <div class="wrap">
-  <img src="/assets/gcsg-portal-logo.webp" alt="GCSG, Gulf Coast Safety Group" width="760" height="265" style="width:220px;height:auto;display:block;border-radius:10px">
+  <img src="/assets/gcsg-logo-960.webp" alt="GCSG, Gulf Coast Safety Solutions" width="960" height="417" style="width:220px;height:auto;display:block;border-radius:10px">
   <h1>Safety Briefing Completion Records</h1>
   <div id="app"><p class="mut">Loading…</p></div>
   <p class="fine">Records show submitted briefing completions and knowledge checks. They do not prove the full video was watched and are not OSHA certifications. You only see records for the companies your email is set up to manage.</p>
@@ -59,7 +59,7 @@ async function start(){
   isAdmin=!!(p.data&&p.data.is_admin);
   if(isAdmin) return tabs('records');
   if(!companies.length){
-    app.innerHTML=`<div class="panel"><p>Signed in as <b>${esc(email)}</b>, but this email is not set up as a safety admin for any company.</p><p class="mut">Ask Gulf Coast Safety Group to add it.</p><button class="btn ghost" id="out">Sign out</button></div>`;
+    app.innerHTML=`<div class="panel"><p>Signed in as <b>${esc(email)}</b>, but this email is not set up as a safety admin for any company.</p><p class="mut">Ask Gulf Coast Safety Solutions to add it.</p><button class="btn ghost" id="out">Sign out</button></div>`;
     return document.getElementById('out').onclick=()=>sb.auth.signOut().then(start);
   }
   filters();
@@ -67,7 +67,7 @@ async function start(){
 
 function signIn(step='email',em=''){
   app.innerHTML=step==='email'
-    ?`<div class="panel" style="max-width:420px"><p>Sign in with the email your company gave Gulf Coast Safety Group. We email you a 6 digit code.</p>
+    ?`<div class="panel" style="max-width:420px"><p>Sign in with the email your company gave Gulf Coast Safety Solutions. We email you a 6 digit code.</p>
        <label for="em">Email</label><input id="em" type="email" autocomplete="email"><p class="err" id="e"></p><button class="btn" id="go">Email me a code</button></div>`
     :`<div class="panel" style="max-width:420px"><p>Enter the 6 digit code sent to <b>${esc(em)}</b>.</p>
        <label for="cd">Code</label><input id="cd" inputmode="numeric" autocomplete="one-time-code"><p class="err" id="e"></p><button class="btn" id="go">Sign in</button></div>`;
