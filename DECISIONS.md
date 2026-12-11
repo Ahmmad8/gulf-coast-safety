@@ -910,3 +910,13 @@ GCSG's retained records need security, a written retention policy, access contro
 3. How an employee's company is matched: a company code printed in the package documentation, or the employee picks from a list. A free text company name will not match reliably.
 4. Retention period for GCSG's copy and what happens when a customer asks for deletion.
 5. Privacy policy and terms wording for worker names and scores (legal review, Roadmap 1.2).
+
+## D23. Safety feed ticker, desktop only (owner request 2026-12-11)
+
+Owner asked for a scrolling news style ticker across the site, desktop only, showing toolbox talks and safety topics, matching the site design.
+
+- **Where:** a 38 px bar inside the sticky header, so it stays visible while scrolling. Hidden at 900 px and narrower (phones and small tablets). Gold label, matte black bar, cyan and gold tags, Chakra Petch and Inter, same as the rest of the site.
+- **What it shows:** the 12 newest Coffee & Toolbox headlines from `toolbox.json` (each links to `#toolbox`), alternating with 12 short field tips in the `TIPS` const in `index.html`. New daily talks appear in the ticker automatically. English and Spanish (usted form, like the rest of the site).
+- **Copy rules:** tips cite the OSHA standard where a number is given, make no compliance guarantees, and use no dashes. Headlines pass through a filter that turns any dash into a space. The word "quiz" is not used.
+- **Behaviour:** pauses on hover or keyboard focus. With reduced motion turned on it does not scroll; visitors can swipe it sideways instead. The duplicate copy used for the seamless loop is hidden from screen readers and from keyboard tab order.
+- **Not changed:** prices, `PLANS_LIVE`, `MARKET_LIVE`, legal text, Stripe, Supabase, `toolbox.json`, `i18n-es.js`.
