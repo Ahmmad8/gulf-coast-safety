@@ -367,6 +367,23 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,var(--
 .smp figure{margin:0;display:flex;flex-direction:column;gap:8px}
 .smp video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:14px;border:1px solid var(--line);display:block}
 .smp figcaption b{display:block}
+/* safety feed ticker: desktop only (D23). Talks come from toolbox.json, tips from TIPS. */
+.tkr{display:flex;align-items:stretch;height:38px;border-top:1px solid var(--line);background:linear-gradient(90deg,#07101a,#0b0e13 40%,#07101a);overflow:hidden;font-size:13.5px}
+.tkl{flex:none;display:flex;align-items:center;gap:8px;padding:0 16px 0 max(4vw,16px);background:var(--gold);color:#141100;font:700 12.5px/1 "Chakra Petch";letter-spacing:.14em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);padding-right:26px}
+.tkl i{width:8px;height:8px;border-radius:9px;background:#141100;animation:tkp 1.6s ease-in-out infinite}
+@keyframes tkp{50%{opacity:.25}}
+.tkv{flex:1;overflow:hidden;position:relative;-webkit-mask:linear-gradient(90deg,#0000,#000 24px,#000 calc(100% - 48px),#0000);mask:linear-gradient(90deg,#0000,#000 24px,#000 calc(100% - 48px),#0000)}
+.tkt{display:flex;width:max-content;height:100%;align-items:center;animation:tkm var(--tkd,90s) linear infinite}
+.tkr:hover .tkt,.tkr:focus-within .tkt{animation-play-state:paused}
+.tkt a,.tkt span.ti{display:inline-flex;align-items:center;gap:9px;padding:0 22px;white-space:nowrap;color:#d9e2ec;text-decoration:none;border-right:1px solid var(--line2)}
+.tkt a:hover{color:#fff}.tkt a:hover b{text-decoration:underline}
+.tkt b{font-weight:500}
+.tkt em{font:700 10.5px/1 Inter;font-style:normal;letter-spacing:.12em;text-transform:uppercase;padding:4px 7px;border-radius:6px;border:1px solid #1d4b5c;background:#07161d;color:var(--cyan)}
+.tkt em.g{border-color:#5c4a00;background:#1a1500;color:var(--gold2)}
+@keyframes tkm{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tkt{animation:none}.tkv{overflow-x:auto;scrollbar-width:none}}
+@media(max-width:900px){.tkr{display:none}}
+@media(min-width:901px){html{scroll-padding-top:122px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -379,7 +396,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,var(--
 <a class="btn sm ghost icon cartb" href="#cart" aria-label="Cart" style="display:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h11L21 8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><b id="cartn">0</b></a>
 <a class="avatar" id="av" href="#account" aria-label="Customer account" style="display:none"></a>
 <button class="btn sm ghost menu" data-act="menu" aria-expanded="false" aria-controls="navx">Menu</button>
-</div></nav></header>
+</div></nav><div class="tkr" id="tkr" role="region" aria-label="Safety feed" data-noi18n hidden></div></header>
 <main id="app" tabindex="-1"><section class="band"><div class="wrap"><h1>Gulf Coast Safety Solutions</h1><p>Bilingual English and Spanish safety training videos for construction, energy and industrial crews, built from real OSHA and NIOSH cases. Custom branded production packages from $250, each opening with a 5 second intro built from your logo. Fall Protection, Struck By, Confined Space and Electrical videos end with a QR Knowledge Check.</p><p><a href="#market">Browse training topics</a> · <a href="#custom">Request custom production</a> · <a href="#corporate">Enterprise training</a> · <a href="mailto:records@gcsafetygroup.com">records@gcsafetygroup.com</a></p><noscript><p>This site needs JavaScript. Email <a href="mailto:records@gcsafetygroup.com">records@gcsafetygroup.com</a> and we reply within 1 business day.</p></noscript></div></section></main>
 <footer><div class="band wrap" style="padding-bottom:0"><div class="fgrid">
 <div><img class="flogo" src="assets/gcsg-logo-480.webp?v=2" width="220" height="96" alt="Gulf Coast Safety Solutions logo" loading="lazy"><b>Get the monthly Incident Brief</b><p class="tiny" style="margin:6px 0 10px">One real OSHA case, what went wrong and the 5 minute talk to run with your crew.</p><a class="btn pri sm" href="https://form.jotform.com/263351579250055" target="_blank" rel="noopener">Subscribe to the Incident Brief</a><p class="tiny" style="margin:6px 0 0">Opens a short signup form. You get an on screen confirmation.</p></div>
@@ -664,7 +681,32 @@ V.account=()=>{const u=user();if(!u)return sec(`<h1>Customer account</h1><p clas
 /* Coffee & Toolbox: free daily talks for site safety managers. Talks live in toolbox.json (D16). Every fact links to its source. */
 let TB=null,TBK='today',TBI=0,TBerr=false;
 function loadTB(){if(TB||TBerr)return;fetch('toolbox.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TB=(j&&Array.isArray(j.talks))?j.talks:[];tbRe()}).catch(()=>{TBerr=true;tbRe()})}
-function tbRe(){const r=(location.hash||'#home').slice(1)||'home';if(r==='toolbox')render(true);else if(r==='home'){const b=$('#brf');if(b)b.outerHTML=brief()}}
+/* Safety feed ticker (desktop only). Toolbox talk headlines from toolbox.json, mixed with short field tips.
+   Keep tips accurate, no dashes, no compliance guarantees. Cites are to the OSHA standard named. */
+const TIPS=[
+['Fall protection starts at 6 feet in construction. 29 CFR 1926.501(b)(1)','La protección contra caídas empieza a los 6 pies en construcción. 29 CFR 1926.501(b)(1)'],
+['Wearing a harness is not using it. Clip in before you move.','Traer el arnés puesto no es usarlo. Engánchese antes de moverse.'],
+['A trench 5 feet or deeper needs a protective system unless it is entirely in stable rock. 29 CFR 1926.652(a)(1)','Una zanja de 5 pies o más necesita un sistema de protección, a menos que sea toda de roca estable. 29 CFR 1926.652(a)(1)'],
+['Call 811 before you dig, and wait until every line is marked.','Llame al 811 antes de excavar y espere a que marquen todas las líneas.'],
+['Lock it, tag it, try it. Verify zero energy before you touch it. 29 CFR 1910.147','Bloquee, etiquete y pruebe. Verifique energía cero antes de tocarlo. 29 CFR 1910.147'],
+['Never walk behind a backing vehicle. Get eye contact with the operator first.','Nunca camine detrás de un vehículo en reversa. Primero haga contacto visual con el operador.'],
+['Test the air before anyone enters a confined space.','Pruebe el aire antes de que alguien entre a un espacio confinado.'],
+['Treat every conductor as energized until it is tested dead.','Trate todo conductor como energizado hasta comprobar que no tiene energía.'],
+['Ladder side rails reach at least 3 feet above the landing. 29 CFR 1926.1053(b)(1)','Los rieles de la escalera pasan al menos 3 pies sobre el descanso. 29 CFR 1926.1053(b)(1)'],
+['When thunder roars, go indoors. Wait 30 minutes after the last thunder.','Cuando truene, vaya adentro. Espere 30 minutos después del último trueno.'],
+['Heat: water, rest, shade. New workers need time to adjust.','Calor: agua, descanso y sombra. Los trabajadores nuevos necesitan tiempo para adaptarse.'],
+['If it looks wrong, stop and ask. A pause costs less than an injury.','Si algo se ve mal, pare y pregunte. Una pausa cuesta menos que una lesión.']];
+let tkSig='';
+function tick(){const el=$('#tkr');if(!el)return;if(!matchMedia('(min-width:901px)').matches){el.hidden=true;return}
+ if(!TB&&!TBerr)loadTB();const es=S.lang==='ES',nd=x=>String(x||'').replace(/(\w)\s*[-–—]\s*(\w)/g,'$1 $2');
+ const talks=(TB||[]).slice(0,12),sig=S.lang+'|'+talks.map(x=>x.id).join(',');if(sig===tkSig)return;tkSig=sig;
+ const items=[];const n=Math.max(talks.length,TIPS.length);
+ for(let i=0;i<n;i++){const t=talks[i];if(t)items.push(`<a href="#toolbox"><em class="g">${esc(nd(tbL(t,'tag')||(es?'Charla':'Toolbox')))}</em><b>${esc(nd(tbL(t,'title')))}</b></a>`);const p=TIPS[i];if(p)items.push(`<span class="ti"><em>${es?'Consejo':'Safety tip'}</em><b>${esc(nd(p[es?1:0]))}</b></span>`)}
+ const row=items.join('');
+ el.innerHTML=`<span class="tkl"><i aria-hidden="true"></i>${es?'Seguridad hoy':'Safety feed'}</span><div class="tkv"><div class="tkt">${row}<span aria-hidden="true" style="display:contents">${row.replace(/<a href/g,'<a tabindex="-1" href')}</span></div></div>`;
+ el.hidden=false;const tt=el.querySelector('.tkt');tt.style.setProperty('--tkd',Math.max(40,Math.round(tt.scrollWidth/2/70))+'s')}
+addEventListener('resize',()=>{const el=$('#tkr');if(!el)return;if(matchMedia('(min-width:901px)').matches){if(el.hidden){tkSig='';tick()}}else el.hidden=true});
+function tbRe(){const r=(location.hash||'#home').slice(1)||'home';if(r==='toolbox')render(true);else if(r==='home'){const b=$('#brf');if(b)b.outerHTML=brief()}tick()}
 const tbL=(x,k)=>S.lang==='ES'&&x[k+'_es']?x[k+'_es']:(x[k+'_en']||x[k]);
 const tbDate=s=>{if(!s)return'';if(/^\d{4}$/.test(s))return s;const d=new Date(s+'T12:00:00');return isNaN(d)?s:d.toLocaleDateString(S.lang==='ES'?'es-US':'en-US',{month:'short',day:'numeric',year:'numeric'})};
 const TBCUP=`<svg class="tbcup" viewBox="0 0 160 150" aria-hidden="true"><path d="M58 18c-8 10 8 16 0 28M80 12c-8 10 8 16 0 28M102 18c-8 10 8 16 0 28" fill="none" stroke="#d9a35b" stroke-width="5" stroke-linecap="round" opacity=".55"/><path d="M28 58h104v38a42 42 0 0 1-42 42H70a42 42 0 0 1-42-42z" fill="#d9a35b"/><path d="M132 68h8a16 16 0 0 1 0 32h-10" fill="none" stroke="#d9a35b" stroke-width="9"/><rect x="40" y="70" width="80" height="14" rx="7" fill="#1a120b" opacity=".35"/></svg>`;
@@ -736,7 +778,7 @@ const NAV=['market','toolbox','industries','intel','plans','custom','corporate',
 function navLinks(){const r=(location.hash||'#home').slice(1);const it=(k,h,on)=>`<a href="#${h}" class="${on?'on':''}"${on?' aria-current="page"':''}>${t(k)}<small>${t(k+'D')}</small></a>`;const ex=[['nLib','market',r==='market'||/^(p|b)-/.test(r)],['nInd','industries',r==='industries'||r.startsWith('ind-')],['nIntel','intel',r==='intel'],['nCk','checklists',r==='checklists']],bz=[['nCus','custom',r==='custom'],['nCorp','corporate',r==='corporate'],['nPart','partners',r==='partners'],['nPlans','plans',r==='plans'],['nAbout','about',r==='about']];const dd=(id,k,L)=>`<div class="dd"><button class="ddb ${L.some(x=>x[2])?'on':''}" data-act="dd" aria-expanded="false" aria-controls="dd-${id}">${t(k)}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="ddh">${t(k)}</span><div class="ddm" id="dd-${id}">${L.map(x=>it(...x)).join('')}</div></div>`;$('#links').innerHTML=dd('ex','explore',ex)+`<a href="#toolbox" class="${r==='toolbox'?'on':''}">${t('toolbox')}</a>`+dd('bz','business',bz);$('#cartn').textContent=S.cart.length;$('#l-EN').classList.toggle('on',S.lang==='EN');$('#l-ES').classList.toggle('on',S.lang==='ES');const u=user();$('#av').innerHTML=u?esc((u.name||'?')[0].toUpperCase()):'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';document.documentElement.lang=S.lang==='ES'?'es':'en'}
 function render(keep){clearInterval(timer);clearInterval(heroT);const r=(location.hash||'#home').slice(1)||'home';let h;
  if(r.startsWith('p-'))h=productPage(r.slice(2));else if(r.startsWith('b-'))h=bundlePage(r.slice(2));else if(r.startsWith('ind-'))h=indPage(r.slice(4));else if(r==='quote'){location.hash='#custom';return}else if(r==='admin'||(!SHOP&&['cart','checkout','account'].includes(r))){location.replace('#home');return}else h=(V[r]||V.notfound)();
- $('#app').innerHTML=h;navLinks();$('#navx').classList.remove('open');{const m=document.querySelector('.menu');if(m)m.setAttribute('aria-expanded','false')}gsClose();if(r==='home')loadTB();if(!keep)window.scrollTo(0,0);
+ $('#app').innerHTML=h;navLinks();$('#navx').classList.remove('open');{const m=document.querySelector('.menu');if(m)m.setAttribute('aria-expanded','false')}gsClose();if(r==='home')loadTB();tick();if(!keep)window.scrollTo(0,0);
  const pt={home:'Corporate Safety Training Media and Intelligence',market:'Safety Training Library',intel:'Safety Intelligence',plans:'Plans',custom:'Custom Branded Safety Videos',refunds:'Refund Policy',privacy:'Privacy Policy',terms:'Terms of Service',support:'Customer Support',toolbox:'Coffee & Toolbox',checklists:'Free Safety Checklists'}[r];document.title=(pt?pt+' | ':'')+'Gulf Coast Safety Solutions';
  if(r.startsWith('p-'))initPlayer();if(MARKET&&r==='account')initAccount();if(MARKET){const c=document.querySelector('.cartb'),v=$('#av');if(c)c.style.display='';if(v)v.style.display=''}
 }
