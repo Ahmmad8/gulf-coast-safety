@@ -203,7 +203,7 @@ export function createPortalHandler(d: PortalDeps) {
 
 export function emailText(r: PortalRecord) {
   const lines = [
-    `Gulf Coast Safety Group: Employee Safety Briefing Completion`,
+    `Gulf Coast Safety Solutions: Employee Safety Briefing Completion`,
     ``,
     `Company: ${r.company_name}`,
     `Employee: ${r.employee_name}`,
