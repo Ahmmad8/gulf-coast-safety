@@ -2,6 +2,34 @@
  "_note": "Coffee & Toolbox talks. Every fact comes from the linked source. Write in our own words, never copy an article. kind: today (incidents, citations, rules) or big (what big world topics mean for safety). tag_en/tag_es: Investigation, OSHA citation, Whistleblower, Backed by data, Open question, Idea. Newest first within each kind.",
  "talks": [
  {
+  "id": "washington-paper-mill-guards-removed",
+  "kind": "today",
+  "date": "2026-12-11",
+  "tag_en": "Inspections",
+  "tag_es": "Inspecciones",
+  "title_en": "Washington cites paper mill where 11 died after finding machine guards pulled off to speed up cleaning",
+  "title_es": "Washington cita a fábrica de papel donde murieron 11 tras encontrar protecciones de máquinas quitadas para limpiar más rápido",
+  "what_en": "Washington's Department of Labor & Industries has cited a paper mill in Longview with 47 alleged violations and a $277,819 fine: 2 willful serious, 32 serious and 13 general. The company can appeal within 15 business days. Inspectors found guards were put on the paper machines in 2017 and later removed because they made cleaning take longer, and grinders and other dangerous machines had no guards. Drowning prevention gear for a sanitation pond was bought but left outside until weather ruined it. Ladders over 24 feet were used without safety devices, crews were sent onto buildings and railcars with no fall protection, and inspectors found process safety management violations. The agency opened this case after workers talked to inspectors during its first inspection. These findings are not directly tied to the May 26 tank failure that killed 11 workers at the plant. Less than a month earlier, the agency fined the company $9 million.",
+  "what_es": "El Departamento de Trabajo e Industrias de Washington citó a una fábrica de papel en Longview con 47 violaciones alegadas y una multa de $277,819: 2 graves intencionales, 32 graves y 13 generales. La compañía puede apelar dentro de 15 días hábiles. Los inspectores encontraron que a las máquinas de papel les pusieron protecciones en 2017 y después se las quitaron porque hacían que la limpieza tardara más, y que esmeriles y otras máquinas peligrosas no tenían protecciones. El equipo para evitar ahogamientos en una laguna de saneamiento lo compraron, pero lo dejaron afuera hasta que el clima lo echó a perder. Usaron escaleras de más de 24 pies sin dispositivos de seguridad, mandaron cuadrillas arriba de edificios y carros de tren sin protección contra caídas, y los inspectores encontraron violaciones de manejo de seguridad de procesos. La agencia abrió este caso después de que los trabajadores hablaron con los inspectores durante la primera inspección. Estos hallazgos no están ligados directamente a la falla del tanque del 26 de mayo que mató a 11 trabajadores en la planta. Menos de un mes antes, la agencia le puso a la compañía una multa de $9 millones.",
+  "why_en": "A guard that slows down cleaning is still doing its job. Cleaning and clearing jams are exactly when hands get close to moving parts. Safety gear that sits in the weather protects nobody. And this case started because workers spoke up.",
+  "why_es": "Una protección que hace más lenta la limpieza sigue haciendo su trabajo. Cuando se limpia o se destapa una máquina es justo cuando las manos se acercan a las partes que se mueven. El equipo de seguridad que se queda en la intemperie no protege a nadie. Y este caso empezó porque los trabajadores hablaron.",
+  "std": "Washington runs its own state plan. The federal machine guarding rule is 29 CFR 1910.212",
+  "std_es": "Washington tiene su propio plan estatal. La norma federal de protección de máquinas es 29 CFR 1910.212",
+  "qs_en": [
+   "Is any guard on our equipment off, loose or propped open right now, and why?",
+   "When we clean or clear a jam, do we lock out first or do we reach in with the machine running?",
+   "Is all our rescue and fall gear where the crew can grab it, and in good shape?"
+  ],
+  "qs_es": [
+   "¿Alguna protección de nuestro equipo está quitada, floja o abierta ahorita, y por qué?",
+   "Cuando limpiamos o destapamos una máquina, ¿primero la bloqueamos o metemos la mano con la máquina andando?",
+   "¿Todo nuestro equipo de rescate y de caídas está donde la cuadrilla lo puede agarrar, y en buen estado?"
+  ],
+  "src": "Occupational Health & Safety, Dec. 11, 2026, on Washington Department of Labor & Industries citations",
+  "src_es": "Occupational Health & Safety, 11 de diciembre de 2026, sobre citaciones del Departamento de Trabajo e Industrias de Washington",
+  "url": "https://ohsonline.com/articles/2026/12/11/state-issues-over-$275-000-in-new-fines-at-plant-where-11-workers-died.aspx"
+ },
+ {
   "id": "missouri-unmarked-gas-main-ntsb",
   "kind": "today",
   "date": "2026-12-10",
