@@ -2,6 +2,34 @@
  "_note": "Coffee & Toolbox talks. Every fact comes from the linked source. Write in our own words, never copy an article. kind: today (incidents, citations, rules) or big (what big world topics mean for safety). tag_en/tag_es: Investigation, OSHA citation, Whistleblower, Backed by data, Open question, Idea. Newest first within each kind.",
  "talks": [
  {
+  "id": "osha-california-engineered-stone-letter",
+  "kind": "today",
+  "date": "2026-12-04",
+  "tag_en": "Open question",
+  "tag_es": "Pregunta abierta",
+  "title_en": "Federal OSHA asks California not to ban engineered stone as silicosis cases in stone workers pass 700",
+  "title_es": "OSHA federal le pide a California no prohibir la piedra de ingeniería mientras los casos de silicosis en trabajadores de piedra pasan de 700",
+  "what_en": "In a Nov. 16 letter, federal OSHA asked California's Department of Industrial Relations not to adopt its proposed ban on engineered stone, AIHA reported. The proposal would change California's silica standard to bar making and fabricating artificial stone with more than 1 percent crystalline silica. OSHA called the ban too far-reaching and unnecessary, and said it would remove any incentive for employers to invest in or improve safety compliance. The letter asks the state to push prevention measures for countertop fabrication workers instead. Since 2019, California has documented more than 700 silicosis cases in stone workers, and 37 of them have died. Silicosis in countertop workers has also been reported in Colorado, Texas, Washington and Massachusetts. California's standards board did not vote on the proposal on Oct. 20 or Nov. 19; its next meeting is Dec. 17.",
+  "what_es": "En una carta del 16 de noviembre, OSHA federal le pidió al Departamento de Relaciones Industriales de California que no adopte la prohibición que propuso para la piedra de ingeniería, según reportó AIHA. La propuesta cambiaría la norma de sílice de California para prohibir fabricar y trabajar piedra artificial con más de 1 por ciento de sílice cristalina. OSHA dijo que la prohibición va demasiado lejos y no es necesaria, y que les quitaría a los patrones cualquier motivo para invertir en cumplir con la seguridad o mejorarla. La carta le pide al estado que mejor promueva medidas de prevención para los trabajadores que fabrican cubiertas. Desde 2019, California ha documentado más de 700 casos de silicosis en trabajadores de piedra, y 37 de ellos han muerto. También se han reportado casos de silicosis en trabajadores de cubiertas en Colorado, Texas, Washington y Massachusetts. La junta de normas de California no votó la propuesta el 20 de octubre ni el 19 de noviembre; su siguiente junta es el 17 de diciembre.",
+  "why_en": "Whatever California decides, the dust is the same. Silicosis cannot be cured and often kills, and cases are showing up in Texas too. Cutting, grinding or polishing stone, concrete or block dry puts silica in the air. Water, dust collection and the right respirator are what keep it out of your lungs.",
+  "why_es": "Decida lo que decida California, el polvo es el mismo. La silicosis no tiene cura y muchas veces mata, y ya hay casos en Texas también. Cortar, esmerilar o pulir piedra, concreto o block en seco levanta sílice al aire. El agua, la extracción de polvo y el respirador correcto son lo que la mantiene fuera de sus pulmones.",
+  "std": "Federal respirable crystalline silica standards: 29 CFR 1910.1053 (general industry) and 1926.1153 (construction)",
+  "std_es": "Normas federales de sílice cristalina respirable: 29 CFR 1910.1053 (industria general) y 1926.1153 (construcción)",
+  "qs_en": [
+   "What are we cutting, grinding or drilling today that could make silica dust, and are we doing it wet or with a vacuum?",
+   "Who on this crew is fit tested for the respirator they are wearing, and when was it last checked?",
+   "When the dust collector or water feed is not working, do we stop or keep cutting?"
+  ],
+  "qs_es": [
+   "¿Qué vamos a cortar, esmerilar o perforar hoy que pueda hacer polvo de sílice, y lo vamos a hacer con agua o con aspiradora?",
+   "¿Quién de esta cuadrilla tiene prueba de ajuste para el respirador que trae puesto, y cuándo se revisó por última vez?",
+   "Cuando el colector de polvo o el agua no está funcionando, ¿paramos o seguimos cortando?"
+  ],
+  "src": "Occupational Health & Safety, Dec. 4, 2026, citing AIHA's report on an OSHA letter",
+  "src_es": "Occupational Health & Safety, 4 de diciembre de 2026, citando el reporte de AIHA sobre una carta de OSHA",
+  "url": "https://ohsonline.com/articles/2026/12/04/osha-urges-california-to-drop-engineered-stone-ban-and-focus-on-protecting-workers.aspx"
+ },
+ {
   "id": "miosha-contact-hazards-emphasis",
   "kind": "today",
   "date": "2026-12-10",
