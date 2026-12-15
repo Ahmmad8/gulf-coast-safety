@@ -920,3 +920,12 @@ Owner asked for a scrolling news style ticker across the site, desktop only, sho
 - **Copy rules:** tips cite the OSHA standard where a number is given, make no compliance guarantees, and use no dashes. Headlines pass through a filter that turns any dash into a space. The word "quiz" is not used.
 - **Behaviour:** pauses on hover or keyboard focus. With reduced motion turned on it does not scroll; visitors can swipe it sideways instead. The duplicate copy used for the seamless loop is hidden from screen readers and from keyboard tab order.
 - **Not changed:** prices, `PLANS_LIVE`, `MARKET_LIVE`, legal text, Stripe, Supabase, `toolbox.json`, `i18n-es.js`.
+
+## D24. Honest Spanish claim and homepage text without JavaScript (owner request 2026-12-15)
+
+A partner review found two problems: the site promised bilingual videos while only Fall Protection had a finished Spanish version, and crawlers that do not run JavaScript saw almost no homepage text.
+
+- **Spanish claim:** one line, in English and Spanish, under "Watch a sample" and in both FAQ answers to "Is every video in Spanish too?": "Fall Protection is available in English and Spanish now. Other Spanish versions are in production, with dates on request." Custom packages still promise English and Spanish delivery, because that is what the owner sells. Packages and prices did not change.
+- **Category names on samples:** the Backing Vehicle and Arc Flash previews now read "Struck By: ..." and "Electrical: ...", so they line up with the QR Knowledge Check categories (STRK001, ELEC001) named on the page.
+- **Without JavaScript:** `<main>` now holds the company name, the $250 and $400 packages, what every package includes, the finished samples with their languages, the Spanish line, the not endorsed by OSHA line and records@gcsafetygroup.com. `render()` replaces it as before, so the look with JavaScript is unchanged. Added a homepage title and description that name the offer, and JSON-LD (`ProfessionalService` with both packages as offers, Conroe TX, records@ email, no street address).
+- **When to update:** when another Spanish version is finished, add it to `SAMPLES`, the static sample list in `<main>`, and change or remove the Spanish line.
