@@ -190,6 +190,7 @@ const D={
 "Professional":"Profesional",
 "Request Full Brand Starter":"Solicitar Paquete Marca Completa",
 "Request Professional":"Solicitar Profesional",
+"Your brand from the first second to the last. Pick your presenter and voice from our lineup; your company name and logo stay on screen throughout, and every topic comes in English and Spanish.":"Su marca del primer segundo al último. Elija su presentador y su voz de nuestro catálogo; el nombre y el logo de su empresa se quedan en pantalla todo el tiempo, y cada tema llega en inglés y español.",
 "Your brand from the first second to the last:":"Su marca del primer segundo al último:",
 "Your company name and logo on screen throughout every video":"El nombre y el logo de su empresa en pantalla durante todo el video",
 "Your presenter wearing your logo on the shirt, vest or hard hat":"Su presentador con su logo en la camisa, el chaleco o el casco",
