@@ -2,6 +2,32 @@
  "_note": "Coffee & Toolbox talks. Every fact comes from the linked source. Write in our own words, never copy an article. kind: today (incidents, citations, rules) or big (what big world topics mean for safety). tag_en/tag_es: Investigation, OSHA citation, Whistleblower, Backed by data, Open question, Idea. Newest first within each kind.",
  "talks": [
  {
+  "id": "arizona-heat-rulemaking-vote",
+  "kind": "today",
+  "date": "2026-12-11",
+  "tag_en": "Open question",
+  "tag_es": "Pregunta abierta",
+  "title_en": "Arizona votes to start writing a workplace heat rule, with advocates pushing to finish before summer 2027",
+  "title_es": "Arizona vota para empezar a escribir una norma de calor en el trabajo, y piden terminarla antes del verano de 2027",
+  "what_en": "The Industrial Commission of Arizona voted unanimously to begin rulemaking for a statewide workplace heat safety standard. According to the Arizona Heat Standards Coalition, the commission told the Arizona Division of Occupational Safety and Health to work with its advisory committee on the rules, and gave its legal staff 30 days to send draft rules to that committee as a starting point. The coalition of workers, labor groups and community advocates wants a final standard before summer 2027, with set temperature thresholds, required prevention steps and protections that increase as it gets hotter. A Tucson roofer quoted in the article asked for water, shade and paid rest when the temperature climbs. The vote starts the process but does not create any new employer requirements yet. The rule could affect construction, agriculture and other industries where workers face higher heat risk.",
+  "what_es": "La Comisión Industrial de Arizona votó de forma unánime para empezar a hacer una norma estatal de seguridad contra el calor en el trabajo. Según la Coalición de Normas de Calor de Arizona, la comisión le pidió a la División de Seguridad y Salud Ocupacional de Arizona que trabaje con su comité asesor en las reglas, y le dio a su personal legal 30 días para mandarle a ese comité un borrador como punto de partida. La coalición de trabajadores, sindicatos y grupos de la comunidad quiere una norma final antes del verano de 2027, con temperaturas límite definidas, pasos de prevención obligatorios y protecciones que aumenten conforme sube el calor. Un techero de Tucson citado en el artículo pidió agua, sombra y descanso pagado cuando sube la temperatura. La votación empieza el proceso pero todavía no crea requisitos nuevos para los patrones. La norma podría afectar a la construcción, la agricultura y otras industrias donde los trabajadores corren más riesgo por el calor.",
+  "why_en": "It is December, which is the time to plan for summer, not July. Arizona's rule is not written yet and does not cover Texas jobs. Water, shade and rest breaks do not need a rule to get started.",
+  "why_es": "Estamos en diciembre, y es el tiempo de planear para el verano, no en julio. La norma de Arizona todavía no está escrita y no aplica a trabajos en Texas. El agua, la sombra y los descansos no necesitan una norma para empezar.",
+  "qs_en": [
+   "When the heat comes back next summer, where will this crew get cool water and shade on each job?",
+   "How do we break in new workers and people coming back from time off before they work a full day in the heat?",
+   "Who on the crew is watching for heat illness, and what is our plan if someone starts getting sick?"
+  ],
+  "qs_es": [
+   "Cuando regrese el calor el próximo verano, ¿dónde va a tener esta cuadrilla agua fresca y sombra en cada trabajo?",
+   "¿Cómo vamos a ir acostumbrando a los trabajadores nuevos y a los que regresan de vacaciones antes de que trabajen un día completo en el calor?",
+   "¿Quién de la cuadrilla está pendiente de las enfermedades por calor, y cuál es nuestro plan si alguien se empieza a sentir mal?"
+  ],
+  "src": "Occupational Health & Safety, Dec. 11, 2026, citing the Arizona Heat Standards Coalition",
+  "src_es": "Occupational Health & Safety, 11 de diciembre de 2026, citando a la Coalición de Normas de Calor de Arizona",
+  "url": "https://ohsonline.com/articles/2026/12/11/arizona-advances-workplace-heat-safety-rulemaking.aspx"
+ },
+ {
   "id": "osha-california-engineered-stone-letter",
   "kind": "today",
   "date": "2026-12-04",
