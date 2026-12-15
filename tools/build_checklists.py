@@ -292,7 +292,7 @@ def build(doc, lang):
 </head>
 <body>
 <div class="doc">
-<header class="top"><img src="../logo-480.webp" alt="{e(t["brand"])}"><div class="b"><b>{e(t["brand"])}</b><span>{e(doc["short"][lang])}</span></div>
+<header class="top"><img src="../gcsg-logo-480.webp?v=3" alt="{e(t["brand"])}"><div class="b"><b>{e(t["brand"])}</b><span>{e(doc["short"][lang])}</span></div>
 <div class="code"><b>{e(doc["code"])}</b>{e(t["rev"])} {REV}</div></header>
 <div class="bar"></div>
 <main class="pad">
