@@ -911,7 +911,7 @@ GCSG's retained records need security, a written retention policy, access contro
 4. Retention period for GCSG's copy and what happens when a customer asks for deletion.
 5. Privacy policy and terms wording for worker names and scores (legal review, Roadmap 1.2).
 
-## D23. Safety feed ticker, desktop only (owner request 2026-12-11)
+## D23. Safety feed ticker, all screen sizes (owner request 2026-12-11, phones added 2026-12-15)
 
 Owner asked for a scrolling news style ticker across the site, desktop only, showing toolbox talks and safety topics, matching the site design.
 
@@ -920,6 +920,7 @@ Owner asked for a scrolling news style ticker across the site, desktop only, sho
 - **Copy rules:** tips cite the OSHA standard where a number is given, make no compliance guarantees, and use no dashes. Headlines pass through a filter that turns any dash into a space. The word "quiz" is not used.
 - **Behaviour:** pauses on hover or keyboard focus. With reduced motion turned on it does not scroll; visitors can swipe it sideways instead. The duplicate copy used for the seamless loop is hidden from screen readers and from keyboard tab order.
 - **Not changed:** prices, `PLANS_LIVE`, `MARKET_LIVE`, legal text, Stripe, Supabase, `toolbox.json`, `i18n-es.js`.
+- **Phones (2026-12-15):** owner asked for the ticker on the mobile site too, so it now shows at every width. At 900 px and below the bar is 32 px tall with a smaller label and tags, and it scrolls at 45 px per second instead of 70 so headlines stay readable on a narrow screen. At 480 px and below the label tightens so the feed gets more room. The sticky header grows from 65 to 97 px on phones; scroll padding is 118 px there so anchors land below it. The open mobile menu starts under the ticker and its max height leaves room for it. Reduced motion still stops the scroll and allows a sideways swipe.
 
 ## D24. Honest Spanish claim and homepage text without JavaScript (owner request 2026-12-15)
 
