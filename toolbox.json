@@ -2,6 +2,32 @@
  "_note": "Coffee & Toolbox talks. Every fact comes from the linked source. Write in our own words, never copy an article. kind: today (incidents, citations, rules) or big (what big world topics mean for safety). tag_en/tag_es: Investigation, OSHA citation, Whistleblower, Backed by data, Open question, Idea. Newest first within each kind.",
  "talks": [
  {
+  "id": "shadow-ai-safety-documents",
+  "kind": "big",
+  "date": "2026-12-15",
+  "tag_en": "Backed by data",
+  "tag_es": "Con datos",
+  "title_en": "95% of EHS leaders say their teams use AI outside approved systems, and AI-written safety papers are not always right",
+  "title_es": "95% de los líderes de seguridad dicen que sus equipos usan IA fuera de los sistemas aprobados, y los papeles de seguridad hechos con IA no siempre están bien",
+  "what_en": "ISHN interviewed an executive of a safety software company about what is called shadow AI: people using AI tools their company has not approved. The company surveyed 2,000 senior environmental, health and safety leaders, and 95% said their teams use AI tools outside approved systems. Only 5% of organizations have restricted or prohibited it. The executive said most of that use is probably things like having a chatbot write an email or summarize a regulation, because EHS teams have not always had the resources they need, and their data is often not connected. ISHN also cited an American Society of Safety Professionals survey on AI: 36% of workers have run into AI-generated safety documents with outdated or incorrect information. The executive warned that AI can give a wrong answer very confidently, and said companies need to provide training and approved tools with rules built in.",
+  "what_es": "ISHN entrevistó a una persona de la alta dirección de una compañía de software de seguridad sobre lo que llaman IA en la sombra: gente que usa herramientas de IA que su compañía no ha aprobado. La compañía encuestó a 2,000 líderes de alto nivel de medio ambiente, salud y seguridad, y 95% dijo que sus equipos usan herramientas de IA fuera de los sistemas aprobados. Solo 5% de las organizaciones lo han restringido o prohibido. Esa persona dijo que la mayoría de ese uso probablemente es cosas como pedirle a un chatbot que escriba un correo o resuma un reglamento, porque los equipos de seguridad no siempre han tenido los recursos que necesitan, y muchas veces sus datos no están conectados. ISHN también citó una encuesta sobre IA de la Sociedad Americana de Profesionales de Seguridad: 36% de los trabajadores se han topado con documentos de seguridad hechos con IA que tenían información vieja o equivocada. Esa persona también advirtió que la IA puede dar una respuesta equivocada con mucha seguridad, y dijo que las compañías tienen que dar entrenamiento y herramientas aprobadas con reglas integradas.",
+  "why_en": "If AI helped write a JHA, a safety plan or a toolbox handout, it can be wrong. More than a third of workers in that survey have seen AI-made safety documents that were wrong or out of date. A paper that sounds sure of itself is still just a paper. Our read, not a finding: whoever signs the JHA owns it, no matter who or what typed it.",
+  "why_es": "Si la IA ayudó a escribir un JHA, un plan de seguridad o una hoja para la plática de seguridad, puede estar mal. Más de un tercio de los trabajadores en esa encuesta han visto documentos de seguridad hechos con IA que estaban mal o viejos. Un papel que suena muy seguro de sí mismo sigue siendo nomás un papel. Nuestra opinión, no un hallazgo: quien firma el JHA es responsable de él, no importa quién o qué lo haya escrito.",
+  "qs_en": [
+   "Was any paperwork for today's job, like the JHA or a procedure, written with AI, and who checked it against the real site?",
+   "If a step in the JHA does not match what we see in the field, who do we tell before we start?",
+   "Does every hazard on that JHA actually exist on this job, and is any hazard we can see missing from it?"
+  ],
+  "qs_es": [
+   "¿Algún papel del trabajo de hoy, como el JHA o un procedimiento, se hizo con IA, y quién lo comparó con la obra de verdad?",
+   "Si un paso del JHA no cuadra con lo que vemos en el campo, ¿a quién le avisamos antes de empezar?",
+   "¿Cada peligro de ese JHA de veras existe en este trabajo, y falta algún peligro que sí estamos viendo?"
+  ],
+  "src": "ISHN, Dec. 15, 2026, interview citing a safety software company survey and an ASSP survey",
+  "src_es": "ISHN, 15 de diciembre de 2026, entrevista que cita una encuesta de una compañía de software de seguridad y una encuesta de ASSP",
+  "url": "https://www.ishn.com/articles/115856-many-ehs-pros-use-ai-for-unapproved-applications"
+ },
+ {
   "id": "arizona-heat-rulemaking-vote",
   "kind": "today",
   "date": "2026-12-11",
