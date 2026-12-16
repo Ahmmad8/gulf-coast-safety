@@ -303,7 +303,7 @@ const UPPER={};Object.keys(D).forEach(k=>{if(/^[A-Z][a-z]/.test(k)&&k.length<40)
 const tr=v=>D[v]??UPPER[v]??null;
 const P=[
 [/^([\d,]+) of 1,000 characters$/,(m,a)=>a+' de 1,000 caracteres'],
-[/^(English|Español) · Preview · Full video about (\d+) min$/,(m,l,n)=>`${l==="English"?"Inglés":"Español"} · Avance · Video completo de unos ${n} min`],
+[/^(English|Español|Spanish version) · Preview · Full video about (\d+) min$/,(m,l,n)=>`${l==="English"?"Inglés":"Versión en español"} · Avance · Video completo de unos ${n} min`],
 [/^1 topic$/,()=>'1 tema'],[/^(\d+) of the top 10 standards$/,(m,a)=>a+' de las 10 normas más citadas'],
 [/^(\d+) topics$/,(m,a)=>a+' temas'],[/^(\d+) minutes$/,(m,a)=>a+' minutos'],[/^(\d+) min, EN and ES$/,(m,a)=>a+' min, EN y ES'],
 [/^(\d+) topics, (\d+) bundles$/,(m,a,b)=>a+' temas, '+b+' paquetes'],[/^(\d+) temas, (\d+) bundles$/,(m,a,b)=>a+(a==='1'?' tema, ':' temas, ')+b+(b==='1'?' paquete':' paquetes')],[/^Request all (\d+)$/,(m,a)=>'Solicitar los '+a],
