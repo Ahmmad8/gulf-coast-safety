@@ -2,6 +2,34 @@
  "_note": "Coffee & Toolbox talks. Every fact comes from the linked source. Write in our own words, never copy an article. kind: today (incidents, citations, rules) or big (what big world topics mean for safety). tag_en/tag_es: Investigation, OSHA citation, Whistleblower, Backed by data, Open question, Idea. Newest first within each kind.",
  "talks": [
  {
+  "id": "south-texas-steel-erection-fatal-fall",
+  "kind": "today",
+  "date": "2026-12-16",
+  "tag_en": "OSHA citation",
+  "tag_es": "Citación de OSHA",
+  "title_en": "Steel contractor cited after a worker fell 40 to 50 feet at a South Texas rocket site",
+  "title_es": "Citan a contratista de acero después de que un trabajador cayó de 40 a 50 pies en un sitio de cohetes en el sur de Texas",
+  "what_en": "On May 15, a 25-year-old worker doing structural steel modifications on a building at a rocket company's complex in South Texas fell about 40 to 50 feet onto a concrete floor when a large steel beam tipped, and he died. OSHA cited the steel contractor, a Texas company, for 3 serious violations on Nov. 13, with proposed penalties of $16,550 each, or $49,650 in all. Investigators found a worker climbed over the guardrail of an elevated scissor lift to get onto the building structure without adequate fall protection. The contractor was also cited for using a temporarily stabilized steel column as an anchor for a personal fall arrest system without checking that it could hold, and for having workers on a steel column that was not kept stable while its temporary rigging was being adjusted. The contractor contested all 3 citations on Dec. 4, so the penalties are proposed and the case is open. The site owner was not cited.",
+  "what_es": "El 15 de mayo, un trabajador de 25 años que hacía modificaciones de acero estructural en un edificio del complejo de una compañía de cohetes en el sur de Texas cayó de unos 40 a 50 pies a un piso de concreto cuando una viga grande de acero se volteó, y murió. OSHA citó al contratista de acero, una compañía de Texas, por 3 violaciones graves el 13 de noviembre, con multas propuestas de $16,550 cada una, o $49,650 en total. Los investigadores encontraron que un trabajador se subió por encima del barandal de una plataforma de tijera elevada para pasarse a la estructura del edificio sin la protección contra caídas adecuada. Al contratista también lo citaron por usar una columna de acero con estabilización temporal como punto de anclaje para un sistema personal de detención de caídas sin revisar que aguantara, y por tener trabajadores en una columna de acero que no se mantuvo estable mientras ajustaban su aparejo temporal. El contratista impugnó las 3 citaciones el 4 de diciembre, así que las multas son propuestas y el caso sigue abierto. Al dueño del sitio no lo citaron.",
+  "why_en": "The three citations point at three everyday choices: getting off a lift the wrong way, tying off to something nobody had checked, and working on steel that was not stable. A temporary column is not an anchor until someone qualified says it is. Climbing over a lift rail to reach steel puts you outside the only protection you had.",
+  "why_es": "Las tres citaciones señalan tres decisiones de todos los días: bajarse de una plataforma de la manera equivocada, amarrarse a algo que nadie había revisado, y trabajar en acero que no estaba estable. Una columna temporal no es un punto de anclaje hasta que alguien calificado diga que sí lo es. Brincarse el barandal de la plataforma para alcanzar el acero lo deja fuera de la única protección que tenía.",
+  "std": "Steel erection: structural stability 29 CFR 1926.754(a), fall protection 1926.760, anchorages 1926.502(d)(15)",
+  "std_es": "Montaje de acero: estabilidad estructural 29 CFR 1926.754(a), protección contra caídas 1926.760, anclajes 1926.502(d)(15)",
+  "qs_en": [
+   "Before anyone ties off today, who has checked that the anchor point can hold a fall, and how do we know?",
+   "How do we get from the lift to the steel on this job without climbing over the rails?",
+   "Is any steel on this job held up by temporary bracing or rigging, and who decides when it is safe to work on or adjust?"
+  ],
+  "qs_es": [
+   "Antes de que alguien se amarre hoy, ¿quién revisó que el punto de anclaje aguante una caída, y cómo lo sabemos?",
+   "¿Cómo pasamos de la plataforma al acero en este trabajo sin brincarnos el barandal?",
+   "¿Hay acero en este trabajo sostenido con arriostramiento o aparejo temporal, y quién decide cuándo es seguro trabajar en él o ajustarlo?"
+  ],
+  "src": "Occupational Health & Safety, Dec. 16, 2026, citing OSHA inspection records",
+  "src_es": "Occupational Health & Safety, 16 de diciembre de 2026, citando registros de inspección de OSHA",
+  "url": "https://ohsonline.com/articles/2026/12/16/osha-cites-spacex-contractor-after-fatal-worker-fall.aspx"
+ },
+ {
   "id": "shadow-ai-safety-documents",
   "kind": "big",
   "date": "2026-12-15",
