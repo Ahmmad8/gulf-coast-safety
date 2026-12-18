@@ -2,6 +2,32 @@
  "_note": "Coffee & Toolbox talks. Every fact comes from the linked source. Write in our own words, never copy an article. kind: today (incidents, citations, rules) or big (what big world topics mean for safety). tag_en/tag_es: Investigation, OSHA citation, Whistleblower, Backed by data, Open question, Idea. Newest first within each kind.",
  "talks": [
  {
+  "id": "ontario-lift-gate-duct-rack-fine",
+  "kind": "today",
+  "date": "2026-12-15",
+  "tag_en": "Investigation",
+  "tag_es": "Investigación",
+  "title_en": "A worker rode a truck lift gate down with an estimated 900-pound duct rack, fell off, and was injured when the rack came off too",
+  "title_es": "Un trabajador bajó en la plataforma elevadora de un camión con un rack de ducto de unas 900 libras, se cayó, y salió herido cuando el rack también se salió",
+  "what_en": "On Feb. 26, 2025, at a construction project in Ottawa, Ontario, a worker and two coworkers were moving a rack of galvanized spiral duct that weighed an estimated 900 pounds. They first tried to unload it onto a loading dock and could not, so the truck was moved to level ground and the rack was shifted onto the truck's hydraulic lift gate. The worker stood on the gate to help move the rack. As the gate went down with both on it, the worker fell off the end, and then the rack came off the gate. The worker was critically injured. The mechanical contractor pleaded guilty, was convicted Oct. 29, and was fined $85,000, according to an Ontario government court bulletin. The bulletin said the company did not make sure the rack and duct were moved without putting a worker in danger, which broke Ontario's workplace safety law and its construction rules.",
+  "what_es": "El 26 de febrero de 2025, en una obra en Ottawa, Ontario, un trabajador y dos compañeros estaban moviendo un rack de ducto espiral galvanizado que pesaba unas 900 libras. Primero trataron de bajarlo a un andén de carga y no pudieron, así que movieron el camión a terreno plano y pasaron el rack a la plataforma hidráulica del camión. El trabajador se paró en la plataforma para ayudar a mover el rack. Cuando la plataforma iba bajando con los dos encima, el trabajador se cayó por la orilla, y luego el rack se salió de la plataforma. El trabajador quedó gravemente herido. El contratista mecánico se declaró culpable, fue condenado el 29 de octubre y le pusieron una multa de $85,000, según un boletín judicial del gobierno de Ontario. El boletín dijo que la compañía no se aseguró de que el rack y el ducto se movieran sin poner en peligro a un trabajador, y que eso violó la ley de seguridad laboral de Ontario y sus reglas para obras de construcción.",
+  "why_en": "This happened in Canada, but lift gates and heavy racks show up on Texas jobs every day. When the first plan did not work, the crew switched to a second one. That is the moment to stop and rethink. Follow the lift gate maker's rules, never ride it with a heavy load that can shift, and stay back from the edge. If a load is too heavy or awkward to move safely by hand, stop and get the right equipment.",
+  "why_es": "Esto pasó en Canadá, pero las plataformas de camión y los racks pesados se ven en las obras de Texas todos los días. Cuando el primer plan no funcionó, la cuadrilla cambió a otro plan. Ese es el momento de parar y volver a pensarlo. Sigan las reglas del fabricante de la plataforma, nunca se suban con una carga pesada que se pueda mover, y no se paren en la orilla. Si una carga está muy pesada o muy difícil para moverla a mano con seguridad, paren y consigan el equipo correcto.",
+  "qs_en": [
+   "When a delivery does not unload the way we planned, who stops the work and makes a new plan before anyone touches the load?",
+   "When we use a lift gate with a heavy load, where does everyone stand, and who keeps clear if the load shifts?",
+   "What is the heaviest thing coming off a truck this week, and what equipment will we use to move it?"
+  ],
+  "qs_es": [
+   "Cuando una entrega no se puede bajar como lo planeamos, ¿quién para el trabajo y hace un plan nuevo antes de que alguien toque la carga?",
+   "Cuando usamos la plataforma del camión con una carga pesada, ¿dónde se para cada quien, y quién se hace a un lado si la carga se mueve?",
+   "¿Qué es lo más pesado que va a bajar de un camión esta semana, y con qué equipo lo vamos a mover?"
+  ],
+  "src": "Occupational Health & Safety, Dec. 15, 2026, on an Ontario government court bulletin",
+  "src_es": "Occupational Health & Safety, 15 de diciembre de 2026, sobre un boletín judicial del gobierno de Ontario",
+  "url": "https://ohsonline.com/articles/2026/12/15/company-fined-after-heavy-duct-rack-comes-off-truck-lift-gate-and-injures-worker.aspx"
+ },
+ {
   "id": "south-texas-steel-erection-fatal-fall",
   "kind": "today",
   "date": "2026-12-16",
