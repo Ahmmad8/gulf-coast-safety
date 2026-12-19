@@ -2,6 +2,34 @@
  "_note": "Coffee & Toolbox talks. Every fact comes from the linked source. Write in our own words, never copy an article. kind: today (incidents, citations, rules) or big (what big world topics mean for safety). tag_en/tag_es: Investigation, OSHA citation, Whistleblower, Backed by data, Open question, Idea. Newest first within each kind.",
  "talks": [
  {
+  "id": "texas-court-strikes-osha-walkaround-rule",
+  "kind": "today",
+  "date": "2026-12-18",
+  "tag_en": "Open question",
+  "tag_es": "Pregunta abierta",
+  "title_en": "Texas federal judge strikes down OSHA's walkaround rule nationwide, on hold until Jan. 6",
+  "title_es": "Juez federal en Texas anula en todo el país la regla de OSHA sobre acompañantes en inspecciones, en pausa hasta el 6 de enero",
+  "what_en": "On Dec. 16, a federal judge in the Western District of Texas struck down OSHA's 2024 walkaround rule, granting summary judgment to a coalition of business groups led by the U.S. Chamber of Commerce. The rule had expanded workers' ability to pick third-party representatives to go along with OSHA compliance officers during inspections, when inspectors decided that was reasonably necessary for an effective inspection. The court found OSHA went beyond its authority under the Occupational Safety and Health Act by including third parties as authorized employee representatives, and that the rule violated the Fifth Amendment's Takings Clause by making employers give outsiders access to private property without compensation. The court set the rule aside nationwide but put its decision on hold for 21 days, until Jan. 6, 2027, so the federal government can seek relief from a higher court. The 2024 rule stays in effect during that pause. The plaintiffs included Associated Builders and Contractors, the Associated General Contractors of America, the National Association of Manufacturers and the National Federation of Independent Business.",
+  "what_es": "El 16 de diciembre, un juez federal del Distrito Oeste de Texas anuló la regla de OSHA de 2024 sobre acompañantes en inspecciones, dándole la razón con un fallo sumario a una coalición de grupos empresariales encabezada por la Cámara de Comercio de EE. UU. La regla había ampliado la posibilidad de que los trabajadores escogieran representantes de afuera para acompañar a los inspectores de OSHA durante las inspecciones, cuando los inspectores decidían que eso era razonablemente necesario para una inspección efectiva. La corte encontró que OSHA se pasó de su autoridad bajo la Ley de Seguridad y Salud Ocupacional al incluir a personas de afuera como representantes autorizados de los empleados, y que la regla violó la Cláusula de Expropiación de la Quinta Enmienda al obligar a los patrones a dejar entrar a gente de afuera a su propiedad privada sin compensación. La corte anuló la regla en todo el país pero dejó su decisión en pausa por 21 días, hasta el 6 de enero de 2027, para que el gobierno federal pueda pedir ayuda a una corte superior. La regla de 2024 sigue vigente durante esa pausa. Entre los demandantes estaban Associated Builders and Contractors, la Associated General Contractors of America, la National Association of Manufacturers y la National Federation of Independent Business.",
+  "why_en": "This ruling is about who can walk the site with an OSHA inspector, not about whether OSHA can inspect. The article is clear that it does not remove employers' safety obligations or OSHA's authority to inspect. An appeal could still change things after Jan. 6. On any job, the hazard you report before the inspector shows up is the one that gets fixed fastest.",
+  "why_es": "Este fallo es sobre quién puede acompañar al inspector de OSHA en la obra, no sobre si OSHA puede inspeccionar. El artículo deja claro que no quita las obligaciones de seguridad de los patrones ni la autoridad de OSHA para inspeccionar. Una apelación todavía podría cambiar las cosas después del 6 de enero. En cualquier trabajo, el peligro que se reporta antes de que llegue el inspector es el que se arregla más rápido.",
+  "std": "The walkaround rule is in OSHA's inspection rules on employer and employee representatives, 29 CFR 1903.8",
+  "std_es": "La regla de acompañantes está en las reglas de inspección de OSHA sobre representantes de patrones y empleados, 29 CFR 1903.8",
+  "qs_en": [
+   "If OSHA showed up today, who on this site would walk with the inspector for the company, and who for the crew?",
+   "Does everyone here know they can report a hazard to their supervisor or safety person without waiting for an inspection?",
+   "What hazard on this job would we be embarrassed for an inspector to find, and can we fix it today?"
+  ],
+  "qs_es": [
+   "Si OSHA llegara hoy, ¿quién de esta obra acompañaría al inspector por parte de la compañía, y quién por parte de la cuadrilla?",
+   "¿Todos aquí saben que pueden reportar un peligro a su supervisor o a la persona de seguridad sin esperar una inspección?",
+   "¿Qué peligro de este trabajo nos daría pena que encontrara un inspector, y lo podemos arreglar hoy?"
+  ],
+  "src": "Occupational Health & Safety, Dec. 18, 2026, on a federal court ruling",
+  "src_es": "Occupational Health & Safety, 18 de diciembre de 2026, sobre un fallo de una corte federal",
+  "url": "https://ohsonline.com/articles/2026/12/18/federal-court-strikes-down-osha-walkaround-rule.aspx"
+ },
+ {
   "id": "ontario-lift-gate-duct-rack-fine",
   "kind": "today",
   "date": "2026-12-15",
