@@ -2,6 +2,34 @@
  "_note": "Coffee & Toolbox talks. Every fact comes from the linked source. Write in our own words, never copy an article. kind: today (incidents, citations, rules) or big (what big world topics mean for safety). tag_en/tag_es: Investigation, OSHA citation, Whistleblower, Backed by data, Open question, Idea. Newest first within each kind.",
  "talks": [
  {
+  "id": "niosh-rescinds-13-n95-approvals",
+  "kind": "today",
+  "date": "2026-12-16",
+  "tag_en": "Open question",
+  "tag_es": "Pregunta abierta",
+  "title_en": "13 N95 respirator approvals pulled at the maker's request: check the approval number on your masks",
+  "title_es": "Retiran 13 aprobaciones de respiradores N95 a pedido del fabricante: revisen el número de aprobación en sus mascarillas",
+  "what_en": "NIOSH, the federal agency that approves respirators, has rescinded 13 N95 approvals after the maker, Shigematsu Works Co., Ltd., asked for it. The notice calls the rescission voluntary. Since Dec. 3, any respirator whose NIOSH approval label shows one of the 13 numbers no longer has NIOSH approval, and those respirators can no longer be sold, distributed, made or assembled. The numbers are 84A-4083, 84A-5191, 84A-5465, 84A-5486, 84A-5487, 84A-5722, 84A-5723, 84A-5724, 84A-5725, 84A-6943, 84A-6944, 84A-6945 and 84A-6946, covering models in the DD01, DD02 and DD11N lines, some with exhalation valves. The notice tells people to contact the maker, and to check the NIOSH Certified Equipment List to find respirators that are still approved.",
+  "what_es": "NIOSH, la agencia federal que aprueba los respiradores, retiró 13 aprobaciones de N95 después de que el fabricante, Shigematsu Works Co., Ltd., lo pidió. El aviso dice que el retiro es voluntario. Desde el 3 de diciembre, cualquier respirador cuya etiqueta de aprobación de NIOSH tenga uno de los 13 números ya no tiene aprobación de NIOSH, y esos respiradores ya no se pueden vender, distribuir, fabricar ni armar. Los números son 84A-4083, 84A-5191, 84A-5465, 84A-5486, 84A-5487, 84A-5722, 84A-5723, 84A-5724, 84A-5725, 84A-6943, 84A-6944, 84A-6945 y 84A-6946, de modelos de las líneas DD01, DD02 y DD11N, algunos con válvula de exhalación. El aviso dice que se comuniquen con el fabricante, y que revisen la Lista de Equipo Certificado de NIOSH para encontrar respiradores que todavía están aprobados.",
+  "why_en": "Where OSHA requires a respirator, it has to be NIOSH certified. A mask that looks fine can still drop off the approved list. The only way to know is to read the approval number on the label or box and check it. Five minutes in the tool trailer today can keep a crew from wearing masks that no longer count.",
+  "why_es": "Donde OSHA exige un respirador, tiene que estar certificado por NIOSH. Una mascarilla que se ve bien puede salirse de la lista de aprobados. La única forma de saberlo es leer el número de aprobación en la etiqueta o en la caja y revisarlo. Cinco minutos hoy en el tráiler de herramientas pueden evitar que la cuadrilla use mascarillas que ya no cuentan.",
+  "std": "Respirators must be NIOSH certified: 29 CFR 1910.134(d)(1)(ii); construction follows 1910.134 through 1926.103",
+  "std_es": "Los respiradores deben estar certificados por NIOSH: 29 CFR 1910.134(d)(1)(ii); en construcción se aplica 1910.134 por medio de 1926.103",
+  "qs_en": [
+   "Who will check the approval numbers on the N95 boxes we have on site today against this list?",
+   "If we find any of these masks, where do we put them so nobody grabs one by mistake?",
+   "Who orders our respirators, and do they check the NIOSH approved list before buying?"
+  ],
+  "qs_es": [
+   "¿Quién va a revisar hoy los números de aprobación en las cajas de N95 que tenemos en la obra contra esta lista?",
+   "Si encontramos alguna de estas mascarillas, ¿dónde las ponemos para que nadie agarre una por error?",
+   "¿Quién pide nuestros respiradores, y revisa la lista de aprobados de NIOSH antes de comprar?"
+  ],
+  "src": "Occupational Health & Safety, Dec. 16, 2026, on a NIOSH notice",
+  "src_es": "Occupational Health & Safety, 16 de diciembre de 2026, sobre un aviso de NIOSH",
+  "url": "https://ohsonline.com/articles/2026/12/16/company-request-leads-niosh-to-rescind-13-n95-respirator-approvals.aspx"
+ },
+ {
   "id": "texas-court-strikes-osha-walkaround-rule",
   "kind": "today",
   "date": "2026-12-18",
