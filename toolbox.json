@@ -2,6 +2,32 @@
  "_note": "Coffee & Toolbox talks. Every fact comes from the linked source. Write in our own words, never copy an article. kind: today (incidents, citations, rules) or big (what big world topics mean for safety). tag_en/tag_es: Investigation, OSHA citation, Whistleblower, Backed by data, Open question, Idea. Newest first within each kind.",
  "talks": [
  {
+  "id": "niosh-super-intelligence-hazards-review",
+  "kind": "big",
+  "date": "2026-12-15",
+  "tag_en": "AI and the crew",
+  "tag_es": "La IA y la cuadrilla",
+  "title_en": "NIOSH review: job loss, stress and less say at work top the research on super intelligence hazards for workers",
+  "title_es": "Revisión de NIOSH: perder el trabajo, el estrés y tener menos voz encabezan los estudios sobre los peligros de la superinteligencia para los trabajadores",
+  "what_en": "A NIOSH Science Bulletin sums up a scoping review of published research, from 2010 to 2025, on what it calls Super Intelligence (SI). The review found 14 categories of possible hazards to workers, sorted into 3 groups: interactive, societal and cyber risk. The 3 sets that came up most often were job loss and unemployment, including labor market shifts and the need to learn new skills; more stress and fatigue, with a faster pace, bigger workloads and trouble balancing work and home; and workers having less control over their jobs and less voice in decisions about their work. Possible controls on the list include worker-centered design, worker involvement, training and ongoing evaluation. The bulletin warns that the most cited hazards show what researchers have studied, not how often they happen or how bad the harm is, and that the review does not show every hazard will happen or that every control works equally well.",
+  "what_es": "Un Boletín Científico de NIOSH resume una revisión de estudios publicados entre 2010 y 2025 sobre lo que llama Superinteligencia (SI). La revisión encontró 14 categorías de posibles peligros para los trabajadores, organizadas en 3 grupos: riesgos de interacción, sociales y cibernéticos. Los 3 temas que salieron más seguido fueron perder el trabajo y el desempleo, incluyendo cambios en el mercado laboral y la necesidad de aprender nuevas habilidades; más estrés y cansancio, con un ritmo más rápido, más carga de trabajo y problemas para balancear el trabajo y la casa; y que los trabajadores tengan menos control sobre su trabajo y menos voz en las decisiones que lo afectan. Entre los posibles controles están el diseño centrado en el trabajador, la participación de los trabajadores, el entrenamiento y la evaluación continua. El boletín advierte que los peligros más citados muestran lo que los investigadores han estudiado, no qué tan seguido pasan ni qué tan grave es el daño, y que la revisión no demuestra que cada peligro vaya a pasar ni que todos los controles funcionen igual de bien.",
+  "why_en": "None of these hazards are falls or struck-by, but tired, rushed and worried crews make mistakes on the job. Two of the controls on NIOSH's list are worker involvement and training, and those are things a crew can ask for now. When new tech shows up on a job, the people doing the work should have a say in how it is used.",
+  "why_es": "Ninguno de estos peligros es una caída o un golpe, pero una cuadrilla cansada, apurada y preocupada comete errores en el trabajo. Dos de los controles en la lista de NIOSH son la participación de los trabajadores y el entrenamiento, y esas son cosas que la cuadrilla puede pedir desde ya. Cuando llega tecnología nueva a un trabajo, la gente que hace el trabajo debe tener voz en cómo se usa.",
+  "qs_en": [
+   "Has any new software or automated tool changed how fast we are expected to work this year, and is the pace still safe?",
+   "When new tech comes to this job, who asks the crew how it should be used before it rolls out?",
+   "If you are worn out or stressed, who can you tell without it counting against you?"
+  ],
+  "qs_es": [
+   "¿Algún programa o herramienta automática nueva ha cambiado qué tan rápido esperan que trabajemos este año, y el ritmo sigue siendo seguro?",
+   "Cuando llega tecnología nueva a este trabajo, ¿quién le pregunta a la cuadrilla cómo se debe usar antes de empezar?",
+   "Si andas muy cansado o estresado, ¿a quién le puedes decir sin que te afecte?"
+  ],
+  "src": "Occupational Health & Safety, Dec. 15, 2026, on a NIOSH Science Bulletin",
+  "src_es": "Occupational Health & Safety, 15 de diciembre de 2026, sobre un Boletín Científico de NIOSH",
+  "url": "https://ohsonline.com/articles/2026/12/15/job-loss-and-stress-rank-among-most-cited-potential-super-intelligence-hazards-in-niosh-bulletin.aspx"
+ },
+ {
   "id": "oregon-reroof-repeat-fall-citation",
   "kind": "today",
   "date": "2026-12-21",
