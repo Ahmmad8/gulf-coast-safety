@@ -2,6 +2,34 @@
  "_note": "Coffee & Toolbox talks. Every fact comes from the linked source. Write in our own words, never copy an article. kind: today (incidents, citations, rules) or big (what big world topics mean for safety). tag_en/tag_es: Investigation, OSHA citation, Whistleblower, Backed by data, Open question, Idea. Newest first within each kind.",
  "talks": [
  {
+  "id": "washington-asbestos-stop-work-fines",
+  "kind": "today",
+  "date": "2026-12-23",
+  "tag_en": "State citation",
+  "tag_es": "Citación estatal",
+  "title_en": "Washington fines 3 companies over $500,000 after asbestos jobs ran with uncertified workers and one site broke a stop-work order",
+  "title_es": "Washington multa a 3 compañías con más de $500,000 porque usaron trabajadores sin certificación en trabajos de asbesto y en una obra no se respetó una orden de parar",
+  "what_en": "Washington's Department of Labor & Industries fined two asbestos removal companies and a general contractor more than $500,000 in all, saying the three knowingly put workers and the public at risk of asbestos exposure. At a demolition site in Seattle's Greenwood neighborhood where testing had confirmed asbestos, inspectors on a return visit found the general contractor and the removal company it hired using uncertified workers without proper protective equipment. Demolition had also kept going before the asbestos material was removed, breaking a stop-work order an inspector had issued until materials could be tested. The general contractor got 24 violations and $142,398 in fines, and the removal company got 15 violations and $121,980. Both are appealing the October citations, and the agency added both to its Severe Violator's list. In a separate case, an Auburn asbestos removal company had uncertified workers removing asbestos, unlabeled asbestos debris, no air monitoring, and no room or equipment for workers to decontaminate their clothes. Its contractor license and supervisor certification expired more than a year ago, so it can no longer legally do asbestos removal. It was cited in August for 8 willful serious, 1 willful general and 1 repeat general violation, totaling $243,143, and did not appeal.",
+  "what_es": "El Departamento de Trabajo e Industrias de Washington multó a dos compañías de remoción de asbesto y a un contratista general con más de $500,000 en total, y dijo que las tres pusieron a sabiendas a los trabajadores y al público en riesgo de exposición al asbesto. En una demolición en el barrio Greenwood de Seattle, donde las pruebas ya habían confirmado asbesto, los inspectores regresaron y encontraron que el contratista general y la compañía de remoción que contrató usaban trabajadores sin certificación y sin el equipo de protección adecuado. La demolición también siguió antes de quitar el material con asbesto, y así no respetaron una orden de parar el trabajo que un inspector había dado hasta que se hicieran las pruebas. Al contratista general lo citaron por 24 violaciones y le pusieron $142,398 en multas, y a la compañía de remoción la citaron por 15 violaciones y le pusieron $121,980. Las dos están apelando las citaciones de octubre, y la agencia las puso en su lista de Infractores Graves. En otro caso, una compañía de remoción de asbesto de Auburn tenía trabajadores sin certificación quitando asbesto, escombro con asbesto sin etiquetar, nada de monitoreo del aire, y ni un cuarto ni equipo para que los trabajadores descontaminaran su ropa. Su licencia de contratista y la certificación de su supervisor se vencieron hace más de un año, así que ya no puede hacer remoción de asbesto legalmente. La citaron en agosto por 8 violaciones graves intencionales, 1 general intencional y 1 general repetida, por un total de $243,143, y no apeló.",
+  "why_en": "Asbestos does not hurt today, so it is easy to rush. The damage shows up years later, and the dust goes home on your clothes. A stop-work order means stop, even when the schedule says go. If you are not trained and certified for asbestos, you do not touch it.",
+  "why_es": "El asbesto no duele hoy, por eso es fácil apurarse. El daño sale años después, y el polvo se va a la casa en la ropa. Una orden de parar quiere decir parar, aunque el calendario diga que sigan. Si no estás entrenado y certificado para asbesto, no lo toques.",
+  "std": "Washington runs its own state plan. The federal asbestos rule for construction is 29 CFR 1926.1101",
+  "std_es": "Washington tiene su propio plan estatal. La norma federal de asbesto para construcción es 29 CFR 1926.1101",
+  "qs_en": [
+   "On this job, has anyone tested for asbestos before we demo, cut or sand old materials, and where are the results?",
+   "If an inspector or our own safety person says stop, who on this crew makes sure the work actually stops?",
+   "If we run into material we think could be asbestos, what do we do and who do we call?"
+  ],
+  "qs_es": [
+   "En este trabajo, ¿alguien hizo pruebas de asbesto antes de demoler, cortar o lijar material viejo, y dónde están los resultados?",
+   "Si un inspector o nuestro propio encargado de seguridad dice que paremos, ¿quién de la cuadrilla se asegura de que de veras se pare el trabajo?",
+   "Si nos topamos con material que creemos que puede tener asbesto, ¿qué hacemos y a quién le hablamos?"
+  ],
+  "src": "Occupational Health & Safety, Dec. 23, 2026, on a Washington Department of Labor & Industries release",
+  "src_es": "Occupational Health & Safety, 23 de diciembre de 2026, sobre un comunicado del Departamento de Trabajo e Industrias de Washington",
+  "url": "https://ohsonline.com/articles/2026/12/23/washington-li-fines-three-companies-over-asbestos-exposure-risks.aspx"
+ },
+ {
   "id": "niosh-super-intelligence-hazards-review",
   "kind": "big",
   "date": "2026-12-15",
