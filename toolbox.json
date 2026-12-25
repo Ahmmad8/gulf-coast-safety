@@ -2,6 +2,34 @@
  "_note": "Coffee & Toolbox talks. Every fact comes from the linked source. Write in our own words, never copy an article. kind: today (incidents, citations, rules) or big (what big world topics mean for safety). tag_en/tag_es: Investigation, OSHA citation, Whistleblower, Backed by data, Open question, Idea. Newest first within each kind.",
  "talks": [
  {
+  "id": "peoria-plumber-trench-willful",
+  "kind": "today",
+  "date": "2026-12-24",
+  "tag_en": "OSHA citation",
+  "tag_es": "Citación de OSHA",
+  "title_en": "Illinois plumbing contractor faces $377,366 in proposed penalties for a 7-foot trench with no cave-in protection",
+  "title_es": "Contratista de plomería en Illinois enfrenta $377,366 en multas propuestas por una zanja de 7 pies sin protección contra derrumbes",
+  "what_en": "OSHA alleges that on June 25, a plumbing contractor in Peoria, Illinois, let workers into an excavation about 7 feet deep with no cave-in protection. The company was cited for 2 alleged willful violations: no cave-in protection and no safe way to get out of the trench. It also got 3 alleged repeat violations for not giving workers trenching safety training and head protection, and for not keeping piled-up materials at least 2 feet back from the edge. Proposed penalties total $377,366. The company has 15 business days from getting the citations to comply, ask for an informal conference with OSHA's area director, or contest them before the independent Occupational Safety and Health Review Commission.",
+  "what_es": "OSHA alega que el 25 de junio un contratista de plomería en Peoria, Illinois, dejó que trabajadores se metieran a una excavación de unos 7 pies de hondo sin protección contra derrumbes. A la compañía la citaron por 2 violaciones intencionales alegadas: no tener protección contra derrumbes y no tener una forma segura de salir de la zanja. También le dieron 3 violaciones repetidas alegadas por no darles a los trabajadores entrenamiento de seguridad en zanjas ni protección para la cabeza, y por no mantener el material amontonado por lo menos a 2 pies de la orilla. Las multas propuestas suman $377,366. La compañía tiene 15 días hábiles desde que recibe las citaciones para cumplir, pedir una junta informal con el director de área de OSHA, o impugnarlas ante la Comisión independiente de Revisión de Seguridad y Salud Ocupacional.",
+  "why_en": "A 7-foot trench is deeper than most people are tall. When the walls come in, there is no time to climb out, and a pile of dirt or pipe at the edge adds weight right where it can fail. Protection, a way out, and a clear edge go in before anyone goes down.",
+  "why_es": "Una zanja de 7 pies es más honda de lo que mide casi cualquier persona. Cuando se caen las paredes no hay tiempo de salirse, y un montón de tierra o tubería en la orilla le pone peso justo donde se puede venir abajo. La protección, la salida y la orilla despejada van primero, antes de que alguien baje.",
+  "std": "Cave-in protection 29 CFR 1926.652(a)(1); safe way out of trenches 4 feet or deeper 1926.651(c)(2); materials kept 2 feet from the edge 1926.651(j)(2)",
+  "std_es": "Protección contra derrumbes 29 CFR 1926.652(a)(1); salida segura en zanjas de 4 pies o más 1926.651(c)(2); material a 2 pies de la orilla 1926.651(j)(2)",
+  "qs_en": [
+   "Before anyone gets in a trench today, what is holding the walls back: a box, shoring or sloping?",
+   "Where is the ladder or ramp out, and can you reach it fast from where you are working?",
+   "Is the spoil pile, pipe or any tool at least 2 feet back from the edge right now?"
+  ],
+  "qs_es": [
+   "Antes de que alguien se meta a una zanja hoy, ¿qué está deteniendo las paredes: una caja, apuntalamiento o talud?",
+   "¿Dónde está la escalera o la rampa para salir, y la alcanzas rápido desde donde estás trabajando?",
+   "¿El montón de tierra, la tubería o cualquier herramienta está por lo menos a 2 pies de la orilla ahorita?"
+  ],
+  "src": "Occupational Health & Safety, Dec. 24, 2026, on an OSHA news release",
+  "src_es": "Occupational Health & Safety, 24 de diciembre de 2026, sobre un comunicado de prensa de OSHA",
+  "url": "https://ohsonline.com/articles/2026/12/24/osha-cites-illinois-plumbing-contractor-for-alleged-trenching-hazards.aspx"
+ },
+ {
   "id": "washington-asbestos-stop-work-fines",
   "kind": "today",
   "date": "2026-12-23",
