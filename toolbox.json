@@ -2,6 +2,34 @@
  "_note": "Coffee & Toolbox talks. Every fact comes from the linked source. Write in our own words, never copy an article. kind: today (incidents, citations, rules) or big (what big world topics mean for safety). tag_en/tag_es: Investigation, OSHA citation, Whistleblower, Backed by data, Open question, Idea. Newest first within each kind.",
  "talks": [
  {
+  "id": "washington-mill-black-liquor-burns",
+  "kind": "today",
+  "date": "2026-12-24",
+  "tag_en": "State citation",
+  "tag_es": "Citación estatal",
+  "title_en": "Washington paper mill fined after 260-degree black liquor sprayed a worker clearing a clogged nozzle",
+  "title_es": "Multan a fábrica de papel en Washington después de que licor negro a 260 grados roció a un trabajador que destapaba una boquilla",
+  "what_en": "Washington's Department of Labor & Industries fined a paper mill in Port Townsend $83,473 for 13 serious and 2 general violations. Inspectors checked 33 corrosive chemical tanks that each hold more than 10,000 gallons and found the mill had not done 18 external, 17 ultrasonic thickness and 27 internal inspections required for that type of tank, and kept poor records of inspections and repairs. Its emergency response planning and training also fell short of the rules for pulp and paper mills. Inspectors widened their review after a separate referral reported that on June 28 a mill worker was treated at a hospital for burns to the face and arms. Black liquor, which the department described as hot and tar-like, sprayed out at 260 degrees Fahrenheit while the worker tried to clear a clogged spray gun nozzle. Inspectors found the mill had not made sure the worker followed the standard procedures for releasing pressure and letting the gun cool before opening it, or had the protective equipment required for the arms. The company can appeal within 15 business days.",
+  "what_es": "El Departamento de Trabajo e Industrias de Washington multó con $83,473 a una fábrica de papel en Port Townsend por 13 violaciones graves y 2 generales. Los inspectores revisaron 33 tanques de químicos corrosivos con capacidad para más de 10,000 galones cada uno y encontraron que la fábrica no había hecho 18 inspecciones externas, 17 de espesor por ultrasonido y 27 internas que se requieren para ese tipo de tanque, y llevaba malos registros de inspecciones y reparaciones. Su plan y entrenamiento para emergencias tampoco cumplían con las reglas para fábricas de pulpa y papel. Los inspectores ampliaron su revisión después de que un reporte aparte informó que el 28 de junio un trabajador de la fábrica fue atendido en el hospital por quemaduras en la cara y los brazos. Licor negro, que el departamento describió como caliente y parecido al chapopote, salió disparado a 260 grados Fahrenheit mientras el trabajador trataba de destapar la boquilla tapada de una pistola de rociado. Los inspectores encontraron que la fábrica no se aseguró de que siguiera los procedimientos normales para soltar la presión y dejar que la pistola se enfriara antes de abrirla, ni de que tuviera el equipo de protección requerido para los brazos. La compañía puede apelar dentro de 15 días hábiles.",
+  "why_en": "A clogged line is still under pressure and still hot. Clearing it is when people get hurt, because the job feels quick and the steps feel optional. Bleed the pressure, let it cool, and put on the right gear before you open anything.",
+  "why_es": "Una línea tapada sigue con presión y sigue caliente. Destaparla es cuando la gente sale lastimada, porque el trabajo se siente rápido y los pasos parecen opcionales. Suelta la presión, deja que se enfríe y ponte el equipo correcto antes de abrir cualquier cosa.",
+  "std": "Washington runs its own state plan. The federal rules are pulp, paper and paperboard mills 29 CFR 1910.261 and personal protective equipment 1910.132",
+  "std_es": "Washington tiene su propio plan estatal. Las normas federales son fábricas de pulpa, papel y cartón 29 CFR 1910.261 y equipo de protección personal 1910.132",
+  "qs_en": [
+   "When a nozzle, line or hose clogs on this job, what are the steps before anyone opens it?",
+   "How do we know the pressure is really off and the part has cooled down?",
+   "What gear do you need on your arms and face for hot or chemical work, and is it here today?"
+  ],
+  "qs_es": [
+   "Cuando se tapa una boquilla, una línea o una manguera en este trabajo, ¿cuáles son los pasos antes de que alguien la abra?",
+   "¿Cómo sabemos que de veras ya no hay presión y que la pieza ya se enfrió?",
+   "¿Qué equipo necesitas en los brazos y la cara para trabajo caliente o con químicos, y está aquí hoy?"
+  ],
+  "src": "Occupational Health & Safety, Dec. 24, 2026, on a Washington Department of Labor & Industries release",
+  "src_es": "Occupational Health & Safety, 24 de diciembre de 2026, sobre un comunicado del Departamento de Trabajo e Industrias de Washington",
+  "url": "https://ohsonline.com/articles/2026/12/24/state-cites-paper-mill-for-missed-chemical-tank-inspections.aspx"
+ },
+ {
   "id": "peoria-plumber-trench-willful",
   "kind": "today",
   "date": "2026-12-24",
