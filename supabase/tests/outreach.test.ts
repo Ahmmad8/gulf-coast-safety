@@ -5,6 +5,7 @@ import { assert, assertEquals, assertMatch, assertRejects, assertThrows } from "
 import { buildMime, newToken, sha256 } from "../functions/_shared/outreach.ts";
 import { createUnsubscribeHandler } from "../functions/unsubscribe/handler.ts";
 import { createSendHandler } from "../functions/outreach-send/handler.ts";
+import { createOptOutListHandler, type Row } from "../functions/optout-list/handler.ts";
 
 const sql = postgres(Deno.env.get("GCS_TEST_DB") ?? "postgres://postgres@127.0.0.1:54329/postgres", { max: 6, onnotice: () => {} });
 const opts = { sanitizeResources: false, sanitizeOps: false };
@@ -219,4 +220,32 @@ Deno.test("a send that breaks is marked failed and never tried again on its own"
   assertEquals((await go(sender(box, true, true), d)).status, 500);
   assertEquals((await sql`select state from outreach.releases where draft_id = ${d.id}`)[0].state, "failed");
   assert((await claim(d.id, d.v, A)).blocks.includes("already_released"));
+});
+
+Deno.test("opt out list: right key reads it, everything else gets nothing", opts, async () => {
+  const key = newToken(), who = `list${++n}@synthetic.example`;
+  const list = async (h: string) => { try { return await sql.begin("read only", async (t) => [...await t<Row[]>`select * from outreach.opt_out_list(${h})`]) as Row[]; } catch (e) { if ((e as { code?: string }).code === "28000") return null; throw e; } };
+  const h = createOptOutListHandler({ list, now: () => 1_800_000_000_000 }), get = (k: string, method = "GET") => h(new Request("https://service.test/optout-list?k=" + k, { method }));
+  await sql`update outreach.settings set list_key_hash = null`;
+  assertEquals((await get(key)).status, 404); // no key set yet: closed
+  await sql`update outreach.settings set list_key_hash = ${await sha256(key)}`;
+  await sql`insert into outreach.suppression (who, reason, source) values (${who}, 'unsubscribed', 'a "quoted", source')`;
+  const r = await get(key), t = await r.text(), L = t.trim().split("\n"), [{ c }] = await sql`select count(*)::int c from outreach.suppression`;
+  assertEquals(r.status, 200);
+  assertEquals(L[0], `gcss-optouts,1800000000,${c}`);
+  assertEquals(L.length, c + 1);
+  assert(t.includes(`"${who}","unsubscribed","a ""quoted"", source"`));
+  for (const [k, m, s] of [[newToken(), "GET", 404], ["", "GET", 404], ["short", "GET", 404], [key, "POST", 405], [key, "DELETE", 405]] as const) {
+    const x = await get(k, m); assertEquals(x.status, s); assert(!(await x.text()).includes("@"));
+  }
+  const down = await createOptOutListHandler({ list: () => Promise.reject(new Error("down")) })(new Request("https://service.test/?k=" + key));
+  assertEquals(down.status, 503); // a broken read is never an empty list
+  await sql`update outreach.settings set list_key_hash = null`;
+});
+
+Deno.test("opt out list: website visitors can not call it in the database", opts, async () => {
+  for (const role of ["anon", "authenticated"]) {
+    const [r] = await sql`select has_function_privilege(${role}, 'outreach.opt_out_list(text)', 'execute') as x`;
+    assertEquals(r.x, false);
+  }
 });
