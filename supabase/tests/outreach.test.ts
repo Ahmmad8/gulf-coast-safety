@@ -249,3 +249,27 @@ Deno.test("opt out list: website visitors can not call it in the database", opts
     assertEquals(r.x, false);
   }
 });
+
+Deno.test("a coworker at a company we already emailed is blocked, a stranger on a shared mail service is not", opts, async () => {
+  const d = await good(), dom = d.to.split("@")[1];
+  assertEquals(await decide(d), "approved");
+  assertEquals(await blocks(d), []);
+  await sql`insert into outreach.prior_contact values (${"someoneelse@sub." + dom}, ${B}, now(), 'test')`;
+  assertEquals(await blocks(d), []); // a different domain is a different company
+  await sql`insert into outreach.prior_contact values (${"someoneelse@" + dom}, ${B}, now(), 'test')`;
+  assertEquals(await blocks(d), ["company_already_emailed"]);
+  const c = await claim(d.id, d.v, A);
+  assertEquals([c.release_id, c.blocks], [null, ["company_already_emailed"]]);
+  await sql`insert into outreach.prior_contact values ('stranger.one@gmail.com', ${B}, now(), 'test')`;
+  const q = async (e: string) => (await sql`select outreach.company_contacted(${e}) as r`)[0].r;
+  assertEquals([await q("stranger.two@gmail.com"), await q("New@" + dom.toUpperCase()), await q("a@neveremailed.example")], [false, true, false]);
+});
+
+Deno.test("sending to 1 person at a company blocks the next person there", opts, async () => {
+  const d = await good(), dom = d.to.split("@")[1], lead = "TEST-CO-" + dom, to = "second@" + dom;
+  await sql`insert into outreach.recipients (email, lead_ref, organization, contact_confirmed, fit_confirmed, mailbox_status) values (${to}, ${lead}, 'Synthetic Co', true, true, 'valid')`;
+  const [e] = await sql`select * from outreach.save_version(null, ${lead}, ${A}, ${to}, 'Trench videos', 'Hi, made up text.', 'test')`;
+  assertEquals(await decide(d), "approved");
+  assert((await claim(d.id, d.v, A)).release_id);
+  assert(((await sql`select outreach.release_blocks(${e.draft_id}, ${e.version}, ${A}) as b`)[0].b as string[]).includes("company_already_emailed"));
+});
