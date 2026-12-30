@@ -15,7 +15,7 @@ let n = 0;
 const good = async () => { // everything right, so each test can break exactly 1 thing
   await sql`update outreach.settings set sending_on = true, not_before = now() - interval '1 day', ceo_uid = ${CEO},
     page_url = 'https://gcsafetygroup.com/unsubscribe.html', one_click_url = 'https://service.test/unsubscribe', link_verified_at = now() - interval '1 hour', link_verified_by = 'test',
-    footer_version = 'F1', postal_lines = E'Gulf Coast Safety Solutions\n300 Enclave Drive, Suite 2410\nConroe, TX 77304\nCommercial advertisement'`;
+    footer_version = 'F2', postal_lines = E'Gulf Coast Safety Solutions\n300 Enclave Drive, Suite 2410\nConroe, TX 77384\nCommercial advertisement'`;
   const k = ++n, to = `person${k}@synthetic${k}.test.com`, lead = "TEST-" + k;
   await sql`insert into outreach.recipients (email, lead_ref, organization, contact_confirmed, fit_confirmed, mailbox_status) values (${to}, ${lead}, 'Synthetic Co', true, true, 'valid')`;
   const [d] = await sql`select * from outreach.save_version(null, ${lead}, ${A}, ${to}, 'Trench videos', 'Hi, made up text.', 'test')`;
@@ -50,7 +50,7 @@ for (const [name, want, brk] of [
   ["whole company opted out", "opted_out", (d) => sql`insert into outreach.suppression (who, reason, source) values (${d.to.split("@")[1]}, 'do_not_contact', 'test')`],
   ["emailed before from the other mailbox", "already_emailed", (d) => sql`insert into outreach.prior_contact values (${d.to}, ${B}, now() - interval '9 days', 'test')`],
   ["second draft to the same person", "duplicate_draft", (d) => sql`select * from outreach.save_version(null, 'TEST-X', ${A}, ${d.to.toUpperCase()}, 's', 'b', 'test')`],
-  ["footer changed after approval", "footer_changed_since_draft", () => sql`update outreach.settings set footer_version = 'F2'`],
+  ["footer changed after approval", "footer_changed_since_draft", () => sql`update outreach.settings set footer_version = 'F3'`],
 ] as [string, string, (d: D) => Promise<unknown>][]) {
   Deno.test("blocked even when approved: " + name, opts, async () => {
     const d = await good(); assertEquals(await decide(d), "approved"); await brk(d);
@@ -168,13 +168,13 @@ Deno.test("only our site may call it from a browser", opts, async () => {
 });
 
 // ---------- the email itself and the send action
-const base = { from: A, to: "p@synthetic.test", subject: "Zanjas y excavación", body: "Hi,\n\n<b>5 & 6</b>", postal: "Gulf Coast Safety Solutions\n300 Enclave Drive, Suite 2410\nConroe, TX 77304\nCommercial advertisement", pageUrl: "https://gcsafetygroup.com/unsubscribe.html", oneClickUrl: "https://service.test/unsubscribe" };
+const base = { from: A, to: "p@synthetic.test", subject: "Zanjas y excavación", body: "Hi,\n\n<b>5 & 6</b>", postal: "Gulf Coast Safety Solutions\n300 Enclave Drive, Suite 2410\nConroe, TX 77384\nCommercial advertisement", pageUrl: "https://gcsafetygroup.com/unsubscribe.html", oneClickUrl: "https://service.test/unsubscribe" };
 const parts = (m: string) => [...m.matchAll(/base64\r\n\r\n([\s\S]*?)\r\n--/g)].map((x) => new TextDecoder().decode(Uint8Array.from(atob(x[1].replace(/\s/g, "")), (c) => c.charCodeAt(0))));
 
 Deno.test("every email carries the footer, a real link and the one click headers", () => {
   const t = newToken(), m = buildMime({ ...base, token: t }), [text, html] = parts(m);
   assert(text.endsWith(`${base.postal}\nUnsubscribe: https://gcsafetygroup.com/unsubscribe.html#t=${t}\n`));
-  assertMatch(html, new RegExp(`Conroe, TX 77304<br>Commercial advertisement<br><a href="https://gcsafetygroup\\.com/unsubscribe\\.html#t=${t}"[^>]*>Unsubscribe</a>`));
+  assertMatch(html, new RegExp(`Conroe, TX 77384<br>Commercial advertisement<br><a href="https://gcsafetygroup\\.com/unsubscribe\\.html#t=${t}"[^>]*>Unsubscribe</a>`));
   assert(html.includes("&#60;b&#62;5 &#38; 6"));
   assert(m.includes(`List-Unsubscribe: <https://service.test/unsubscribe?t=${t}>\r\nList-Unsubscribe-Post: List-Unsubscribe=One-Click`));
   assert(!/mailto:|reply stop|text stop/i.test(m + text + html));

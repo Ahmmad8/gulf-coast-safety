@@ -18,7 +18,7 @@ export type Mail = { from: string; to: string; subject: string; body: string; po
 /** The finished message as it goes on the wire, or an error. It never returns an email without its footer. */
 export function buildMime(m: Mail): string {
   if (!TOKEN.test(m.token)) throw new Error("bad token");
-  if (!/300 Enclave Drive, Suite 2410\s+Conroe, TX 77304/.test(m.postal)) throw new Error("postal address missing");
+  if (!/300 Enclave Drive, Suite 2410\s+Conroe, TX 77384/.test(m.postal)) throw new Error("postal address missing");
   const page = https(m.pageUrl); page.hash = "t=" + m.token; // after the #, so it is never sent to a web server or written in its logs
   const one = https(m.oneClickUrl); one.searchParams.set("t", m.token);
   const lines = m.postal.split("\n"), B = "gcss" + m.token.slice(0, 20).replace(/[^A-Za-z0-9]/g, "x");
