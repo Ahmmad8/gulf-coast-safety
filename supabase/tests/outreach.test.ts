@@ -10,7 +10,7 @@ import { createOptOutListHandler, type Row } from "../functions/optout-list/hand
 const sql = postgres(Deno.env.get("GCS_TEST_DB") ?? "postgres://postgres@127.0.0.1:54329/postgres", { max: 6, onnotice: () => {} });
 const opts = { sanitizeResources: false, sanitizeOps: false };
 const CEO = "11111111-0000-0000-0000-000000000001", OTHER = "22222222-0000-0000-0000-000000000002";
-const A = "stacy@gcsafetygroup.com", B = "admin@getgcsafety.com", SITE = "https://gcsafetygroup.com";
+const A = "records@gcsafetygroup.com", B = "admin@getgcsafety.com", SITE = "https://gcsafetygroup.com";
 let n = 0;
 const good = async () => { // everything right, so each test can break exactly 1 thing
   await sql`update outreach.settings set sending_on = true, not_before = now() - interval '1 day', ceo_uid = ${CEO},
