@@ -1,4 +1,4 @@
-// Deploy with verify_jwt = false: the person is not signed in. NOT DEPLOYED: needs the owner's approval first.
+// Deploy with verify_jwt = false: the person is not signed in. The owner approved it on Dec 29, 2026 for the unsubscribe test.
 import postgres from "npm:postgres@3.4.5";
 import { createUnsubscribeHandler } from "./handler.ts";
 

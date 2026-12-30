@@ -1,4 +1,4 @@
--- Outreach release gate and unsubscribe. NOT APPLIED TO PRODUCTION: needs the owner's approval first.
+-- Outreach release gate and unsubscribe. The owner approved applying this on Dec 29, 2026 for the unsubscribe test. Sending stays off.
 --
 -- The rule this file enforces: an email can only be released by outreach.claim_release(), and that
 -- function refuses unless every condition is true at that moment. A status shown on a screen or in the
@@ -272,7 +272,10 @@ declare e text; fresh int;
 begin
   select email into e from outreach.tokens where token_hash = p_token_hash;
   if e is null then
-    insert into outreach.audit (kind, detail) values ('unsubscribe_invalid', jsonb_build_object('how', p_how));
+    -- This address is open to the internet, so bad tokens are only written down 100 times an hour.
+    if (select count(*) from outreach.audit where kind = 'unsubscribe_invalid' and at > now() - interval '1 hour') < 100 then
+      insert into outreach.audit (kind, detail) values ('unsubscribe_invalid', jsonb_build_object('how', p_how));
+    end if;
     return 'invalid';
   end if;
   insert into outreach.suppression (who, reason, source) values (e, 'unsubscribed', p_how) on conflict (who) do nothing;

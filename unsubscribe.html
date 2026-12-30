@@ -28,8 +28,8 @@ small{display:block;margin-top:1.5rem;color:#5a6475;font-size:.85rem}
 </main>
 <script>
 (function () {
-  // Empty until the owner approves putting the unsubscribe service online. While it is empty this page says so and opts nobody out.
-  var SERVICE = '';
+  // Approved by the owner on Dec 29, 2026. If this is ever emptied, the page says so and opts nobody out.
+  var SERVICE = 'https://upxyzvdaarcdzmkjcklz.supabase.co/functions/v1/unsubscribe';
   var b = document.getElementById('b'), h = document.getElementById('h'), p = document.getElementById('p');
   var t = (/^#t=([A-Za-z0-9_-]{43})$/.exec(location.hash) || [])[1];
   if (t) history.replaceState(null, '', location.pathname);
