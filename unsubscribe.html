@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Unsubscribe | Gulf Coast Safety Solutions</title>
+<link rel="icon" href="assets/favicon-192.png">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f5f7;color:#1b2230;font:18px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{box-sizing:border-box;width:min(30rem,calc(100% - 2rem));margin:2rem 0;padding:2rem;background:#fff;border:1px solid #d9dde3;border-radius:12px}
+h1{margin:0 0 .5rem;font-size:1.6rem;line-height:1.2}
+p{margin:0 0 1.25rem}
+button{width:100%;min-height:52px;border:0;border-radius:8px;background:#1b2230;color:#fff;font:600 1.05rem/1 inherit;font-family:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #2f6fed;outline-offset:3px}
+button[disabled]{opacity:.6;cursor:default}
+small{display:block;margin-top:1.5rem;color:#5a6475;font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<h1 id="h" tabindex="-1">Stop emails from us?</h1>
+<p id="p" role="status">Press the button and we will not email you again.</p>
+<button id="b" type="button">Unsubscribe</button>
+<noscript><p>This page needs JavaScript turned on.</p></noscript>
+<small>Gulf Coast Safety Solutions<br>300 Enclave Drive, Suite 2410<br>Conroe, TX 77304</small>
+</main>
+<script>
+(function () {
+  // Empty until the owner approves putting the unsubscribe service online. While it is empty this page says so and opts nobody out.
+  var SERVICE = '';
+  var b = document.getElementById('b'), h = document.getElementById('h'), p = document.getElementById('p');
+  var t = (/^#t=([A-Za-z0-9_-]{43})$/.exec(location.hash) || [])[1];
+  if (t) history.replaceState(null, '', location.pathname);
+  function say(a, c, keep) { h.textContent = a; p.textContent = c; b.hidden = !keep; b.disabled = false; h.focus(); }
+  if (!t) return say('This link is not complete', 'Open the Unsubscribe link in the email again. Nothing was changed.');
+  if (!SERVICE) return say('Not available yet', 'This page is not switched on. Nothing was changed.');
+  b.onclick = function () {
+    b.disabled = true; p.textContent = 'Saving.';
+    fetch(SERVICE, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t: t }), credentials: 'omit' })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (r.result === 'done') say('You are unsubscribed', 'We will not email you again.');
+        else if (r.result === 'already') say('You are already unsubscribed', 'We will not email you again.');
+        else if (r.result === 'invalid') say('This link does not work', 'Nothing was changed. Open the Unsubscribe link in the email again.');
+        else throw 0;
+      })
+      .catch(function () { say('That did not save', 'You are not unsubscribed yet. Please press the button again.', true); });
+  };
+})();
+</script>
+</body>
+</html>
