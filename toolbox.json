@@ -2,6 +2,34 @@
  "_note": "Coffee & Toolbox talks. Every fact comes from the linked source. Write in our own words, never copy an article. kind: today (incidents, citations, rules) or big (what big world topics mean for safety). tag_en/tag_es: Investigation, OSHA citation, Whistleblower, Backed by data, Open question, Idea. Newest first within each kind.",
  "talks": [
  {
+  "id": "osha-proposes-shorter-redon-fit-test",
+  "kind": "today",
+  "date": "2026-12-29",
+  "tag_en": "Proposed rule",
+  "tag_es": "Regla propuesta",
+  "title_en": "OSHA proposes a shorter respirator fit test option, with comments due Feb. 26",
+  "title_es": "OSHA propone una opción más corta de prueba de ajuste de respiradores, con comentarios hasta el 26 de febrero",
+  "what_en": "OSHA has proposed adding a new quantitative fit test, a variation of its existing Controlled Negative Pressure REDON protocol, to the Respiratory Protection Standard. The new version would drop two 30-second exercise periods, cutting the test by one minute, and would make putting the respirator back on a second time optional, which could save more time. It would join the six quantitative methods already in Appendix A of the standard. Employers in general industry, shipyards and construction could choose it, but nobody would have to replace or change the OSHA-accepted fit test they use now. OSHA requires workers who use tight-fitting respirators to be fit tested so it can be determined whether the respirator can properly protect them. Comments on the proposal, including its accuracy and reliability, are due Feb. 26, 2027, at regulations.gov under Docket No. OSHA-2026-0199.",
+  "what_es": "OSHA propuso agregar una nueva prueba de ajuste cuantitativa, una variación de su protocolo actual de Presión Negativa Controlada REDON, a la Norma de Protección Respiratoria. La nueva versión quitaría dos periodos de ejercicio de 30 segundos, así la prueba duraría un minuto menos, y haría opcional volver a ponerse el respirador una segunda vez, lo que podría ahorrar más tiempo. Se sumaría a los seis métodos cuantitativos que ya están en el Apéndice A de la norma. Los empleadores en la industria general, astilleros y construcción podrían escogerla, pero nadie tendría que cambiar la prueba de ajuste aceptada por OSHA que usa ahorita. OSHA exige que los trabajadores que usan respiradores de ajuste apretado se hagan una prueba de ajuste para saber si el respirador los puede proteger bien. Los comentarios sobre la propuesta, incluyendo qué tan precisa y confiable es, se reciben hasta el 26 de febrero de 2027 en regulations.gov con el número de expediente OSHA-2026-0199.",
+  "why_en": "This is only a proposal, and it does not change the rule today. A faster test is fine, but the reason for the test stays the same: a respirator that leaks around your face is not protecting you. A fit test only counts for the make, model and size you tested in, so wear that one.",
+  "why_es": "Esto nomás es una propuesta y no cambia la regla hoy. Una prueba más rápida está bien, pero la razón de la prueba sigue igual: un respirador que deja pasar aire por los lados de la cara no te está protegiendo. La prueba de ajuste nomás vale para la marca, el modelo y la talla con que te la hicieron, así que usa ese.",
+  "std": "Respiratory protection 29 CFR 1910.134, fit testing procedures in Appendix A",
+  "std_es": "Protección respiratoria 29 CFR 1910.134, procedimientos de prueba de ajuste en el Apéndice A",
+  "qs_en": [
+   "Who on this crew wears a tight-fitting respirator, and when was each person last fit tested?",
+   "Is the respirator you are wearing today the same make, model and size you were fit tested in?",
+   "What would make your respirator fit differently than it did at your test, like facial hair or a different size?"
+  ],
+  "qs_es": [
+   "¿Quién de la cuadrilla usa un respirador de ajuste apretado, y cuándo fue la última prueba de ajuste de cada uno?",
+   "¿El respirador que traes hoy es de la misma marca, modelo y talla con que te hicieron la prueba?",
+   "¿Qué haría que tu respirador te quede diferente que en la prueba, como la barba o una talla distinta?"
+  ],
+  "src": "OSHA news release, Dec. 29, 2026",
+  "src_es": "Comunicado de prensa de OSHA, 29 de diciembre de 2026",
+  "url": "https://www.osha.gov/news/newsreleases/osha-trade-release/20261229"
+ },
+ {
   "id": "ioe-ai-wearables-robotics-guidance",
   "kind": "big",
   "date": "2026-12-22",
